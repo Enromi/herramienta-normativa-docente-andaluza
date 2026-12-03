@@ -1,0 +1,15 @@
+{
+  "name": "normativa-docente",
+  "private": true,
+  "type": "module",
+  "description": "Herramienta gratuita de normativa educativa (BOE y BOJA) para docentes",
+  "scripts": {
+    "textos": "node scripts/fetch_textos.mjs",
+    "build": "node scripts/build.mjs",
+    "novedades": "node scripts/check_novedades.mjs",
+    "test": "node --test scripts/lib.test.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0"
+  }
+}

@@ -1,0 +1,58 @@
+name: Actualización semanal de normativa
+
+# Cada lunes descarga de nuevo el texto literal (BOE consolidado y BOJA),
+# regenera los datos de la web, revisa los sumarios del BOE y del BOJA
+# y propone los cambios en una pull request para revisarlos antes de publicarlos.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: npm ci
+      - run: npm test
+      - name: Descargar texto literal
+        id: textos
+        continue-on-error: true
+        run: npm run textos 2>&1 | tee textos.log
+      - run: npm run build
+      - name: Revisar sumarios BOE y BOJA
+        run: npm run novedades
+      - name: Abrir aviso con las novedades
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s novedades.md ]; then
+            gh issue create --title "Novedades normativas $(date +%d/%m/%Y)" --body-file novedades.md
+          fi
+      - name: Proponer cambios
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: actualizacion-semanal
+          commit-message: "Actualización semanal del texto de las normas"
+          title: "Actualización semanal del texto de las normas"
+          body: |
+            Cambios detectados en la descarga semanal del BOE y del BOJA.
+            Revisa el diff de `data/textos/` antes de fusionar: al fusionar se publica en la web.
+          add-paths: |
+            data/textos/**
+            data/estado.json
+            site/data/**
