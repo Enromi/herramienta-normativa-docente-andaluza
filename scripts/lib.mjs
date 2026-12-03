@@ -55,12 +55,17 @@ export const SOLO_INDICE = /^(Artículo|Capítulo|CAPÍTULO|Sección|SECCIÓN|Di
 // Une las líneas partidas por el maquetado del PDF, salvo fin de frase o inicio de enumeración.
 export const uneLineas = t => t.replace(/([^.:;])\n(?!\s*(?:[a-zñ]\)|\d+\.|[–•\-]|[A-ZÁÉÍÓÚ]\)))/g, '$1 ');
 
-// Quita entradas que solo son el índice de la norma y, si una referencia se repite, se queda con la más larga.
+// Depura el troceado: el índice y las citas del preámbulo van antes del articulado, así que
+// si hay índice se descarta todo lo anterior al último «Artículo 1» y, si una referencia
+// se repite, se conserva la última aparición.
 export function depura(arts) {
-  const utiles = arts.filter(a => a.texto && !a.texto.split('\n').every(l => SOLO_INDICE.test(l.trim())));
-  const mejor = new Map();
-  for (const a of utiles) { const p = mejor.get(a.ref); if (!p || a.texto.length > p.texto.length) mejor.set(a.ref, a); }
-  return utiles.filter(a => mejor.get(a.ref) === a);
+  // Solo si hay índice (el «Artículo 1» aparece más de una vez), para no perder disposiciones de un decreto aprobatorio.
+  const unos = arts.map((a, i) => a.ref === 'Artículo 1' ? i : -1).filter(i => i >= 0);
+  const cuerpo = unos.length > 1 ? arts.slice(unos[unos.length - 1]) : arts;
+  const utiles = cuerpo.filter(a => a.texto && !a.texto.split('\n').every(l => SOLO_INDICE.test(l.trim())));
+  const ultima = new Map();
+  utiles.forEach((a, i) => ultima.set(a.ref, i));
+  return utiles.filter((a, i) => ultima.get(a.ref) === i);
 }
 
 // Trocea un texto normativo en artículos y disposiciones. Se detiene en el primer ANEXO.
