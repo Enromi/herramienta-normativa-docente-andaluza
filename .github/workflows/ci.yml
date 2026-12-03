@@ -19,6 +19,8 @@ jobs:
       - run: npm test
       - name: Descarga de prueba de todas las normas
         run: npm run textos
+      - name: Diagnóstico temporal del PDF del Decreto 102/2023
+        run: node scripts/diagnostico.mjs https://www.juntadeandalucia.es/eboja/2023/90/BOJA23-090-00035-8471-01_00283504.pdf || node scripts/diagnostico.mjs https://www.juntadeandalucia.es/eboja/2023/90/BOJA23-090-00029-8469-01_00283498.pdf
       - name: Informe de calidad de los textos
         if: always()
         run: node scripts/resumen.mjs
