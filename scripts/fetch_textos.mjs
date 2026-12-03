@@ -5,7 +5,7 @@
 // Uso: node scripts/fetch_textos.mjs [id ...]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import * as cheerio from 'cheerio';
-import { get, limpia, pdfATexto, quitaRuidoBoja, troceaArticulos, normaliza } from './lib.mjs';
+import { get, limpia, pdfATexto, quitaRuidoBoja, troceaArticulos, normaliza, depura } from './lib.mjs';
 
 const API = 'https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/';
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
@@ -30,7 +30,7 @@ async function boe(n) {
     const titulo = $b.attr('titulo') || '';
     const cab = ps[0].c.includes('articulo') ? ps.shift().t : titulo;
     const texto = ps.filter(p => !/nota_pie/.test(p.c)).map(p => p.t).join('\n');
-    const m = cab.match(/^(Artículo\s+\S+|Disposición\s+\S+(?:\s+\S+)?)\.?\s*(.*)$/i);
+    const m = cab.match(/^(Artículo\s+(?:\d+|único)(?:\s*(?:bis|ter|quater|quinquies|sexies))?|Disposición\s+(?:adicional|transitoria|derogatoria|final)\s+[^.]{1,40}?)\.\s*(.*)$/i);
     articulos.push({
       ref: m ? m[1].replace(/\.$/, '') : titulo,
       titulo: m ? m[2].replace(/\.$/, '') : '',
@@ -39,7 +39,7 @@ async function boe(n) {
       vigencia: v.attr('fecha_vigencia') || null,
     });
   });
-  return { actualizado, consolidado: true, articulos };
+  return { actualizado, consolidado: true, articulos: depura(articulos) };
 }
 
 function compruebaTitulo(texto, n) {

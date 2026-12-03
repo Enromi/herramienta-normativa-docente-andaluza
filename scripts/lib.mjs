@@ -48,7 +48,20 @@ export function quitaRuidoBoja(texto) {
     .join('\n');
 }
 
-const CABECERA = /^(Artículo\s+\d+(?:\s*(?:bis|ter|quater))?\.|Disposición\s+(?:adicional|transitoria|derogatoria|final)\s+[\wáéíóú]*\.?)/i;
+// Cabeceras de artículos y disposiciones. Sin flag i: «artículo 149» en minúscula es una cita, no una cabecera.
+const CABECERA = /^((?:Artículo|ARTÍCULO)\s+(?:\d+|único|ÚNICO)(?:\s*(?:bis|ter|quater|quinquies|sexies))?\.|(?:Disposición|DISPOSICIÓN)\s+(?:adicional|transitoria|derogatoria|final|ADICIONAL|TRANSITORIA|DEROGATORIA|FINAL)\s+[^.\n]{1,40}?\.)/;
+export const SOLO_INDICE = /^(Artículo|Capítulo|CAPÍTULO|Sección|SECCIÓN|Disposición|DISPOSICIÓN|Título|TÍTULO|ANEXO|Anexo)\b/;
+
+// Une las líneas partidas por el maquetado del PDF, salvo fin de frase o inicio de enumeración.
+export const uneLineas = t => t.replace(/([^.:;])\n(?!\s*(?:[a-zñ]\)|\d+\.|[–•\-]|[A-ZÁÉÍÓÚ]\)))/g, '$1 ');
+
+// Quita entradas que solo son el índice de la norma y, si una referencia se repite, se queda con la más larga.
+export function depura(arts) {
+  const utiles = arts.filter(a => a.texto && !a.texto.split('\n').every(l => SOLO_INDICE.test(l.trim())));
+  const mejor = new Map();
+  for (const a of utiles) { const p = mejor.get(a.ref); if (!p || a.texto.length > p.texto.length) mejor.set(a.ref, a); }
+  return utiles.filter(a => mejor.get(a.ref) === a);
+}
 
 // Trocea un texto normativo en artículos y disposiciones. Se detiene en el primer ANEXO.
 export function troceaArticulos(texto) {
@@ -68,9 +81,7 @@ export function troceaArticulos(texto) {
     }
   }
   if (actual) out.push(actual);
-  // Une líneas partidas por el maquetado del PDF (línea que no acaba en punto ni dos puntos).
-  return out.map(a => ({ ...a, texto: a.texto.replace(/([^.:;])\n(?=[a-záéíóúñ(])/g, '$1 ').trim() }))
-    .filter(a => a.texto.length > 0 || a.titulo.length > 0);
+  return depura(out.map(a => ({ ...a, texto: uneLineas(a.texto).trim() })));
 }
 
 export const normaliza = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

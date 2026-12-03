@@ -14,3 +14,11 @@ test('quita cabeceras de página del BOJA', () => {
   const t = 'Artículo 1. Objeto.\nNúmero 90 - Lunes, 15 de mayo de 2023 página 8471/3\n00283504\nTexto.';
   assert.equal(quitaRuidoBoja(t), 'Artículo 1. Objeto.\nTexto.');
 });
+
+test('ordinales compuestos, bis, citas en minúscula e índice inicial', () => {
+  const t = `ÍNDICE\nArtículo 1. Objeto.\nArtículo 2. Ámbito.\nArtículo 1. Objeto.\nEsta orden regula\nla evaluación en su\nProyecto educativo.\nArtículo 2. Ámbito.\nSe aplica según el\nartículo 149 de la Constitución.\nArtículo 2 bis. Añadido.\nTexto bis.\nDisposición final vigésima primera. Vigor.\nAl día siguiente.`;
+  const a = troceaArticulos(t);
+  assert.deepEqual(a.map(x => x.ref), ['Artículo 1', 'Artículo 2', 'Artículo 2 bis', 'Disposición final vigésima primera']);
+  assert.equal(a[0].texto, 'Esta orden regula la evaluación en su Proyecto educativo.');
+  assert.match(a[1].texto, /artículo 149/);
+});
