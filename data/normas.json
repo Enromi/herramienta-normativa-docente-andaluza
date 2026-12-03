@@ -932,7 +932,7 @@
   "estado": "vigente",
   "verificado": false,
   "enlace": "https://www.juntadeandalucia.es/boja/2011/132/",
-  "resumen": "Plan de convivencia, aula de convivencia, delegados de familias, compromisos educativos y de convivencia, y protocolos de actuación en sus anexos.",
+  "resumen": "Plan de convivencia, aula de convivencia, delegados de familias, compromisos educativos y de convivencia, y protocolos de actuación en sus anexos. Atención: el proyecto de orden de simplificación de julio de 2026 prevé modificarla.",
   "puntos": [
    {
     "art": "Anexo I",
@@ -1027,6 +1027,236 @@
   "fuente": {
    "tipo": "pendiente",
    "nota": "Falta la URL exacta de la disposición en el BOJA"
+  }
+ },
+ {
+  "id": "d21-2020",
+  "corto": "Decreto 21/2020 (admisión)",
+  "titulo": "Decreto 21/2020, de 17 de febrero, por el que se regulan los criterios y el procedimiento de admisión del alumnado en los centros docentes públicos y privados concertados para cursar las enseñanzas de segundo ciclo de educación infantil, educación primaria, educación especial, educación secundaria obligatoria y bachillerato",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA extraordinario de febrero de 2020",
+  "etapas": [
+   "ESO",
+   "Bachillerato"
+  ],
+  "temas": [
+   "admision",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf",
+  "resumen": "Criterios y procedimiento de admisión del alumnado en centros públicos y concertados, y número máximo de alumnos por unidad.",
+  "puntos": [
+   {
+    "art": "Art. 5.1",
+    "texto": "Número máximo de alumnado por unidad: 25 en segundo ciclo de Infantil y en Primaria, 30 en ESO y 35 en Bachillerato.",
+    "temas": [
+     "admision",
+     "centros"
+    ]
+   },
+   {
+    "art": "Procedimiento",
+    "texto": "Regula los criterios de prioridad (hermanos, proximidad del domicilio, renta, discapacidad, etc.), el sorteo público y las reclamaciones y recursos contra las listas de admitidos.",
+    "temas": [
+     "admision",
+     "procedimiento"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf"
+   ],
+   "debe_contener": "Decreto 21/2020"
+  }
+ },
+ {
+  "id": "o-admision",
+  "corto": "Orden 20/02/2020 (admisión, desarrollo)",
+  "titulo": "Orden de 20 de febrero de 2020, por la que se desarrolla el procedimiento de admisión del alumnado en los centros docentes públicos y privados concertados (modificada por la Orden de 11 de enero de 2026)",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA de febrero de 2020; modificación en BOJA de 15/01/2026",
+  "etapas": [
+   "ESO",
+   "Bachillerato"
+  ],
+  "temas": [
+   "admision"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://laadministracionaldia.inap.es/noticia.asp?id=1262278",
+  "resumen": "Desarrolla el procedimiento de admisión: solicitudes, baremación, plazos y adjudicación. La Orden de 11/01/2026 cambió cómo se fija cada año la ratio por unidad.",
+  "puntos": [
+   {
+    "art": "Art. 4.2 (redacción de 2026)",
+    "texto": "La Dirección General competente en planificación educativa fija cada año, por resolución, el número de alumnos por unidad para el proceso de admisión, dentro de los máximos del art. 5.1 del Decreto 21/2020.",
+    "temas": [
+     "admision"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "pendiente",
+   "nota": "Falta la URL de la disposición en el BOJA"
+  }
+ },
+ {
+  "id": "trebep",
+  "corto": "TREBEP (permisos del personal público)",
+  "titulo": "Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público",
+  "ambito": "Estatal",
+  "rango": "Real decreto legislativo",
+  "diario": "BOE núm. 261, de 31/10/2015",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": false,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719",
+  "resumen": "Marco básico de derechos y deberes del personal funcionario, incluido el docente: permisos, vacaciones, situaciones administrativas y régimen disciplinario.",
+  "puntos": [
+   {
+    "art": "Arts. 48 y 49",
+    "texto": "Permisos de los funcionarios públicos y permisos por motivos de conciliación, nacimiento, cuidado de menores y violencia de género.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 52 a 54",
+    "texto": "Código de conducta, principios éticos y principios de conducta del personal empleado público.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2015-11719"
+  }
+ },
+ {
+  "id": "inst-moviles",
+  "corto": "Instrucción 4/12/2023 (móviles)",
+  "titulo": "Instrucción de 4 de diciembre de 2023, de la Viceconsejería de Desarrollo Educativo y Formación Profesional, sobre el uso de teléfonos móviles en los centros educativos de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Instrucción",
+  "diario": "No se publica en BOJA (instrucción de la Viceconsejería)",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": false,
+  "enlace": "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucción-4-de-diciembre-de-Viceconsejería-1.pdf",
+  "resumen": "Limita el uso del teléfono móvil por el alumnado durante la jornada escolar. Los centros concretan las normas en su Reglamento de organización y funcionamiento.",
+  "puntos": [
+   {
+    "art": "Contenido",
+    "texto": "Restringe el uso de móviles del alumnado en el horario escolar, salvo uso pedagógico autorizado o necesidades justificadas; el centro puede retirar el dispositivo según su ROF.",
+    "temas": [
+     "convivencia",
+     "centros"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "pendiente",
+   "nota": "Instrucción sin publicación en BOJA; copia en blog de centro"
+  }
+ },
+ {
+  "id": "inst-neae",
+  "corto": "Instrucciones 8/03/2017 (protocolo NEAE)",
+  "titulo": "Instrucciones de 8 de marzo de 2017, de la Dirección General de Participación y Equidad, por las que se actualiza el protocolo de detección, identificación del alumnado con necesidades específicas de apoyo educativo y organización de la respuesta educativa",
+  "ambito": "Andalucía",
+  "rango": "Instrucción",
+  "diario": "No se publica en BOJA (instrucciones de la Dirección General)",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": false,
+  "enlace": "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf",
+  "resumen": "Protocolo de detección e identificación del alumnado NEAE, evaluación psicopedagógica, dictamen de escolarización y medidas de atención educativa. Comprobar actualizaciones posteriores.",
+  "puntos": [
+   {
+    "art": "Detección",
+    "texto": "Indicios de NEAE detectados por el equipo docente o la familia, reunión del equipo docente con orientación y aplicación de medidas generales antes de solicitar la evaluación psicopedagógica.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Evaluación psicopedagógica",
+    "texto": "La realiza el departamento de orientación o el EOE y concluye con un informe que determina si existe NEAE y la respuesta educativa.",
+    "temas": [
+     "diversidad"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "pendiente",
+   "nota": "Sin publicación en BOJA; buscar copia oficial en el portal de la Consejería"
+  }
+ },
+ {
+  "id": "proy-simplificacion",
+  "corto": "Proyecto de orden de simplificación (2026)",
+  "titulo": "Proyecto de Orden por la que se establecen medidas para la mejora de la organización, el funcionamiento y la gestión del sistema educativo en las enseñanzas no universitarias de Andalucía (borrador de 31/07/2026)",
+  "ambito": "Andalucía",
+  "rango": "Proyecto de orden",
+  "diario": "Borrador 1, de 31/07/2026, en tramitación",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "centros",
+   "convivencia",
+   "admision",
+   "profesorado"
+  ],
+  "estado": "tramitacion",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/sites/default/files/2026-08/04%20Orden%20simplificacion%20limpia_20260731.pdf",
+  "resumen": "NO VIGENTE. Borrador que modificaría numerosas órdenes: convivencia (20/06/2011), admisión (20/02/2020), Escuela: Espacio de Paz, formación del profesorado, CEP, función directiva, libros de texto, plurilingüismo, entre otras.",
+  "puntos": [
+   {
+    "art": "Normas afectadas",
+    "texto": "Prevé modificar, entre otras, la Orden de 20 de junio de 2011 de convivencia, la Orden de 20 de febrero de 2020 de admisión, la Orden de 9 de noviembre de 2020 de función directiva y la Orden de 16 de octubre de 2006 de formación permanente.",
+    "temas": [
+     "centros",
+     "convivencia",
+     "admision"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "ninguna",
+   "nota": "Borrador: no hay texto en vigor"
   }
  }
 ]
