@@ -25,12 +25,13 @@ export async function get(url, { accept = '*/*', intentos = 4 } = {}) {
 export const limpia = s => s.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 
 // Convierte un PDF del BOJA en texto plano con pdftotext (poppler-utils).
+// -layout es necesario: sin él, pdftotext desordena párrafos de la misma página.
 export function pdfATexto(buffer) {
   const dir = mkdtempSync(join(tmpdir(), 'boja-'));
   try {
     const f = join(dir, 'd.pdf');
     writeFileSync(f, buffer);
-    return execFileSync('pdftotext', ['-enc', 'UTF-8', f, '-'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8');
+    return execFileSync('pdftotext', ['-enc', 'UTF-8', '-layout', f, '-'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
