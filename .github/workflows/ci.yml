@@ -17,8 +17,11 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: npm ci
       - run: npm test
-      - name: Prueba de descarga (una norma del BOE y una del BOJA)
-        run: node scripts/fetch_textos.mjs rd217 d102
+      - name: Descarga de prueba de todas las normas
+        run: npm run textos
+      - name: Informe de calidad de los textos
+        if: always()
+        run: node scripts/resumen.mjs
       - run: npm run build
       - name: Resumen
         run: cat site/data/version.json
