@@ -49,10 +49,24 @@ npx serve site      # o cualquier servidor estático
 - **Settings → Pages → Source: GitHub Actions** para publicar la web. En el plan gratuito de GitHub, Pages solo funciona con repositorios públicos.
 - **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, para que la actualización semanal pueda proponer cambios.
 
+## Asistente IA (gratuito)
+
+El botón «Redactar respuesta con IA» envía la pregunta y los artículos que ha encontrado el buscador a un pequeño servicio en `worker/` (Cloudflare Workers, plan Free). El modelo (Gemma 4 en Workers AI) redacta la respuesta usando **solo** esos artículos y los cita con [1], [2]…
+
+- Coste 0 €: el plan gratuito incluye 10.000 neuronas al día (unas 500 preguntas). Si se agota, la web lo avisa y el buscador sigue funcionando. El cupo se renueva a las 00:00 UTC.
+- Límite de 6 preguntas por minuto y por persona, para repartir el cupo.
+- Puesta en marcha:
+  1. Crea una cuenta gratuita en Cloudflare.
+  2. En `worker/wrangler.toml`, ajusta `ORIGEN` a la dirección de la web.
+  3. Desde `worker/`: `npx wrangler login` y `npx wrangler deploy`.
+  4. Copia la URL que devuelve en `site/config.js` (`window.ASISTENTE_URL`).
+
+Mientras `ASISTENTE_URL` esté vacío, el botón no aparece.
+
 ## Próximas fases
 
-- Ampliar el catálogo: instrucciones de inicio de curso, NEAE, permisos y licencias, admisión.
-- Asistente IA gratuito que redacta una respuesta en lenguaje natural usando **solo** los artículos encontrados y citándolos (Cloudflare Workers AI, plan gratuito con cupo diario; si se agota, la web sigue funcionando con el buscador).
+- Seguir ampliando el catálogo: instrucciones de inicio de curso, permisos y licencias del profesorado andaluz, plurilingüismo.
+- Alternativa sin servidor: modelo dentro del navegador (WebLLM) para equipos con WebGPU, sin límites diarios.
 
 ## Aviso
 

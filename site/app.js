@@ -9,7 +9,7 @@ const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const raiz=w=>w.length<5?w:w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/,"")||w;
 const toks=s=>N(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w));
 const st={amb:"Todos",eta:"Todas",tema:null,q:"",sel:null};
-let D=[],A=[],IDX=new Map(),LEN=[],AVG=1;
+let ULT=null,D=[],A=[],IDX=new Map(),LEN=[],AVG=1;
 const $=id=>document.getElementById(id);
 
 function indexa(){A.forEach((a,i)=>{const ts=toks(`${a.r} ${a.t} ${a.t} ${a.x}`).map(raiz);LEN[i]=ts.length;const tf=new Map();ts.forEach(t=>tf.set(t,(tf.get(t)||0)+1));tf.forEach((c,t)=>{if(!IDX.has(t))IDX.set(t,[]);IDX.get(t).push([i,c])})});AVG=LEN.reduce((a,b)=>a+b,0)/(LEN.length||1)}
@@ -28,8 +28,8 @@ function render(){
 const tc={};D.filter(n=>(st.amb==="Todos"||n.ambito===st.amb)&&(st.eta==="Todas"||n.etapas.includes(st.eta))).forEach(n=>n.temas.forEach(t=>tc[t]=(tc[t]||0)+1));
 $("temas").innerHTML=`<button class="chip" data-t="" aria-pressed="${!st.tema}">Todos los temas</button>`+Object.keys(TEMAS).filter(t=>tc[t]).map(t=>`<button class="chip" data-t="${t}" aria-pressed="${st.tema===t}">${TEMAS[t]}<b>${tc[t]}</b></button>`).join("");
 const ts=terms(st.q);let top=null;
-if(ts.length){const ar=buscaArticulos(ts),pu=buscaPuntos(ts);top=(ar[0]&&ar[0].a.n)||(pu[0]&&pu[0].n.id);
-$("ans").innerHTML=`<div class="answer"><h2>Lo que dice la norma sobre «${E(st.q)}»</h2>`+(ar.length?ar.map(h=>{const n=porId(h.a.n);return`<div class="hit"><div class="cite"><strong>${E(h.a.r)}${h.a.t?". "+E(h.a.t):""}</strong> · ${E(n.corto)}</div><p>${hl(extracto(h.a.x,ts),ts)}</p><div class="cite"><a href="${E(h.a.u)}" target="_blank" rel="noopener">Ver en el diario oficial</a><button data-id="${n.id}">Ficha de la norma</button>${tags(n)}</div></div>`}).join(""):"")+(pu.length?`<h3 class="sub">Puntos clave relacionados</h3>`+pu.map(h=>`<div class="hit pk"><p>${hl(h.p.texto,ts)}</p><div class="cite"><strong>${E(h.p.art)}</strong><button data-id="${h.n.id}" data-i="${h.i}">${E(h.n.corto)}</button></div></div>`).join(""):"")+(!ar.length&&!pu.length?`<p class="empty">No hay artículos que coincidan. Prueba con otras palabras o quita filtros.</p>`:"")+`<p class="nota">Resultados del texto literal. Los puntos clave son resúmenes orientativos.</p></div>`;
+if(ts.length){const ar=buscaArticulos(ts),pu=buscaPuntos(ts);ULT={q:st.q,ar,pu};top=(ar[0]&&ar[0].a.n)||(pu[0]&&pu[0].n.id);
+$("ans").innerHTML=`<div class="answer"><h2>Lo que dice la norma sobre «${E(st.q)}»</h2>`+(ar.length?ar.map(h=>{const n=porId(h.a.n);return`<div class="hit"><div class="cite"><strong>${E(h.a.r)}${h.a.t?". "+E(h.a.t):""}</strong> · ${E(n.corto)}</div><p>${hl(extracto(h.a.x,ts),ts)}</p><div class="cite"><a href="${E(h.a.u)}" target="_blank" rel="noopener">Ver en el diario oficial</a><button data-id="${n.id}">Ficha de la norma</button>${tags(n)}</div></div>`}).join(""):"")+(pu.length?`<h3 class="sub">Puntos clave relacionados</h3>`+pu.map(h=>`<div class="hit pk"><p>${hl(h.p.texto,ts)}</p><div class="cite"><strong>${E(h.p.art)}</strong><button data-id="${h.n.id}" data-i="${h.i}">${E(h.n.corto)}</button></div></div>`).join(""):"")+(!ar.length&&!pu.length?`<p class="empty">No hay artículos que coincidan. Prueba con otras palabras o quita filtros.</p>`:"")+(window.ASISTENTE_URL&&(ar.length||pu.length)?`<div id="ia"><button class="go ia" id="iabtn" type="button">Redactar respuesta con IA</button></div>`:"")+`<p class="nota">Resultados del texto literal. Los puntos clave son resúmenes orientativos.</p></div>`;
 }else $("ans").innerHTML="";
 const L=D.filter(pasa);
 $("lt").textContent=(st.tema?TEMAS[st.tema]:"Todas las normas")+` · ${L.length}`;
@@ -49,6 +49,14 @@ $("f").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value;st.sel
 $("q").addEventListener("input",()=>{if(!$("q").value.trim()){st.q="";st.sel=null;render()}});
 $("ex").innerHTML=EJ.map(x=>`<button type="button">${E(x)}</button>`).join("");
 $("ex").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.textContent;$("f").requestSubmit()});
+// Asistente IA: envía la pregunta y los fragmentos encontrados; la respuesta cita [n] y enlaza al fragmento.
+async function pregunta(){const box=$("ia");if(!box||!ULT)return;const fr=[...ULT.ar.map(h=>{const n=porId(h.a.n);return{norma:n.corto,ref:h.a.r+(h.a.t?". "+h.a.t:""),texto:h.a.x,url:h.a.u,vigente:n.estado!=="tramitacion"}}),...ULT.pu.map(h=>({norma:h.n.corto,ref:h.p.art+" (resumen)",texto:h.p.texto,url:h.n.enlace,vigente:h.n.estado!=="tramitacion"}))].slice(0,8);
+box.innerHTML='<p class="empty">Redactando respuesta con los artículos encontrados…</p>';
+try{const r=await fetch(window.ASISTENTE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:ULT.q,fragmentos:fr})});const j=await r.json();if(!r.ok||!j.respuesta)throw new Error(j.error||"El asistente no está disponible ahora mismo.");
+const html=E(j.respuesta).replace(/\[(\d+)\]/g,(m,k)=>{const f=fr[+k-1];return f?`<a class="ref" href="${E(f.url)}" target="_blank" rel="noopener" title="${E(f.norma+" · "+f.ref)}">[${k}]</a>`:m}).replace(/\n+/g,"<br>");
+box.innerHTML=`<div class="iaresp"><h3 class="sub">Respuesta redactada con IA a partir de los artículos de arriba</h3><p>${html}</p><ol class="fuentes">${fr.map(f=>`<li><a href="${E(f.url)}" target="_blank" rel="noopener">${E(f.norma)} · ${E(f.ref)}</a></li>`).join("")}</ol><p class="nota">Puede contener errores: comprueba siempre los artículos citados.</p></div>`}
+catch(e){box.innerHTML=`<p class="warn">${E(e.message)}</p>`}}
+document.addEventListener("click",e=>{if(e.target.id==="iabtn")pregunta()});
 function seg(id,opts,key){const el=$(id);el.insertAdjacentHTML("beforeend",opts.map(o=>`<button class="chip" data-v="${o}" aria-pressed="${st[key]===o}">${o}</button>`).join(""));el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()})}
 seg("amb",["Todos","Estatal","Andalucía"],"amb");seg("eta",["Todas","ESO","Bachillerato","FP"],"eta");
 const h=decodeURIComponent((location.hash.match(/^#q=(.*)$/)||[])[1]||"");if(h){$("q").value=h;st.q=h}
