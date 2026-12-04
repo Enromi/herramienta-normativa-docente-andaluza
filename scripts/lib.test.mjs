@@ -80,3 +80,9 @@ test('detecta en el cuerpo de un decreto ómnibus las normas del catálogo que m
     `${'x '.repeat(200)}Según el Decreto 93/2013, de 27 de agosto, la formación del profesorado se organiza en centros.`;
   assert.deepEqual(citaCuerpo(cuerpo, p).map(x => x.id), ['d327', 'd301']);
 });
+
+test('extrae la redacción cuando el artículo entero va entre comillas sin verbo delante', () => {
+  const t = 'Artículo único. Modificación de la Orden de 20 de junio de 2011.\nSe modifica en los siguientes términos:\nUno. «Artículo 14. Actuación ante conductas de acoso escolar.\nDe conformidad con el Decreto 19/2007, los protocolos figuran en los Anexos I, II, III, IV y VIII, respectivamente».\nDos. Se añade un Anexo VIII.';
+  assert.match(extraeRedaccion(t, 'Artículo 14'), /^Artículo 14\. Actuación ante conductas de acoso escolar\.\sDe conformidad[^]*respectivamente$/);
+  assert.equal(extraeRedaccion(t, 'Artículo 15'), null);
+});
