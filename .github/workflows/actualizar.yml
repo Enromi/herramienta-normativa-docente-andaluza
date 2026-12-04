@@ -35,6 +35,9 @@ jobs:
       - name: Descargar texto literal
         continue-on-error: true
         run: npm run textos 2>&1 | tee textos.log
+      - name: Descargar el currículo de los títulos de FP
+        continue-on-error: true
+        run: npm run fp 2>&1 | tee fp.log
       - run: npm run build
       - name: Revisar sumarios BOE y BOJA
         run: npm run novedades
@@ -58,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/textos data/estado.json site/data
+          git add data/textos data/fp data/estado.json site/data
           if git diff --cached --quiet; then echo "Sin cambios en los datos"; echo "publicar=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Actualización del texto de las normas ($(date +%d/%m/%Y))"
           git push origin HEAD:main
@@ -75,6 +78,7 @@ jobs:
             Revisa el registro del flujo y el diff de `data/textos/` antes de fusionar: al fusionar se publica en la web.
           add-paths: |
             data/textos/**
+            data/fp/**
             data/estado.json
             site/data/**
 

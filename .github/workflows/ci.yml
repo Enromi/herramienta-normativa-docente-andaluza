@@ -19,6 +19,8 @@ jobs:
       - run: npm test
       - name: Descarga de prueba de todas las normas
         run: npm run textos
+      - name: Descarga de prueba del currículo de FP (muestra)
+        run: node scripts/fetch_fp.mjs --muestra 8
       - name: Informe de calidad de los textos
         if: always()
         run: node scripts/resumen.mjs

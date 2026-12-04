@@ -87,3 +87,21 @@ test('con subapartados, los epígrafes 2.1 / 2.1.1 también cortan (protocolos l
   assert.deepEqual(a.map(x => x.ref), ['Primera', 'Apartado 2', 'Apartado 2.1', 'Apartado 2.1.1']);
   assert.equal(a[3].titulo, 'Protocolo de detección');
 });
+
+test('trocea los módulos profesionales del XML de un real decreto de título de FP', async () => {
+  const { modulosDeXml } = await import('./fetch_fp.mjs');
+  const xml = `<documento><metadatos><titulo>Real Decreto 1/2099, por el que se establece el título de Técnico en Pruebas.</titulo></metadatos>
+  <analisis><referencias><texto>no es el cuerpo</texto></referencias></analisis>
+  <texto><p class="articulo">Artículo 1. Objeto.</p><p class="parrafo">Módulo profesional: Esto no es un anexo.</p>
+  <p class="anexo_num">ANEXO I</p><p class="anexo_tit">Módulos profesionales</p>
+  <p class="parrafo_2">Módulo profesional: Primeros auxilios.</p><p class="parrafo">Código: 0020.</p>
+  <p class="parrafo_2">1. Realiza la valoración inicial.</p><p class="parrafo_2">Criterios de evaluación:</p><p class="parrafo">a) Se ha asegurado la zona.</p>
+  <p class="parrafo_2">Módulo profesional: Formación y orientación laboral.</p><p class="parrafo">Código: 1709.</p><p class="parrafo">Contenidos básicos:</p>
+  <p class="anexo_num">ANEXO II</p><p class="parrafo">Espacios formativos.</p></texto></documento>`;
+  const r = modulosDeXml(xml);
+  assert.match(r.titulo, /Técnico en Pruebas/);
+  assert.deepEqual(Object.keys(r.modulos).sort(), ['0020', '1709']);
+  assert.equal(r.modulos['0020'].nombre, 'Primeros auxilios');
+  assert.match(r.modulos['0020'].texto, /a\) Se ha asegurado la zona/);
+  assert.doesNotMatch(r.modulos['1709'].texto, /Espacios/);
+});

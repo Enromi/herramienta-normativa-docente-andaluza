@@ -2,7 +2,7 @@
 //   site/data/corpus.json    fichas de normas con sus puntos clave y su historial de cambios
 //   site/data/articulos.json texto literal troceado por artículos (para el buscador y el asistente),
 //                            con la indicación de qué norma dio la redacción vigente o lo modificó después
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
 const CAMBIOS = existsSync('data/modificaciones.json') ? JSON.parse(readFileSync('data/modificaciones.json', 'utf8')).cambios : [];
@@ -52,3 +52,21 @@ const conCambios = articulos.filter(a => a.m).length;
 const futuros = articulos.filter(a => a.m?.some(m => m.tipo === 'futuro')).length;
 writeFileSync('site/data/version.json', JSON.stringify({ generado: new Date().toISOString(), normas: corpus.length, articulos: articulos.length, modificados: conCambios }));
 console.log(`${corpus.length} normas, ${articulos.length} artículos, ${conCambios} con cambios posteriores señalados (${futuros} con reformas aún no en vigor)`);
+
+// Títulos de FP: ficha andaluza de cada título (módulos y horas en Andalucía, normativa) y currículo estatal
+// de sus módulos por real decreto (site/data/fp/rd/<BOE>.json), que la web carga solo al abrir un título.
+if (existsSync('data/fp/titulos.json')) {
+  const titulos = JSON.parse(readFileSync('data/fp/titulos.json', 'utf8'));
+  mkdirSync('site/data/fp/rd', { recursive: true });
+  const rds = existsSync('data/fp/rd') ? readdirSync('data/fp/rd').filter(f => f.endsWith('.json')) : [];
+  const conRd = new Set();
+  for (const f of rds) {
+    const r = JSON.parse(readFileSync(`data/fp/rd/${f}`, 'utf8'));
+    if (!Object.keys(r.modulos).length) continue;
+    conRd.add(r.id);
+    writeFileSync(`site/data/fp/rd/${f}`, JSON.stringify({ id: r.id, titulo: r.titulo, url: r.url, modulos: r.modulos }));
+  }
+  const fp = titulos.map(t => ({ ...t, rd_texto: conRd.has(t.rd_boe) }));
+  writeFileSync('site/data/fp.json', JSON.stringify(fp));
+  console.log(`${fp.length} títulos de FP, ${conRd.size} reales decretos con currículo descargado`);
+}
