@@ -151,7 +151,7 @@ async function bojaPdf(n) {
       const r = await get(url, { accept: 'application/pdf', intentos: 2 });
       if (!r) { motivos.push(`${url}: 404`); continue; }
       texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
-    } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 80)}`); continue; } // candidato inexistente o que no es un PDF
+    } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 220)}`); continue; } // candidato inexistente o que no es un PDF
     if (!compruebaTitulo(texto, n)) {
       motivos.push(`${url}: empieza por «${texto.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3).join(' | ').slice(0, 160)}»`);
       continue;

@@ -20,6 +20,18 @@ export async function get(url, { accept = '*/*', intentos = 4 } = {}) {
       await new Promise(res => setTimeout(res, 1500 * 2 ** i));
     }
   }
+  // fetch (undici) falla con algunos servidores (p. ej. blogsaverroes): IPv6 sin ruta, cadena TLS incompleta...
+  // Último intento con curl forzando IPv4, que además dice el motivo exacto si también falla.
+  if (!/^HTTP \d/.test(ultimo?.message || '')) {
+    try {
+      const buf = execFileSync('curl', ['-sSL', '--ipv4', '--fail', '--max-time', '90', '-A', UA, url], { maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+      return new Response(buf, { status: 200 });
+    } catch (e) {
+      const causa = ultimo?.cause?.code || ultimo?.cause?.message || '';
+      const curl = (e.stderr?.toString() || '').trim().slice(0, 120);
+      throw new Error(`${ultimo?.message || 'fallo de red'}${causa ? ` [${causa}]` : ''}; curl: ${curl}`);
+    }
+  }
   throw ultimo;
 }
 
