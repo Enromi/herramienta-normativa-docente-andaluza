@@ -92,6 +92,43 @@ async function boe(n) {
   return { actualizado, consolidado: true, historial, articulos: depura(articulos) };
 }
 
+// Disposiciones del BOE que la API de legislación consolidada no recoge: sobre todo los reales decretos
+// «modificadores» (como los RD 497 a 500/2024, que adaptan los títulos de FP a la LO 3/2022), cuyo contenido
+// el BOE integra en el texto consolidado de cada norma modificada y no publica consolidados por separado.
+// Se lee el texto ORIGINAL del diario (xml.php) y su análisis (normas que lo modifican o corrigen después).
+async function boeDiario(n) {
+  const id = n.fuente.id;
+  const r = await get(`https://www.boe.es/diario_boe/xml.php?id=${id}`, { accept: 'application/xml' });
+  if (!r) throw new Error(`el BOE no tiene la disposición ${id}`);
+  const $ = cheerio.load(await r.text(), { xmlMode: true });
+  const tituloBoe = limpia($('metadatos titulo').first().text());
+  if (n.fuente.debe_contener && !normaliza(tituloBoe).includes(normaliza(n.fuente.debe_contener))) throw new Error(`el BOE ${id} es «${tituloBoe.slice(0, 120)}»`);
+  const url = `https://www.boe.es/diario_boe/txt.php?id=${id}`;
+  const articulos = [];
+  let actual = null;
+  // El análisis también tiene elementos <texto> (dentro de las referencias): el cuerpo es el que tiene párrafos.
+  const cuerpo = $('texto').filter((_, e) => $(e).children('p').length > 0).first();
+  for (const p of cuerpo.children('p').toArray()) {
+    const c = $(p).attr('class') || '';
+    const t = limpia($(p).text());
+    if (!t) continue;
+    if (/anexo_num|firma/.test(c) && !n.fuente.anexos) break; // los anexos son tablas y currículos; se enlazan
+    if (c === 'articulo') {
+      if (actual) articulos.push(actual);
+      const m = t.match(/^((?:Artículo|Disposición\s+(?:adicional|transitoria|derogatoria|final))\s+[^.]{1,40}?)\.\s*(.*)$/i);
+      actual = { ref: m ? m[1] : t.replace(/\.$/, ''), titulo: m ? m[2].replace(/\.$/, '') : '', texto: '', url };
+    } else if (actual) actual.texto += (actual.texto ? '\n' : '') + t;
+  }
+  if (actual) articulos.push(actual);
+  const historial = [];
+  $('analisis referencias posteriores posterior').each((_, e) => {
+    const rel = limpia($(e).find('palabra').first().text());
+    const texto = limpia($(e).find('texto').first().text());
+    historial.push({ relacion: rel || 'Afectada por', texto, id: $(e).attr('referencia') || null });
+  });
+  return { actualizado: null, consolidado: false, fuente_url: url, historial, articulos: depura(articulos) };
+}
+
 // Comprueba que el documento es la norma buscada mirando su TÍTULO (la primera línea que empieza
 // por Decreto, Orden, Ley…), no cualquier mención: una orden de desarrollo cita su decreto en el preámbulo.
 function compruebaTitulo(texto, n) {
@@ -99,23 +136,37 @@ function compruebaTitulo(texto, n) {
   if (!debe) return true;
   const lineas = texto.split('\n').map(l => l.trim()).filter(Boolean);
   const i = lineas.findIndex(l => /^(DECRETO|Decreto|ORDEN|Orden|LEY|Ley|RESOLUCIÓN|Resolución|INSTRUCCI|Instrucci)/.test(l));
+  // Instrucciones y circulares (secciones: true) suelen llevar antes membretes y sellos de firma: basta con que
+  // el título aparezca en las primeras líneas.
+  if (n.fuente.secciones && normaliza(lineas.slice(0, 40).join(' ')).includes(normaliza(debe))) return true;
   if (i < 0) return false;
   return normaliza(lineas.slice(i, i + 4).join(' ')).includes(normaliza(debe));
 }
 
 async function bojaPdf(n) {
+  const motivos = [];
   for (const url of n.fuente.candidatos) {
     let texto;
     try {
-      const r = await get(url, { accept: 'application/pdf', intentos: 2 });
-      if (!r) continue;
-      texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
-    } catch { continue; } // candidato inexistente o que no es un PDF
-    if (!compruebaTitulo(texto, n)) continue;
-    const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos }).map(a => ({ ...a, url }));
+      // Un candidato sin http es una copia guardada en el repositorio (data/fuentes/…), para PDF cuyo servidor no responde a GitHub.
+      let buf;
+      if (!/^https?:/.test(url)) buf = readFileSync(url);
+      else {
+        const r = await get(url, { accept: 'application/pdf', intentos: 2 });
+        if (!r) { motivos.push(`${url}: 404`); continue; }
+        buf = Buffer.from(await r.arrayBuffer());
+      }
+      texto = quitaRuidoBoja(pdfATexto(buf, { columnas: !!n.fuente.columnas }));
+    } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 220)}`); continue; } // candidato inexistente o que no es un PDF
+    if (!compruebaTitulo(texto, n)) {
+      motivos.push(`${url}: empieza por «${texto.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3).join(' | ').slice(0, 160)}»`);
+      continue;
+    }
+    const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones }).map(a => ({ ...a, url }));
     return { actualizado: null, consolidado: false, fuente_url: url, articulos };
   }
-  throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»`);
+  // Con varios candidatos (boletines antiguos por páginas) lo normal es que casi todos fallen: solo se detalla si son pocos.
+  throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»${motivos.length <= 2 ? ` (${motivos.join('; ')})` : ''}`);
 }
 
 async function bojaHtml(n) {
@@ -128,7 +179,7 @@ async function bojaHtml(n) {
   raiz.find('p,div,h1,h2,h3,h4,li').each((_, e) => { $(e).append('\n'); });
   const texto = raiz.text();
   if (!compruebaTitulo(texto, n)) throw new Error(`La página no contiene «${n.fuente.debe_contener}»`);
-  const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos }).map(a => ({ ...a, url: n.fuente.url }));
+  const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones }).map(a => ({ ...a, url: n.fuente.url }));
   return { actualizado: null, consolidado: false, fuente_url: n.fuente.url, articulos };
 }
 
@@ -159,13 +210,27 @@ async function textoDisposicion(url, debe) {
   return { texto: $('body').text(), url };
 }
 
+// Texto entre el primer epígrafe que casa con tramo[0] y el siguiente que casa con tramo[1] (tolerante a saltos de línea).
+function recorta(texto, [desde, hasta]) {
+  const re = s => new RegExp(s.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'i');
+  const i = texto.search(re(desde));
+  if (i < 0) return null;
+  const resto = texto.slice(i + 1);
+  const j = hasta ? resto.search(re(hasta)) : -1;
+  return texto.slice(i, j < 0 ? undefined : i + 1 + j);
+}
+
 async function redacciones(n) {
   const out = [];
-  for (const c of CAMBIOS.filter(c => c.norma === n.id && c.enlace && c.debe_contener && c.arts?.length && c.tipo !== 'correccion')) {
+  for (const c of CAMBIOS.filter(c => c.norma === n.id && c.enlace && c.debe_contener && c.arts?.length && !['correccion', 'deroga'].includes(c.tipo))) {
     try {
-      const { texto, url } = await textoDisposicion(c.enlace, c.debe_contener);
+      const { texto: completo, url } = await textoDisposicion(c.enlace, c.debe_contener);
+      // Una disposición que modifica varias normas (p. ej. el Decreto 483/2026) repite números de artículo:
+      // «tramo» acota la parte que modifica esta norma (desde su epígrafe hasta el siguiente).
+      const texto = c.tramo ? recorta(completo, c.tramo) : completo;
+      if (c.tramo && !texto) console.error(`  ${n.id}: ${c.por}: no se encontró el tramo «${c.tramo[0]}»`);
       for (const ref of c.arts) {
-        const nuevo = extraeRedaccion(texto, ref);
+        const nuevo = texto ? extraeRedaccion(texto, ref) : null;
         out.push({ por: c.por, ref, texto: nuevo, url });
         console.log(`  ${n.id}: ${ref} según ${c.por}: ${nuevo ? `${nuevo.length} caracteres de nueva redacción` : 'no se encontró la nueva redacción'}`);
       }
@@ -179,7 +244,7 @@ let fallos = 0;
 for (const n of normas) {
   if (solo.length && !solo.includes(n.id)) continue;
   const f = n.fuente || {};
-  const fn = { boe, boja_pdf: bojaPdf, boja_html: bojaHtml }[f.tipo];
+  const fn = { boe, boe_diario: boeDiario, boja_pdf: bojaPdf, boja_html: bojaHtml }[f.tipo];
   if (!fn) { console.log(`· ${n.id}: sin fuente descargable (${f.tipo})`); continue; }
   try {
     const r = await fn(n);

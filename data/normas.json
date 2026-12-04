@@ -1054,9 +1054,9 @@
    "profesorado"
   ],
   "estado": "vigente",
-  "verificado": false,
-  "enlace": "https://www.juntadeandalucia.es/boja/2013/170/",
-  "resumen": "Sistema andaluz de formación permanente: centros del profesorado (CEP), plan de formación del centro y modalidades de formación.",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2013/170/1",
+  "resumen": "Sistema andaluz de formación permanente: centros del profesorado (CEP), plan de formación del centro y modalidades de formación. Modificado por el Decreto 483/2026 (arts. 26 y 45).",
   "puntos": [
    {
     "art": "CEP",
@@ -1067,8 +1067,11 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta del PDF en el BOJA núm. 170 de 2013"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2013/170/BOJA13-170-00045-13897-01_00032656.pdf"
+   ],
+   "debe_contener": "Decreto 93/2013"
   }
  },
  {
@@ -1077,7 +1080,7 @@
   "titulo": "Decreto 21/2020, de 17 de febrero, por el que se regulan los criterios y el procedimiento de admisión del alumnado en los centros docentes públicos y privados concertados para cursar las enseñanzas de segundo ciclo de educación infantil, educación primaria, educación especial, educación secundaria obligatoria y bachillerato",
   "ambito": "Andalucía",
   "rango": "Decreto",
-  "diario": "BOJA extraordinario de febrero de 2020",
+  "diario": "BOJA núm. 34, de 19/02/2020",
   "etapas": [
    "ESO",
    "Bachillerato"
@@ -1088,8 +1091,8 @@
   ],
   "estado": "vigente",
   "verificado": true,
-  "enlace": "https://www.juntadeandalucia.es/boja/2020/503/",
-  "resumen": "Criterios y procedimiento de admisión del alumnado en centros públicos y concertados, y número máximo de alumnos por unidad.",
+  "enlace": "https://www.juntadeandalucia.es/boja/2020/34/1",
+  "resumen": "Criterios y procedimiento de admisión del alumnado en centros públicos y concertados, y número máximo de alumnos por unidad. Modificado por el Decreto-ley 2/2021 y por el Decreto 483/2026 (art. 43.6).",
   "puntos": [
    {
     "art": "Art. 5.1",
@@ -1109,8 +1112,11 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL del PDF del decreto en el BOJA extraordinario de 18/02/2020"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2020/34/BOJA20-034-00029-2534-01_00169991.pdf"
+   ],
+   "debe_contener": "Decreto 21/2020"
   }
  },
  {
@@ -1207,7 +1213,7 @@
   "estado": "vigente",
   "verificado": false,
   "enlace": "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucción-4-de-diciembre-de-Viceconsejería-1.pdf",
-  "resumen": "Limita el uso del teléfono móvil por el alumnado durante la jornada escolar. Los centros concretan las normas en su Reglamento de organización y funcionamiento.",
+  "resumen": "Limita el uso del teléfono móvil por el alumnado durante la jornada escolar. Los centros concretan las normas en su Reglamento de organización y funcionamiento. No se publica en el BOJA: el texto procede de la copia firmada difundida en los blogs de centros de la Junta (la copia del portal de la Consejería es una imagen escaneada sin texto).",
   "puntos": [
    {
     "art": "Contenido",
@@ -1219,8 +1225,9 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Instrucción sin publicación en BOJA; copia en blog de centro"
+   "tipo": "ninguna",
+   "nota": "Instrucción no publicada en BOJA. La única copia con texto está en blogsaverroes.juntadeandalucia.es, que no responde desde los servidores de GitHub (tiempo de espera agotado), así que el texto íntegro no se puede descargar automáticamente. Se muestran el resumen y el enlace.",
+   "url": "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucci%C3%B3n-4-de-diciembre-de-Viceconsejer%C3%ADa-1.pdf"
   }
  },
  {
@@ -1241,7 +1248,7 @@
   "estado": "vigente",
   "verificado": false,
   "enlace": "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf",
-  "resumen": "Protocolo de detección e identificación del alumnado NEAE, evaluación psicopedagógica, dictamen de escolarización y medidas de atención educativa. Comprobar actualizaciones posteriores.",
+  "resumen": "Protocolo de detección e identificación del alumnado NEAE, evaluación psicopedagógica, dictamen de escolarización y medidas de atención educativa. No se publica en el BOJA: el texto procede de la copia difundida por la Red de Orientación de Jaén (Junta de Andalucía).",
   "puntos": [
    {
     "art": "Detección",
@@ -1259,8 +1266,9 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Sin publicación en BOJA; buscar copia oficial en el portal de la Consejería"
+   "tipo": "ninguna",
+   "nota": "Instrucción no publicada en BOJA. La única copia con texto está en blogsaverroes.juntadeandalucia.es, que no responde desde los servidores de GitHub (tiempo de espera agotado), así que el texto íntegro no se puede descargar automáticamente. Se muestran el resumen y el enlace.",
+   "url": "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf"
   }
  },
  {
@@ -1299,6 +1307,1888 @@
   "fuente": {
    "tipo": "ninguna",
    "nota": "Borrador: no hay texto en vigor"
+  }
+ },
+ {
+  "id": "rd497-2024",
+  "corto": "RD 497/2024 (cursos de especialización)",
+  "titulo": "Real Decreto 497/2024, de 21 de mayo, por el que se modifican determinados reales decretos por los que se establecen en el ámbito de la Formación Profesional, cursos de especialización de grado medio y superior y se fijan sus enseñanzas mínimas",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 129, de 28/05/2024",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "curriculo"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10682",
+  "resumen": "Adapta a la LO 3/2022 y al RD 659/2023 los reales decretos de cursos de especialización (títulos o cursos anteriores a la nueva ley). Es una norma modificadora: el BOE integra sus cambios en el texto consolidado de cada real decreto de título y no la publica consolidada por separado, por eso aquí se muestra su texto original. Modificado por el RD 565/2024 (disposición adicional quinta) y corregido en el BOE de 23/05/2025.",
+  "puntos": [
+   {
+    "art": "Artículos",
+    "texto": "Actualiza los reales decretos de cada curso de especialización: identificación, módulos profesionales, formación en empresa u organismo equiparado y profesorado, conforme al RD 659/2023.",
+    "temas": [
+     "fp",
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe_diario",
+   "id": "BOE-A-2024-10682",
+   "debe_contener": "Real Decreto 497/2024"
+  }
+ },
+ {
+  "id": "rd498-2024",
+  "corto": "RD 498/2024 (FP de grado básico)",
+  "titulo": "Real Decreto 498/2024, de 21 de mayo, por el que se modifican determinados reales decretos por los que se establecen títulos de Formación Profesional de grado básico y se fijan sus enseñanzas mínimas",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 129, de 28/05/2024",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "curriculo"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10683",
+  "resumen": "Adapta a la LO 3/2022 y al RD 659/2023 los reales decretos de FP de grado básico (títulos o cursos anteriores a la nueva ley). Es una norma modificadora: el BOE integra sus cambios en el texto consolidado de cada real decreto de título y no la publica consolidada por separado, por eso aquí se muestra su texto original.",
+  "puntos": [
+   {
+    "art": "Artículo primero",
+    "texto": "Objeto y ámbito: modifica el RD 127/2014 y los RD 356/2014, 774/2015 y 73/2018, que establecen los títulos profesionales básicos.",
+    "temas": [
+     "fp"
+    ]
+   },
+   {
+    "art": "Artículos quinto a séptimo",
+    "texto": "Nueva estructura de módulos de los ciclos de grado básico (ámbitos y módulos profesionales, proyecto intermodular, itinerario personal para la empleabilidad) y carácter de los contenidos del currículo.",
+    "temas": [
+     "fp",
+     "curriculo"
+    ]
+   },
+   {
+    "art": "Artículo octavo",
+    "texto": "Nueva redacción del apartado de profesorado de los títulos de grado básico.",
+    "temas": [
+     "fp",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Disposiciones adicionales",
+    "texto": "Horas del currículo básico, nivel básico de prevención de riesgos, convalidación de ámbitos, titulación y expresión de la calificación.",
+    "temas": [
+     "fp",
+     "evaluacion"
+    ]
+   },
+   {
+    "art": "Disposición transitoria única",
+    "texto": "Aplicación de los títulos de FP Básica conforme a la ordenación anterior mientras se implanta la nueva.",
+    "temas": [
+     "fp"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe_diario",
+   "id": "BOE-A-2024-10683",
+   "debe_contener": "Real Decreto 498/2024"
+  }
+ },
+ {
+  "id": "rd499-2024",
+  "corto": "RD 499/2024 (FP de grado medio)",
+  "titulo": "Real Decreto 499/2024, de 21 de mayo, por el que se modifican determinados reales decretos por los que se establecen títulos de Formación Profesional de grado medio y se fijan sus enseñanzas mínimas",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 129, de 28/05/2024",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "curriculo"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+  "resumen": "Adapta a la LO 3/2022 y al RD 659/2023 los reales decretos de FP de grado medio (títulos o cursos anteriores a la nueva ley). Es una norma modificadora: el BOE integra sus cambios en el texto consolidado de cada real decreto de título y no la publica consolidada por separado, por eso aquí se muestra su texto original. Modificado por el RD 565/2024 (artículo 7 y disposición adicional quinta).",
+  "puntos": [
+   {
+    "art": "Artículos",
+    "texto": "Actualiza los reales decretos de los títulos de Técnico (grado medio): módulos de nueva incorporación (Itinerario personal para la empleabilidad I y II, Digitalización aplicada a los sectores productivos, Sostenibilidad aplicada al sistema productivo, Proyecto intermodular), formación en empresa u organismo equiparado y profesorado.",
+    "temas": [
+     "fp",
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe_diario",
+   "id": "BOE-A-2024-10684",
+   "debe_contener": "Real Decreto 499/2024"
+  }
+ },
+ {
+  "id": "rd500-2024",
+  "corto": "RD 500/2024 (FP de grado superior)",
+  "titulo": "Real Decreto 500/2024, de 21 de mayo, por el que se modifican determinados reales decretos por los que se establecen títulos de Formación Profesional de grado superior y se fijan sus enseñanzas mínimas",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 129, de 28/05/2024",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "curriculo"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+  "resumen": "Adapta a la LO 3/2022 y al RD 659/2023 los reales decretos de FP de grado superior (títulos o cursos anteriores a la nueva ley). Es una norma modificadora: el BOE integra sus cambios en el texto consolidado de cada real decreto de título y no la publica consolidada por separado, por eso aquí se muestra su texto original. Modificado por el RD 565/2024 (disposición adicional octava) y corregido en el BOE de 23/05/2025.",
+  "puntos": [
+   {
+    "art": "Artículos",
+    "texto": "Actualiza los reales decretos de los títulos de Técnico Superior: módulos de nueva incorporación (Itinerario personal para la empleabilidad I y II, Digitalización aplicada, Sostenibilidad aplicada, Inglés profesional, Proyecto intermodular), formación en empresa u organismo equiparado y profesorado.",
+    "temas": [
+     "fp",
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe_diario",
+   "id": "BOE-A-2024-10685",
+   "debe_contener": "Real Decreto 500/2024"
+  }
+ },
+ {
+  "id": "rd278-2023",
+  "corto": "RD 278/2023 (calendario de implantación FP)",
+  "titulo": "Real Decreto 278/2023, de 11 de abril, por el que se establece el calendario de implantación del Sistema de Formación Profesional establecido por la Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 87, de 12/04/2023",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "calendario"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-9045",
+  "resumen": "Fija los plazos de implantación del nuevo sistema de FP (grados A a E, catálogos y registros) y hasta cuándo siguen vigentes las ordenaciones anteriores.",
+  "puntos": [
+   {
+    "art": "Arts. 11 y 12",
+    "texto": "Implantación de la oferta de grados D (ciclos formativos) y grados E (cursos de especialización).",
+    "temas": [
+     "fp",
+     "calendario"
+    ]
+   },
+   {
+    "art": "Arts. 13 y 14",
+    "texto": "Régimen general e intensivo de la formación y modalidades de oferta (presencial, semipresencial y virtual).",
+    "temas": [
+     "fp"
+    ]
+   },
+   {
+    "art": "Disposición transitoria tercera",
+    "texto": "Vigencia transitoria de la ordenación anterior de los títulos de FP.",
+    "temas": [
+     "fp"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2023-9045"
+  }
+ },
+ {
+  "id": "rd127-2014",
+  "corto": "RD 127/2014 (FP Básica, títulos básicos)",
+  "titulo": "Real Decreto 127/2014, de 28 de febrero, por el que se regulan aspectos específicos de la Formación Profesional Básica de las enseñanzas de formación profesional del sistema educativo, se aprueban catorce títulos profesionales básicos, se fijan sus currículos básicos y se modifica el Real Decreto 1850/2009",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 55, de 5/03/2014",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "curriculo"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360",
+  "resumen": "Establece catorce títulos profesionales básicos (hoy ciclos de grado básico). Su articulado general ha quedado en buena parte desplazado por la LO 3/2022 y el RD 659/2023; sus títulos se adaptaron con el RD 498/2024. El BOE mantiene el texto consolidado.",
+  "puntos": [
+   {
+    "art": "Art. 7",
+    "texto": "Estructura de los títulos profesionales básicos.",
+    "temas": [
+     "fp"
+    ]
+   },
+   {
+    "art": "Art. 20",
+    "texto": "Profesorado de los ciclos de FP Básica.",
+    "temas": [
+     "fp",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Anexos",
+    "texto": "Perfil, módulos y currículo básico de cada título (con la redacción dada por el RD 498/2024).",
+    "temas": [
+     "fp",
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2014-2360"
+  }
+ },
+ {
+  "id": "rd1085-2020",
+  "corto": "RD 1085/2020 (convalidaciones FP)",
+  "titulo": "Real Decreto 1085/2020, de 9 de diciembre, por el que se establecen convalidaciones de módulos profesionales de los títulos de Formación Profesional del sistema educativo español y las medidas para su aplicación, y se modifica el Real Decreto 1147/2011, de 29 de julio",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 340, de 30/12/2020",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "procedimiento"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17274",
+  "resumen": "Regula qué módulos profesionales se convalidan, quién resuelve (centro o Ministerio), plazos y documentación.",
+  "puntos": [
+   {
+    "art": "Art. 8",
+    "texto": "Convalidaciones que resuelve la dirección del centro educativo.",
+    "temas": [
+     "fp",
+     "procedimiento"
+    ]
+   },
+   {
+    "art": "Art. 9",
+    "texto": "Convalidaciones que resuelve el Ministerio de Educación.",
+    "temas": [
+     "fp",
+     "procedimiento"
+    ]
+   },
+   {
+    "art": "Arts. 4 a 6",
+    "texto": "Solicitud, plazos y documentación de las convalidaciones.",
+    "temas": [
+     "fp",
+     "procedimiento"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2020-17274"
+  }
+ },
+ {
+  "id": "rd1558-2005",
+  "corto": "RD 1558/2005 (centros integrados de FP)",
+  "titulo": "Real Decreto 1558/2005, de 23 de diciembre, por el que se regulan los requisitos básicos de los Centros integrados de formación profesional",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 312, de 30/12/2005",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2005-21534",
+  "resumen": "Requisitos, funciones, órganos de gobierno y profesorado de los centros integrados de formación profesional (CIFP).",
+  "puntos": [
+   {
+    "art": "Arts. 5 y 6",
+    "texto": "Fines y funciones de los centros integrados.",
+    "temas": [
+     "fp",
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 12 a 14",
+    "texto": "Órganos de gobierno, nombramiento de la dirección y órganos colegiados de participación.",
+    "temas": [
+     "fp",
+     "centros"
+    ]
+   },
+   {
+    "art": "Art. 15",
+    "texto": "Profesorado, personal formador y personas expertas.",
+    "temas": [
+     "fp",
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2005-21534"
+  }
+ },
+ {
+  "id": "rd534-2024",
+  "corto": "RD 534/2024 (acceso a la universidad, PAU)",
+  "titulo": "Real Decreto 534/2024, de 11 de junio, por el que se regulan los requisitos de acceso a las enseñanzas universitarias oficiales de Grado, las características básicas de la prueba de acceso y la normativa básica de los procedimientos de admisión",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 142, de 12/06/2024",
+  "etapas": [
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "promocion",
+   "evaluacion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-11858",
+  "resumen": "Regula la prueba de acceso a la universidad (PAU) para el alumnado de Bachillerato, el acceso desde la FP de grado superior y el cálculo de la nota de acceso y admisión.",
+  "puntos": [
+   {
+    "art": "Art. 4",
+    "texto": "Acceso del alumnado con título de Bachiller.",
+    "temas": [
+     "promocion"
+    ]
+   },
+   {
+    "art": "Art. 5",
+    "texto": "Acceso con títulos de Técnico Superior de FP, de Artes Plásticas y Diseño o Deportivo Superior.",
+    "temas": [
+     "fp",
+     "promocion"
+    ]
+   },
+   {
+    "art": "Arts. 11 a 15",
+    "texto": "Características, estructura, ejercicios y calificación de la prueba; cálculo de la calificación de acceso.",
+    "temas": [
+     "evaluacion"
+    ]
+   },
+   {
+    "art": "Art. 21",
+    "texto": "Medidas de accesibilidad en la prueba para el alumnado con necesidad específica de apoyo educativo.",
+    "temas": [
+     "diversidad"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2024-11858"
+  }
+ },
+ {
+  "id": "rd1834-2008",
+  "corto": "RD 1834/2008 (especialidades y atribución docente)",
+  "titulo": "Real Decreto 1834/2008, de 8 de noviembre, por el que se definen las condiciones de formación para el ejercicio de la docencia en la educación secundaria obligatoria, el bachillerato, la formación profesional y las enseñanzas de régimen especial y se establecen las especialidades de los cuerpos docentes de enseñanza secundaria",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 287, de 28/11/2008",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-19174",
+  "resumen": "Especialidades de los cuerpos docentes de secundaria y qué materias y módulos puede impartir cada una; formación pedagógica exigida.",
+  "puntos": [
+   {
+    "art": "Art. 2",
+    "texto": "Especialidades docentes de los cuerpos de profesores de enseñanza secundaria.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 4 y 6",
+    "texto": "Asignación de módulos profesionales en FP y ampliación de la atribución de docencia.",
+    "temas": [
+     "profesorado",
+     "fp"
+    ]
+   },
+   {
+    "art": "Art. 9",
+    "texto": "Formación pedagógica y didáctica (máster) exigida para la docencia.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2008-19174"
+  }
+ },
+ {
+  "id": "rd286-2023",
+  "corto": "RD 286/2023 (asignación de materias LOMLOE)",
+  "titulo": "Real Decreto 286/2023, de 18 de abril, por el que se regula la asignación de materias en Educación Secundaria Obligatoria y en Bachillerato a las especialidades de distintos cuerpos de funcionarios docentes, y se modifican diversos reales decretos relativos a la competencia docente",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 93, de 19/04/2023",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-9553",
+  "resumen": "Qué especialidades docentes pueden impartir cada materia de ESO y Bachillerato de la LOMLOE y los ámbitos de los ciclos de grado básico.",
+  "puntos": [
+   {
+    "art": "Art. 2",
+    "texto": "Asignación de materias de ESO y Bachillerato a las especialidades docentes.",
+    "temas": [
+     "profesorado",
+     "curriculo"
+    ]
+   },
+   {
+    "art": "Art. 3",
+    "texto": "Asignación de los ámbitos no profesionales de los ciclos formativos de grado básico.",
+    "temas": [
+     "profesorado",
+     "fp"
+    ]
+   },
+   {
+    "art": "Art. 4",
+    "texto": "Ampliación de la asignación de docencia.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2023-9553"
+  }
+ },
+ {
+  "id": "rd276-2007",
+  "corto": "RD 276/2007 (oposiciones docentes)",
+  "titulo": "Real Decreto 276/2007, de 23 de febrero, por el que se aprueba el Reglamento de ingreso, accesos y adquisición de nuevas especialidades en los cuerpos docentes a que se refiere la Ley Orgánica 2/2006, de 3 de mayo, de Educación, y se regula el régimen transitorio de ingreso",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 53, de 2/03/2007",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4372",
+  "resumen": "Reglamento básico de oposiciones, accesos entre cuerpos, adquisición de especialidades y fase de prácticas del profesorado.",
+  "puntos": [
+   {
+    "art": "Arts. 17 a 22",
+    "texto": "Sistema selectivo y fase de oposición: temarios, pruebas y calificaciones.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 23 a 28",
+    "texto": "Fase de concurso, superación de las fases y listas de aspirantes seleccionados.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 29 y 30",
+    "texto": "Nombramiento como funcionario en prácticas y regulación de la fase de prácticas.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2007-4372"
+  }
+ },
+ {
+  "id": "rd800-2022",
+  "corto": "RD 800/2022 (integración PTFP en secundaria)",
+  "titulo": "Real Decreto 800/2022, de 4 de octubre, por el que se regula la integración del profesorado del Cuerpo, a extinguir, de Profesores Técnicos de Formación Profesional en el Cuerpo de Profesores de Enseñanza Secundaria, y se modifican diversas normas relativas al profesorado",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 239, de 5/10/2022",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado",
+   "fp"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-16194",
+  "resumen": "Requisitos y procedimiento para que el profesorado técnico de FP se integre en el cuerpo de profesores de enseñanza secundaria (LOMLOE, disposición adicional undécima).",
+  "puntos": [
+   {
+    "art": "Art. 3",
+    "texto": "Requisitos y condiciones para la integración.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 4 a 7",
+    "texto": "Convocatoria, acreditación de requisitos, instrucción y efectos de la integración.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Disposición final primera",
+    "texto": "Modifica el RD 1834/2008 (especialidades y asignación de módulos).",
+    "temas": [
+     "profesorado",
+     "fp"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2022-16194"
+  }
+ },
+ {
+  "id": "rd132-2010",
+  "corto": "RD 132/2010 (requisitos mínimos de centros)",
+  "titulo": "Real Decreto 132/2010, de 12 de febrero, por el que se establecen los requisitos mínimos de los centros que impartan las enseñanzas del segundo ciclo de la educación infantil, la educación primaria y la educación secundaria",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 62, de 12/03/2010",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-4132",
+  "resumen": "Instalaciones, alumnado máximo por unidad y profesorado mínimo de los centros de ESO y Bachillerato. Modificado, entre otros, por el RD 658/2024.",
+  "puntos": [
+   {
+    "art": "Arts. 14 y 15",
+    "texto": "Instalaciones y condiciones materiales de los centros de ESO y de Bachillerato.",
+    "temas": [
+     "centros"
+    ]
+   },
+   {
+    "art": "Art. 16",
+    "texto": "Relación máxima de alumnos por unidad en ESO y Bachillerato.",
+    "temas": [
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 17 y 18",
+    "texto": "Profesionales que atienden la ESO y el Bachillerato y número mínimo de profesores.",
+    "temas": [
+     "centros",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 19",
+    "texto": "Requisitos de los centros que ofrecen ciclos formativos de grado básico.",
+    "temas": [
+     "centros",
+     "fp"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2010-4132"
+  }
+ },
+ {
+  "id": "lomloe",
+  "corto": "LOMLOE (LO 3/2020, disposiciones propias)",
+  "titulo": "Ley Orgánica 3/2020, de 29 de diciembre, por la que se modifica la Ley Orgánica 2/2006, de 3 de mayo, de Educación",
+  "ambito": "Estatal",
+  "rango": "Ley orgánica",
+  "diario": "BOE núm. 340, de 30/12/2020",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "curriculo",
+   "calendario",
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-17264",
+  "resumen": "Reforma de la LOE. Sus cambios ya están en el texto consolidado de la LOE; aquí interesan sus disposiciones propias (calendario de implantación, transitorias y adicionales).",
+  "puntos": [
+   {
+    "art": "Disposición final quinta",
+    "texto": "Calendario de implantación de las modificaciones de la LOE.",
+    "temas": [
+     "calendario"
+    ]
+   },
+   {
+    "art": "Disposiciones adicionales",
+    "texto": "Medidas propias de la reforma (p. ej., evolución de la escolarización del alumnado con discapacidad, profesorado técnico de FP).",
+    "temas": [
+     "diversidad",
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2020-17264"
+  }
+ },
+ {
+  "id": "lode",
+  "corto": "LODE (LO 8/1985, derecho a la educación)",
+  "titulo": "Ley Orgánica 8/1985, de 3 de julio, reguladora del Derecho a la Educación",
+  "ambito": "Estatal",
+  "rango": "Ley orgánica",
+  "diario": "BOE núm. 159, de 4/07/1985",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-12978",
+  "resumen": "Derechos y deberes básicos del alumnado y de las familias, asociacionismo y participación de la comunidad educativa.",
+  "puntos": [
+   {
+    "art": "Artículo sexto",
+    "texto": "Derechos y deberes básicos del alumnado.",
+    "temas": [
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Artículo octavo",
+    "texto": "Derecho de reunión del alumnado; las decisiones colectivas de inasistencia a clase a partir de 3.º de ESO no se consideran conducta contraria a la convivencia si se comunican previamente.",
+    "temas": [
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Artículo cuarto",
+    "texto": "Derechos y deberes de las familias en la educación de sus hijos e hijas.",
+    "temas": [
+     "convivencia"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1985-12978"
+  }
+ },
+ {
+  "id": "lo1-1996",
+  "corto": "LO 1/1996 (protección jurídica del menor)",
+  "titulo": "Ley Orgánica 1/1996, de 15 de enero, de Protección Jurídica del Menor, de modificación parcial del Código Civil y de la Ley de Enjuiciamiento Civil",
+  "ambito": "Estatal",
+  "rango": "Ley orgánica",
+  "diario": "BOE núm. 15, de 17/01/1996",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "proteccion",
+   "convivencia"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1069",
+  "resumen": "Derechos y deberes del menor y obligación de comunicar situaciones de riesgo o desprotección; certificado negativo de delitos sexuales para trabajar con menores.",
+  "puntos": [
+   {
+    "art": "Art. 9 quáter",
+    "texto": "Deberes del alumnado menor de edad en el ámbito escolar.",
+    "temas": [
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Art. 13",
+    "texto": "Obligación de comunicar a la autoridad o a sus agentes las situaciones de riesgo o desprotección de un menor; requisito de no haber sido condenado por delitos sexuales para profesiones con contacto habitual con menores.",
+    "temas": [
+     "proteccion"
+    ]
+   },
+   {
+    "art": "Art. 2",
+    "texto": "Interés superior del menor como consideración primordial.",
+    "temas": [
+     "proteccion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1996-1069"
+  }
+ },
+ {
+  "id": "lopdgdd",
+  "corto": "LOPDGDD (LO 3/2018, protección de datos)",
+  "titulo": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales",
+  "ambito": "Estatal",
+  "rango": "Ley orgánica",
+  "diario": "BOE núm. 294, de 6/12/2018",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "proteccion",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+  "resumen": "Tratamiento de datos del alumnado y de las familias, consentimiento de menores, imágenes y derechos digitales en el ámbito educativo.",
+  "puntos": [
+   {
+    "art": "Art. 7",
+    "texto": "Consentimiento de los menores de edad (a partir de 14 años).",
+    "temas": [
+     "proteccion"
+    ]
+   },
+   {
+    "art": "Art. 83",
+    "texto": "Derecho a la educación digital: el sistema educativo garantiza la competencia digital y el uso seguro de los medios digitales.",
+    "temas": [
+     "proteccion",
+     "curriculo"
+    ]
+   },
+   {
+    "art": "Art. 92",
+    "texto": "Protección de datos de los menores en Internet: los centros educativos deben actuar con especial cuidado al publicar datos o imágenes del alumnado.",
+    "temas": [
+     "proteccion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2018-16673"
+  }
+ },
+ {
+  "id": "ley40",
+  "corto": "Ley 40/2015 (régimen jurídico, órganos colegiados)",
+  "titulo": "Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público",
+  "ambito": "Estatal",
+  "rango": "Ley",
+  "diario": "BOE núm. 236, de 2/10/2015",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "procedimiento",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566",
+  "resumen": "Funcionamiento de los órganos colegiados (Consejo Escolar, Claustro, equipos docentes en sus sesiones) y deber de abstención y recusación.",
+  "puntos": [
+   {
+    "art": "Arts. 15 a 18",
+    "texto": "Régimen de los órganos colegiados: convocatoria, quórum, adopción de acuerdos y actas.",
+    "temas": [
+     "procedimiento",
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 23 y 24",
+    "texto": "Abstención y recusación (por ejemplo, del profesorado que evalúa a un familiar).",
+    "temas": [
+     "procedimiento",
+     "evaluacion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2015-10566"
+  }
+ },
+ {
+  "id": "rd732-1995",
+  "corto": "RD 732/1995 (derechos y deberes del alumnado, supletorio)",
+  "titulo": "Real Decreto 732/1995, de 5 de mayo, por el que se establecen los derechos y deberes de los alumnos y las normas de convivencia en los centros",
+  "ambito": "Estatal",
+  "rango": "Real decreto",
+  "diario": "BOE núm. 131, de 2/06/1995",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-13291",
+  "resumen": "Derechos y deberes del alumnado y normas de convivencia en el ámbito del Ministerio. En Andalucía rigen el Decreto 327/2010 y la Orden de 20 de junio de 2011; este real decreto solo tiene carácter supletorio.",
+  "puntos": [
+   {
+    "art": "Texto completo",
+    "texto": "Derechos del alumnado (evaluación objetiva, respeto, participación), deberes y corrección de conductas en los centros de gestión estatal.",
+    "temas": [
+     "convivencia"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1995-13291"
+  }
+ },
+ {
+  "id": "lo3-2007",
+  "corto": "LO 3/2007 (igualdad de mujeres y hombres)",
+  "titulo": "Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres",
+  "ambito": "Estatal",
+  "rango": "Ley orgánica",
+  "diario": "BOE núm. 71, de 23/03/2007",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia",
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115",
+  "resumen": "Principio de igualdad en la educación y derechos de conciliación del personal.",
+  "puntos": [
+   {
+    "art": "Arts. 23 y 24",
+    "texto": "Educación para la igualdad de mujeres y hombres e integración del principio de igualdad en la política educativa.",
+    "temas": [
+     "convivencia",
+     "curriculo"
+    ]
+   },
+   {
+    "art": "Art. 44",
+    "texto": "Derechos de conciliación de la vida personal, familiar y laboral.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2007-6115"
+  }
+ },
+ {
+  "id": "rdl1-2013",
+  "corto": "RDLeg 1/2013 (derechos de las personas con discapacidad)",
+  "titulo": "Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social",
+  "ambito": "Estatal",
+  "rango": "Real decreto legislativo",
+  "diario": "BOE núm. 289, de 3/12/2013",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632",
+  "resumen": "Derecho a una educación inclusiva del alumnado con discapacidad, ajustes razonables y accesibilidad.",
+  "puntos": [
+   {
+    "art": "Arts. 16 a 21",
+    "texto": "Derecho a la educación inclusiva, contenido del derecho y valoración de las necesidades educativas.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Art. 22",
+    "texto": "Accesibilidad universal.",
+    "temas": [
+     "diversidad",
+     "centros"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2013-12632"
+  }
+ },
+ {
+  "id": "ley4-2023",
+  "corto": "Ley 4/2023 (igualdad de las personas trans y LGTBI)",
+  "titulo": "Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI",
+  "ambito": "Estatal",
+  "rango": "Ley",
+  "diario": "BOE núm. 51, de 1/03/2023",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia",
+   "proteccion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366",
+  "resumen": "Medidas en el ámbito educativo: diversidad LGTBI, protocolos frente al acoso y trato del alumnado trans conforme a su nombre.",
+  "puntos": [
+   {
+    "art": "Arts. 20 a 24",
+    "texto": "Diversidad LGTBI en el ámbito educativo, deberes de las administraciones educativas, formación docente y programas de información.",
+    "temas": [
+     "convivencia",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 60",
+    "texto": "Tratamiento del alumnado menor de edad conforme al nombre y a la identidad sentida.",
+    "temas": [
+     "convivencia",
+     "proteccion"
+    ]
+   },
+   {
+    "art": "Art. 61",
+    "texto": "Protocolos de atención al alumnado trans y contra el acoso LGTBIfóbico.",
+    "temas": [
+     "convivencia",
+     "proteccion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2023-5366"
+  }
+ },
+ {
+  "id": "ley3-2021-and",
+  "corto": "Ley 3/2021 (autoridad del profesorado, Andalucía)",
+  "titulo": "Ley 3/2021, de 26 de julio, de Reconocimiento de Autoridad del Profesorado",
+  "ambito": "Andalucía",
+  "rango": "Ley",
+  "diario": "BOE núm. 189, de 9/08/2021; publicada antes en el BOJA, texto consolidado en el BOE",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado",
+   "convivencia"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-13604",
+  "resumen": "Reconoce al profesorado andaluz la condición de autoridad pública y la presunción de veracidad de sus hechos constatados; asistencia jurídica y psicológica.",
+  "puntos": [
+   {
+    "art": "Art. 4",
+    "texto": "Derechos del profesorado en el ejercicio de la función docente.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 6",
+    "texto": "Condición de autoridad pública; los hechos constatados por el profesorado tienen presunción de veracidad.",
+    "temas": [
+     "profesorado",
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Art. 7",
+    "texto": "Asistencia jurídica y psicológica al profesorado.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 9",
+    "texto": "Responsabilidad y reparación de daños causados por el alumnado.",
+    "temas": [
+     "convivencia"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2021-13604"
+  }
+ },
+ {
+  "id": "ley4-2021-and",
+  "corto": "Ley 4/2021 (infancia y adolescencia de Andalucía)",
+  "titulo": "Ley 4/2021, de 27 de julio, de Infancia y Adolescencia de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Ley",
+  "diario": "BOE núm. 189, de 9/08/2021; publicada antes en el BOJA, texto consolidado en el BOE",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "proteccion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-13605",
+  "resumen": "Derechos de niñas, niños y adolescentes en Andalucía y actuaciones del ámbito educativo ante situaciones de riesgo o violencia.",
+  "puntos": [
+   {
+    "art": "Art. 50",
+    "texto": "Derecho a la educación y a la atención educativa.",
+    "temas": [
+     "proteccion"
+    ]
+   },
+   {
+    "art": "Art. 75",
+    "texto": "Actuaciones en el ámbito educativo.",
+    "temas": [
+     "proteccion",
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Art. 82",
+    "texto": "Deber de colaboración ante situaciones de violencia, riesgo o desprotección.",
+    "temas": [
+     "proteccion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2021-13605"
+  }
+ },
+ {
+  "id": "ley5-2023-and",
+  "corto": "Ley 5/2023 (función pública de Andalucía)",
+  "titulo": "Ley 5/2023, de 7 de junio, de la Función Pública de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Ley",
+  "diario": "BOE núm. 164, de 11/07/2023; publicada antes en el BOJA, texto consolidado en el BOE",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-16066",
+  "resumen": "Marco de la función pública andaluza: derechos, deberes, jornada, permisos y vacaciones, formación y régimen disciplinario. Se aplica al profesorado en lo no regulado por su normativa específica.",
+  "puntos": [
+   {
+    "art": "Arts. 28 a 33",
+    "texto": "Derechos individuales y colectivos, conciliación y deberes del personal.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 36 a 39",
+    "texto": "Jornada, permisos y vacaciones del personal funcionario.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 47 y 48",
+    "texto": "La formación como derecho y como deber.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2023-16066"
+  }
+ },
+ {
+  "id": "ley12-2007-and",
+  "corto": "Ley 12/2007 (igualdad de género en Andalucía)",
+  "titulo": "Ley 12/2007, de 26 de noviembre, para la promoción de la igualdad de género en Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Ley",
+  "diario": "BOE núm. 38, de 13/02/2008; publicada antes en el BOJA, texto consolidado en el BOE",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "convivencia",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-2492",
+  "resumen": "Igualdad de género en el sistema educativo andaluz: planes de igualdad, coeducación y representación en los consejos escolares.",
+  "puntos": [
+   {
+    "art": "Arts. 14 y 15",
+    "texto": "Principio de igualdad en la educación y promoción de la igualdad de género en los centros.",
+    "temas": [
+     "convivencia"
+    ]
+   },
+   {
+    "art": "Art. 18",
+    "texto": "Consejos escolares: persona que impulsa medidas de igualdad.",
+    "temas": [
+     "centros"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2008-2492"
+  }
+ },
+ {
+  "id": "d483-2026",
+  "corto": "Decreto 483/2026 (simplificación y gestión docente)",
+  "titulo": "Decreto 483/2026, de 31 de agosto, por el que se adoptan medidas para la mejora del funcionamiento del sistema educativo y de la gestión de la actividad docente en la enseñanza no universitaria en Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "centros",
+   "profesorado",
+   "admision",
+   "calendario"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/1",
+  "resumen": "Simplificación administrativa en los centros (Acuerdo de 16 de julio de 2025 con CSIF, ANPE y UGT). Modifica, entre otros, el Decreto 327/2010 (ROC de IES), el 301/2009 (calendario), el 21/2020 (admisión), el 93/2013 (formación del profesorado) y el 152/2020 (dirección). En vigor desde el 31/08/2026; las medidas que dependen de Séneca se implantan de forma gradual en dos años.",
+  "puntos": [
+   {
+    "art": "Artículo 5",
+    "texto": "Modifica el ROC de IES: Plan de Centro, proyecto educativo, autoevaluación, programaciones didácticas, elecciones al Consejo Escolar, competencias del Claustro y de la dirección, órganos de coordinación docente, ETCP, tutoría y jefaturas de departamento; deroga el artículo 87 (departamento de formación, evaluación e innovación educativa).",
+    "temas": [
+     "centros",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Artículo 15",
+    "texto": "Modifica el Decreto 152/2020: evaluación continua y valoración final del ejercicio de la dirección.",
+    "temas": [
+     "profesorado",
+     "centros"
+    ]
+   },
+   {
+    "art": "Artículo 16",
+    "texto": "Modifica el Decreto 301/2009 en lo relativo a las enseñanzas de idiomas y artísticas.",
+    "temas": [
+     "calendario"
+    ]
+   },
+   {
+    "art": "Artículo 17",
+    "texto": "Modifica el Decreto 21/2020: en la admisión solo cuentan las solicitudes en plazo y, si hay varias, se tramita la última.",
+    "temas": [
+     "admision"
+    ]
+   },
+   {
+    "art": "Artículo 18",
+    "texto": "Modifica el Decreto 93/2013: proyecto de formación y Consejo de Centro del CEP de innovación en FP.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Disposición final cuarta",
+    "texto": "Entrada en vigor el día de su publicación; implantación gradual en dos años de las medidas ligadas a Séneca.",
+    "temas": [
+     "calendario"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf"
+   ],
+   "debe_contener": "Decreto 483/2026"
+  }
+ },
+ {
+  "id": "d152-2020",
+  "corto": "Decreto 152/2020 (función directiva)",
+  "titulo": "Decreto 152/2020, de 15 de septiembre, por el que se regula el acceso a la función directiva y la formación, evaluación y reconocimiento de los directores, las directoras y los equipos directivos de los centros docentes públicos no universitarios de los que es titular la Junta de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 186, de 24/09/2020",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "centros",
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2020/186/1",
+  "resumen": "Selección, nombramiento, formación, evaluación y reconocimiento de la dirección y de los equipos directivos. Modificado por el Decreto 483/2026 (arts. 15 y 16).",
+  "puntos": [
+   {
+    "art": "Selección",
+    "texto": "Requisitos y procedimiento de selección de directores y directoras por concurso de méritos.",
+    "temas": [
+     "centros",
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Arts. 15 y 16",
+    "texto": "Evaluación continua del ejercicio de la dirección y valoración a la finalización del mandato (redacción del Decreto 483/2026).",
+    "temas": [
+     "centros",
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2020/186/BOJA20-186-00014-10655-01_00177959.pdf"
+   ],
+   "debe_contener": "Decreto 152/2020"
+  }
+ },
+ {
+  "id": "o-bilingue",
+  "corto": "Orden 28/06/2011 (enseñanza bilingüe)",
+  "titulo": "Orden de 28 de junio de 2011, por la que se regula la enseñanza bilingüe en los centros docentes de la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 135, de 12/07/2011",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "curriculo",
+   "centros",
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2011/135/1",
+  "resumen": "Organización de la enseñanza bilingüe: áreas no lingüísticas, coordinación, auxiliares de conversación y profesorado con acreditación lingüística. Modificada después (entre otras, por órdenes de 2013 y 2016): comprobar la redacción vigente.",
+  "puntos": [
+   {
+    "art": "Organización",
+    "texto": "Áreas, materias o módulos no lingüísticos impartidos en la lengua extranjera y proporción del currículo.",
+    "temas": [
+     "curriculo"
+    ]
+   },
+   {
+    "art": "Profesorado",
+    "texto": "Coordinación de la enseñanza bilingüe, profesorado de áreas no lingüísticas y su acreditación de competencia lingüística.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2011/135/d1.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/135/d2.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/135/d3.pdf"
+   ],
+   "debe_contener": "Orden de 28 de junio de 2011",
+   "columnas": true
+  }
+ },
+ {
+  "id": "o-espa",
+  "corto": "Orden 30/04/2025 (ESO para personas adultas)",
+  "titulo": "Orden de 30 de abril de 2025, por la que se regulan las enseñanzas de la etapa de Educación Secundaria Obligatoria para personas adultas en la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 86, de 8/05/2025",
+  "etapas": [
+   "ESO"
+  ],
+  "temas": [
+   "adultos",
+   "curriculo",
+   "evaluacion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2025/86/1",
+  "resumen": "Ordenación, currículo, organización por ámbitos y niveles, evaluación y titulación de la ESO para personas adultas (ESPA).",
+  "puntos": [
+   {
+    "art": "Organización",
+    "texto": "Enseñanza organizada en ámbitos y niveles, en régimen presencial, semipresencial o a distancia.",
+    "temas": [
+     "adultos"
+    ]
+   },
+   {
+    "art": "Evaluación",
+    "texto": "Evaluación, promoción entre niveles y obtención del título de Graduado en ESO.",
+    "temas": [
+     "adultos",
+     "evaluacion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2025/86/BOJA25-086-00117-6245-01_00319845.pdf"
+   ],
+   "debe_contener": "Orden de 30 de abril de 2025"
+  }
+ },
+ {
+  "id": "o-prueba-geso",
+  "corto": "Orden 21/01/2026 (prueba título ESO, mayores de 18)",
+  "titulo": "Orden de 21 de enero de 2026, por la que se regulan las pruebas para la obtención del título de Graduado en Educación Secundaria Obligatoria para personas mayores de dieciocho años en la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 14 (C1), de 22/01/2026",
+  "etapas": [
+   "ESO"
+  ],
+  "temas": [
+   "adultos",
+   "evaluacion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2026/14/c01/2",
+  "resumen": "Pruebas libres para obtener el título de Graduado en ESO las personas mayores de 18 años.",
+  "puntos": [
+   {
+    "art": "Pruebas",
+    "texto": "Convocatoria, estructura por ámbitos, tribunales, calificación y exenciones.",
+    "temas": [
+     "adultos",
+     "evaluacion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2026/14/c01/BOJA26-201401-00017-894-01_00332119.pdf"
+   ],
+   "debe_contener": "Orden de 21 de enero de 2026"
+  }
+ },
+ {
+  "id": "o-prueba-bach",
+  "corto": "Orden 21/01/2026 (prueba título Bachiller, mayores de 20)",
+  "titulo": "Orden de 21 de enero de 2026, por la que se regulan las pruebas para la obtención del título de Bachiller para personas mayores de veinte años en la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 14 (C1), de 22/01/2026",
+  "etapas": [
+   "Bachillerato"
+  ],
+  "temas": [
+   "adultos",
+   "evaluacion"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2026/14/c01/1",
+  "resumen": "Pruebas libres para obtener el título de Bachiller las personas mayores de 20 años.",
+  "puntos": [
+   {
+    "art": "Pruebas",
+    "texto": "Convocatoria, materias, tribunales, calificación y exenciones.",
+    "temas": [
+     "adultos",
+     "evaluacion"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2026/14/c01/BOJA26-201401-00029-892-01_00332116.pdf"
+   ],
+   "debe_contener": "Orden de 21 de enero de 2026"
+  }
+ },
+ {
+  "id": "o-fp-admision",
+  "corto": "Orden 10/07/2024 (admisión FP grados D y E)",
+  "titulo": "Orden de 10 de julio de 2024, por la que se regulan los criterios y el procedimiento de admisión y matriculación para cursar los grados D y E del Sistema de Formación Profesional sostenidos con fondos públicos en la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 146, de 29/07/2024",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "admision"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2024/146/29",
+  "resumen": "Criterios y procedimiento de admisión y matrícula en ciclos formativos (grado básico, medio y superior) y cursos de especialización en centros sostenidos con fondos públicos.",
+  "puntos": [
+   {
+    "art": "Admisión",
+    "texto": "Requisitos de acceso, reserva de plazas, criterios de prioridad y adjudicación.",
+    "temas": [
+     "fp",
+     "admision"
+    ]
+   },
+   {
+    "art": "Matrícula",
+    "texto": "Plazos de matrícula, pérdida de plaza y matrícula parcial.",
+    "temas": [
+     "fp",
+     "admision"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2024/146/BOJA24-146-00081-48150-01_00305099.pdf"
+   ],
+   "debe_contener": "Orden de 10 de julio de 2024"
+  }
+ },
+ {
+  "id": "o-fp-empresa",
+  "corto": "Orden 26/09/2025 (formación en empresa FP)",
+  "titulo": "Orden de 26 de septiembre de 2025, por la que se regula la fase de formación en empresa u organismo equiparado de los grados D y E del Sistema de Formación Profesional de la Comunidad Autónoma de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 187 (C1), de 29/09/2025",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2025/187/c01/2",
+  "resumen": "Fase de formación en empresa u organismo equiparado (FP dual general o intensiva): plan de formación, tutoría dual, seguimiento y evaluación. Corregida en el BOJA núm. 217, de 11/11/2025.",
+  "puntos": [
+   {
+    "art": "Plan de formación",
+    "texto": "Plan de formación del alumnado, periodos y distribución de resultados de aprendizaje entre centro y empresa.",
+    "temas": [
+     "fp"
+    ]
+   },
+   {
+    "art": "Tutoría",
+    "texto": "Funciones de la tutoría dual del centro y de la empresa y seguimiento del alumnado.",
+    "temas": [
+     "fp",
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2025/187/c01/BOJA25-218701-00037-12937-01_00326535.pdf"
+   ],
+   "debe_contener": "Orden de 26 de septiembre de 2025"
+  }
+ },
+ {
+  "id": "o-fp-modular",
+  "corto": "Orden 11/02/2026 (oferta modular FP)",
+  "titulo": "Orden de 11 de febrero de 2026, por la que se regula la oferta modular diferenciada de las enseñanzas de los grados D y E del sistema de Formación Profesional en la Comunidad Autónoma de Andalucía y se desarrolla el Catálogo Modular Andaluz de Formación Profesional",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 30 (C1), de 13/02/2026",
+  "etapas": [
+   "FP"
+  ],
+  "temas": [
+   "fp",
+   "adultos"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2026/30/c01/1",
+  "resumen": "Oferta parcial por módulos de los ciclos y cursos de especialización y Catálogo Modular Andaluz de FP.",
+  "puntos": [
+   {
+    "art": "Oferta modular",
+    "texto": "Destinatarios, acceso y organización de la oferta modular diferenciada.",
+    "temas": [
+     "fp"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2026/30/c01/BOJA26-203001-00056-2122-01_00333347.pdf"
+   ],
+   "debe_contener": "Orden de 11 de febrero de 2026"
+  }
+ },
+ {
+  "id": "d147-2002",
+  "corto": "Decreto 147/2002 (alumnado con necesidades educativas especiales)",
+  "titulo": "Decreto 147/2002, de 14 de mayo, por el que se establece la ordenación de la atención educativa a los alumnos y alumnas con necesidades educativas especiales asociadas a sus capacidades personales",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 58, de 18/05/2002",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2002/58/3",
+  "resumen": "Atención educativa del alumnado con necesidades educativas especiales: escolarización, evaluación psicopedagógica, dictamen y recursos. Anterior a la LOE y la LEA: aplicar en lo que no las contradiga.",
+  "puntos": [
+   {
+    "art": "Escolarización",
+    "texto": "Modalidades de escolarización y dictamen de escolarización.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Recursos",
+    "texto": "Medidas y recursos personales y materiales para el alumnado con NEE.",
+    "temas": [
+     "diversidad"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2002/58/3",
+   "debe_contener": "Decreto 147/2002"
+  }
+ },
+ {
+  "id": "o-evalpsico-2002",
+  "corto": "Orden 19/09/2002 (evaluación psicopedagógica y dictamen)",
+  "titulo": "Orden de 19 de septiembre de 2002, por la que se regula la realización de la evaluación psicopedagógica y el dictamen de escolarización",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 125, de 26/10/2002",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2002/125/4",
+  "resumen": "Quién hace la evaluación psicopedagógica y el dictamen de escolarización, cuándo y con qué contenido. Las Instrucciones de 8 de marzo de 2017 (protocolo NEAE) concretan su aplicación.",
+  "puntos": [
+   {
+    "art": "Evaluación psicopedagógica",
+    "texto": "Concepto, finalidad, profesionales responsables y momentos en que se realiza.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Dictamen de escolarización",
+    "texto": "Contenido del dictamen y propuesta de modalidad de escolarización del alumnado con NEE.",
+    "temas": [
+     "diversidad"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2002/125/4",
+   "debe_contener": "Orden de 19 de septiembre de 2002"
+  }
+ },
+ {
+  "id": "d167-2003",
+  "corto": "Decreto 167/2003 (educación compensatoria)",
+  "titulo": "Decreto 167/2003, de 17 de junio, por el que se establece la ordenación de la atención educativa a los alumnos y alumnas con necesidades educativas especiales asociadas a condiciones sociales desfavorecidas",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 118, de 23/06/2003",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2003/118/3",
+  "resumen": "Atención educativa al alumnado en situación de desventaja socioeducativa: planes de compensación educativa, absentismo y recursos. Anterior a la LOE y la LEA: aplicar en lo que no las contradiga.",
+  "puntos": [
+   {
+    "art": "Compensación educativa",
+    "texto": "Planes de compensación educativa en los centros y medidas para el alumnado en desventaja.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Absentismo",
+    "texto": "Prevención, seguimiento y control del absentismo escolar.",
+    "temas": [
+     "diversidad",
+     "convivencia"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2003/118/3",
+   "debe_contener": "Decreto 167/2003"
+  }
+ },
+ {
+  "id": "d227-2011",
+  "corto": "Decreto 227/2011 (libros de texto)",
+  "titulo": "Decreto 227/2011, de 5 de julio, por el que se regula el depósito, el registro y la supervisión de los libros de texto, así como el procedimiento de selección de los mismos por los centros docentes públicos de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 142, de 21/07/2011",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "curriculo",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2011/142/1",
+  "resumen": "Registro y supervisión de los libros de texto y procedimiento por el que los departamentos y el centro los seleccionan. Modificado por el Decreto 483/2026 (arts. 4, 8, 9 y 11).",
+  "puntos": [
+   {
+    "art": "Selección",
+    "texto": "Procedimiento de selección de los libros de texto por los centros públicos y periodo mínimo de vigencia.",
+    "temas": [
+     "curriculo",
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 4, 8, 9 y 11",
+    "texto": "Contenidos curriculares de los libros, registro, depósito y resolución (redacción del Decreto 483/2026).",
+    "temas": [
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2011/142/1",
+   "debe_contener": "Decreto 227/2011"
+  }
+ },
+ {
+  "id": "ley31-1995",
+  "corto": "Ley 31/1995 (prevención de riesgos laborales)",
+  "titulo": "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales",
+  "ambito": "Estatal",
+  "rango": "Ley",
+  "diario": "BOE núm. 269, de 10/11/1995",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292",
+  "resumen": "Seguridad y salud del personal docente como trabajador: evaluación de riesgos, medidas de emergencia (plan de autoprotección), protección de la maternidad y de trabajadores especialmente sensibles.",
+  "puntos": [
+   {
+    "art": "Art. 14",
+    "texto": "Derecho a una protección eficaz en materia de seguridad y salud en el trabajo.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 20",
+    "texto": "Medidas de emergencia: primeros auxilios, lucha contra incendios y evacuación.",
+    "temas": [
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 25 y 26",
+    "texto": "Protección de trabajadores especialmente sensibles y de la maternidad (adaptación del puesto).",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 29",
+    "texto": "Obligaciones del personal en materia de prevención.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1995-24292"
   }
  }
 ]
