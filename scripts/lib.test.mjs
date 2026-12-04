@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { troceaArticulos, quitaRuidoBoja, normaDeNota, extraeRedaccion } from './lib.mjs';
+import { troceaArticulos, quitaRuidoBoja, normaDeNota, extraeRedaccion, normaliza } from './lib.mjs';
 
 test('trocea artículos y disposiciones, y se detiene en el anexo', () => {
   const t = `Preámbulo del decreto.\nArtículo 1. Objeto.\nEl presente decreto tiene por objeto\nestablecer la ordenación.\nArtículo 2. Ámbito de aplicación.\nSe aplica a los centros.\nArtículo 3 bis. Otra cosa.\nTexto.\nDisposición final primera. Entrada en vigor.\nAl día siguiente.\nANEXO I\nArtículo 99. No debe salir.`;
@@ -56,4 +56,19 @@ test('con anexos: true, cada anexo es una sección (protocolos)', () => {
   assert.deepEqual(a.map(x => x.ref), ['Artículo 1', 'Artículo 2', 'Anexo I', 'Anexo II']);
   assert.equal(a[2].titulo, 'Protocolo de actuación en supuestos de acoso escolar');
   assert.match(a[2].texto, /Paso 1/);
+});
+
+test('detecta en el cuerpo de un decreto ómnibus las normas del catálogo que modifica', async () => {
+  const { patronesCatalogo, citaCuerpo, OMNIBUS } = await import('./lib.mjs');
+  const p = patronesCatalogo([
+    { id: 'd327', titulo: 'Decreto 327/2010, de 13 de julio, por el que se aprueba el Reglamento Orgánico', estado: 'vigente' },
+    { id: 'd301', titulo: 'Decreto 301/2009, de 14 de julio, por el que se regula el calendario', estado: 'vigente' },
+    { id: 'd93', titulo: 'Decreto 93/2013, de 27 de agosto, por el que se regula la formación inicial', estado: 'vigente' },
+  ]);
+  assert.ok(OMNIBUS.test(normaliza('Decreto 483/2026, de medidas de simplificación administrativa')));
+  assert.ok(!OMNIBUS.test(normaliza('Orden de 3 de mayo de 2026, por la que se convocan premios')));
+  const cuerpo = `Artículo quinto. Modificación del Decreto 327/2010, de 13 de julio.\nEl artículo 5 queda redactado como sigue: «…»\n` +
+    `Artículo sexto. Modificación del Decreto 301/2009, de 14 de julio.\nSe suprime el apartado 3 del artículo 16.\n` +
+    `${'x '.repeat(200)}Según el Decreto 93/2013, de 27 de agosto, la formación del profesorado se organiza en centros.`;
+  assert.deepEqual(citaCuerpo(cuerpo, p).map(x => x.id), ['d327', 'd301']);
 });

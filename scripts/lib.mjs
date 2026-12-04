@@ -193,3 +193,41 @@ export async function disposicionesBoja(anio, n) {
   });
   return out;
 }
+
+// Disposiciones «ómnibus» (simplificación administrativa, medidas urgentes, modificación de varios decretos…)
+// que cambian normas del catálogo sin nombrarlas en el título. A estas se les abre el texto.
+export const OMNIBUS = /(simplificacion|simplifica|racionalizacion|agilizacion|medidas urgentes|mejora de la regulacion|reduccion de cargas|(diversos|varios|determinados|distintos) (decretos|ordenes|normas)|(diversas|varias|determinadas|distintas) (ordenes|normas|disposiciones))/;
+
+// Qué normas del catálogo cita el cuerpo de una disposición como modificadas o derogadas.
+// Cuenta una cita si a menos de 250 caracteres (antes o después) aparece un verbo de cambio.
+const CAMBIO = /(modific|deroga|queda(n)? redactad|nueva redaccion|se suprime|se anade|se sustituye|se introduce)/;
+export function citaCuerpo(texto, patrones) {
+  const t = normaliza(texto).replace(/\s+/g, ' ');
+  return patrones.filter(p => {
+    for (let i = t.indexOf(p.clave); i >= 0; i = t.indexOf(p.clave, i + 1)) {
+      if (/\d/.test(t.charAt(i + p.clave.length))) continue;
+      if (CAMBIO.test(t.slice(Math.max(0, i - 250), i + p.clave.length + 250))) return true;
+    }
+    return false;
+  });
+}
+
+// Texto de una disposición del BOJA a partir de su página (sigue el enlace al PDF si lo hay).
+export async function textoBoja(url) {
+  const r = await get(url, { accept: '*/*', intentos: 2 });
+  if (!r) return '';
+  if (/pdf/.test(r.headers.get('content-type') || '') || /\.pdf$/i.test(url)) return pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: true });
+  const $ = cheerio.load(await r.text());
+  const pdf = $('a').map((_, a) => new URL($(a).attr('href') || '', url).href).get().find(h => /\.pdf$/i.test(h));
+  if (pdf) return textoBoja(pdf);
+  $('script,style,nav,header,footer,noscript').remove();
+  return $('body').text();
+}
+
+// Normas del catálogo afectadas por una disposición: primero por el título; si el título es de tipo ómnibus
+// y no cita ninguna, se lee el texto completo.
+export async function afectadas(d, patrones) {
+  const porTitulo = citaCatalogo(d.titulo, patrones);
+  if (porTitulo.length || !OMNIBUS.test(normaliza(d.titulo))) return porTitulo;
+  try { return citaCuerpo(await textoBoja(d.url), patrones).map(p => ({ ...p, cuerpo: true })); } catch { return []; }
+}
