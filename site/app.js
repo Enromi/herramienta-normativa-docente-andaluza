@@ -147,7 +147,25 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 // ---------- Estado ----------
 let D = [], A = [], IDX = new Map(), KEYS = [], LEN = [], AVG = 1, cargaA = null;
 const porId = id => D.find(n => n.id === id);
-const filtro = { amb: "Todos", eta: "Todas" };
+const filtro = { amb: "Todos", eta: "Todas", q: "", orden: store.get("nd-orden", "catalogo") };
+// Orden del catálogo de normas. «catalogo» es el orden en que están en data/normas.json (primero las normas básicas);
+// los demás desempatan con ese mismo orden (sort estable), así la LOE va antes que otras leyes orgánicas.
+const RANGO = { "Ley orgánica": 0, "Ley": 1, "Real decreto legislativo": 1.5, "Real decreto": 2, "Decreto": 3, "Orden": 4, "Instrucción": 5, "Proyecto de ley": 8, "Proyecto de orden": 9 };
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+// Fecha de la norma: la de su título («de 8 de marzo de 2017») o, si no la tiene, la de publicación en el diario.
+function fechaNorma(n) {
+  if (n._f !== undefined) return n._f;
+  const m = N(n.titulo).match(/de (\d{1,2}) de ([a-z]+) de (\d{4})/), d = (n.diario || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return n._f = m && MESES.includes(m[2]) ? +m[3] * 1e4 + (MESES.indexOf(m[2]) + 1) * 100 + +m[1] : d ? +d[3] * 1e4 + +d[2] * 100 + +d[1] : 0;
+}
+const ORDENES = {
+  catalogo: ["Recomendado", null],
+  jerarquia: ["Jerarquía normativa", (a, b) => (RANGO[a.rango] ?? 7) - (RANGO[b.rango] ?? 7) || (a.ambito === "Estatal" ? 0 : 1) - (b.ambito === "Estatal" ? 0 : 1)],
+  recientes: ["Más recientes", (a, b) => fechaNorma(b) - fechaNorma(a)],
+  antiguas: ["Más antiguas", (a, b) => fechaNorma(a) - fechaNorma(b)],
+  ambito: ["Ámbito (estatal, andaluza)", (a, b) => (a.ambito === "Estatal" ? 0 : 1) - (b.ambito === "Estatal" ? 0 : 1) || (RANGO[a.rango] ?? 7) - (RANGO[b.rango] ?? 7)],
+  alfabetico: ["Alfabético", (a, b) => a.corto.localeCompare(b.corto, "es", { numeric: true })],
+};
 let favs = store.get("nd-favs", []);
 
 function indexa() {
@@ -371,13 +389,18 @@ async function vBuscar(q) {
 }
 
 function vNormas(tema) {
-  const L = D.filter(pasa).filter(n => !tema || n.temas.includes(tema));
+  // Buscador del catálogo: cada palabra (o número, como «500/2024») tiene que aparecer en la ficha de la norma.
+  const ps = N(filtro.q).split(/[^a-z0-9/]+/).filter(Boolean);
+  const L = D.filter(pasa).filter(n => !tema || n.temas.includes(tema))
+    .filter(n => !ps.length || ps.every(p => (n._q ||= N(`${n.corto} ${n.titulo} ${n.resumen || ""} ${n.rango || ""} ${n.diario || ""} ${n.id}`)).includes(p)));
+  const cmp = (ORDENES[filtro.orden] || ORDENES.catalogo)[1]; if (cmp) L.sort(cmp);
   const t = tema && TEMAS[tema];
   const puntos = tema ? L.flatMap(n => n.puntos.filter(p => p.temas.includes(tema)).map(p => ({ n, p }))) : [];
   return `<p class="crumbs"><a href="#/">Inicio</a> › ${t ? `<a href="#/normas">Normas</a> › ${t[0]}` : "Normas"}</p>
   <h1>${t ? t[0] : "Todas las normas"}</h1><p class="lead">${t ? t[1] + "." : "Catálogo de normativa estatal y andaluza incluida en la herramienta."}</p>${filtrosHtml()}
+  <div class="filters"><input id="nq" class="field" type="search" placeholder="Buscar norma por nombre, número o tema (p. ej. 500/2024, evaluación, móviles)" value="${E(filtro.q)}" aria-label="Buscar en el catálogo de normas"><select id="norden" class="field" aria-label="Ordenar normas">${Object.entries(ORDENES).map(([k, [l]]) => `<option value="${k}"${filtro.orden === k ? " selected" : ""}>Orden: ${l}</option>`).join("")}</select><small class="nnum">${L.length} de ${D.filter(n => !tema || n.temas.includes(tema)).length} normas</small></div>
   ${puntos.length ? `<details class="puntosd" open><summary>Lo esencial sobre ${t[0].toLowerCase()} (${puntos.length} puntos clave)</summary><div class="puntos">${puntos.map(({ n, p }) => `<div><b>${E(p.art)} · <a href="#/norma/${n.id}">${E(n.corto)}</a></b><p>${E(p.texto)}</p></div>`).join("")}</div></details><h2>Normas</h2>` : ""}
-  <ul class="list">${L.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.diario)}${n.texto ? ` · ${n.texto.articulos} artículos` : ""}</small><span class="tags">${tags(n)}</span></a></li>`).join("") || `<li class="empty">Ninguna norma con estos filtros.</li>`}</ul>`;
+  <ul class="list">${L.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.rango)} · ${E(n.diario)}${n.texto ? ` · ${n.texto.articulos} artículos` : ""}</small><span class="tags">${tags(n)}</span></a></li>`).join("") || `<li class="empty">Ninguna norma con estos filtros.</li>`}</ul>`;
 }
 
 async function vNorma(id, art) {
@@ -505,7 +528,20 @@ async function vTituloFP(id, mod) {
   ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> ${E(m.nombre)} <span class="h">${m.horas ?? "—"} h</span></summary>${f ? `${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (texto original publicado en el BOE).</p>` : `<p class="nota">${sinFichaFP(m.codigo) || (t.rd_boe && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados.")}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`}</details>`; }).join("")}</div>`).join("")}
   <h2>Normativa del título</h2>
   <ul class="list">${t.normativa.map(n => `<li><a href="${E(n.enlace)}" target="_blank" rel="noopener"><strong>${E(n.texto)}</strong><small>${E(tipoN[n.tipo] || "")}</small></a></li>`).join("")}${t.todofp_boe.filter(b => /Modificaci|Actualizaci|Correci/.test(b.texto)).map(b => `<li><a href="${E(b.enlace)}" target="_blank" rel="noopener"><strong>${E(b.texto)}</strong><small>BOE · según TodoFP</small></a></li>`).join("")}</ul>
-  <p class="nota">Los RD 497/2024, 498/2024, 499/2024 y 500/2024 adaptaron todos los títulos a la Ley Orgánica 3/2022 de FP (formación en empresa, módulos comunes nuevos y horas). La distribución horaria de esta página es la que publica la Junta para Andalucía.</p>`;
+  <h2>Normativa general de FP que también se aplica</h2>
+  <ul class="list">${normasFP(t).map(([id, por]) => { const n = porId(id); return n ? `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(por)}</small><span class="tags">${tags(n)}</span></a></li>` : ""; }).join("")}</ul>
+  <p class="nota">${t.rd_2024?.length ? "Este título figura en la lista de títulos que el real decreto de 2024 adapta a la Ley Orgánica 3/2022 de FP (formación en empresa, módulos comunes nuevos, proyecto intermodular y horas). " : ""}La distribución horaria de esta página es la que publica la Junta para Andalucía.</p>`;
+}
+
+// Normas del catálogo que se aplican a un título además de su real decreto y su orden: el RD de 2024 que lo
+// adapta a la Ley 3/2022 (si el título está en su lista), la ordenación estatal y andaluza de la FP.
+function normasFP(t) {
+  const L = (t.rd_2024 || []).map(id => [id, "Modifica este título para adaptarlo a la Ley 3/2022"]);
+  L.push(["lo3-2022", "Ley de FP"], ["rd659", "Ordenación del Sistema de FP"], ["rd278-2023", "Calendario de implantación"]);
+  if (t.grado === "basico") L.push(["rd127-2014", "Títulos de grado básico y sus módulos comunes"]);
+  L.push(["rd1085-2020", "Convalidaciones"], ["d147", "Ordenación de la FP en Andalucía"], ["o-fp-eval", "Evaluación en Andalucía"],
+    ["o-fp-empresa", "Formación en empresa en Andalucía"], ["o-fp-admision", "Admisión en Andalucía"], ["o-fp-modular", "Oferta modular en Andalucía"]);
+  return L;
 }
 
 // Módulos sin ficha en un real decreto estatal: los propios de la oferta andaluza (códigos 999x) y los
@@ -584,6 +620,8 @@ document.addEventListener("input", e => {
   }
   if (e.target.id === "fpq") { filtroFP.q = e.target.value; clearTimeout(vFP.t); vFP.t = setTimeout(async () => { const pos = e.target.selectionStart; $("#main").innerHTML = await vFP(); const q = $("#fpq"); q.focus(); q.setSelectionRange(pos, pos); }, 250); }
   if (e.target.id === "fpfam") { filtroFP.fam = e.target.value; ruta(); }
+  if (e.target.id === "norden") { filtro.orden = e.target.value; store.set("nd-orden", filtro.orden); ruta(); }
+  if (e.target.id === "nq") { filtro.q = e.target.value; clearTimeout(vNormas.t); vNormas.t = setTimeout(async () => { const pos = e.target.selectionStart; await ruta(); const q = $("#nq"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 200); }
   if (e.target.dataset.nota !== undefined) { favs[+e.target.dataset.nota].nota = e.target.value; store.set("nd-favs", favs); }
 });
 window.addEventListener("hashchange", () => { cierraPanel(true); ruta(); });
