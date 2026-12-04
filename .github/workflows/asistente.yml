@@ -60,6 +60,7 @@ jobs:
             -d '{"pregunta":"¿Cuántas veces se puede repetir en la enseñanza obligatoria?","fragmentos":[{"norma":"LOE","ref":"Artículo 28","texto":"5. La permanencia en el mismo curso se considerará una medida de carácter excepcional. El alumno o alumna podrá permanecer en el mismo curso una sola vez y dos veces como máximo a lo largo de la enseñanza obligatoria.","vigente":true}]}' | tee prueba.json
           echo
           grep -q '"respuesta"' prueba.json || echo "::warning::El asistente se ha desplegado pero la prueba no devolvió respuesta. Revisa que el token tenga permiso de Workers AI."
+          grep -qE '[.!?)\]]"}$' prueba.json || echo "::warning::La respuesta de prueba parece cortada."
       - name: Conectar la web con el asistente
         id: conectar
         if: steps.secretos.outputs.hay == 'true'

@@ -57,7 +57,8 @@ export default {
     // Modelo principal y, si falla por algo distinto del cupo, el de reserva.
     for (const modelo of [env.MODELO, env.MODELO_RESERVA].filter(Boolean)) {
       try {
-        const r = await env.AI.run(modelo, { messages: mensajes, max_tokens: 600, temperature: 0.2 });
+        // Gemma 4 razona antes de responder y ese razonamiento consume tokens: se desactiva para que la respuesta no salga cortada.
+        const r = await env.AI.run(modelo, { messages: mensajes, max_tokens: 900, max_completion_tokens: 900, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
         const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
         const limpio = String(texto).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (limpio) return json({ respuesta: limpio }, 200, h);
