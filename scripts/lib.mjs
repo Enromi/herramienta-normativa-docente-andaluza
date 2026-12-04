@@ -167,6 +167,18 @@ export function extraeRedaccion(texto, ref) {
     }
     if (fin > ini) { out.push(uneLineas(t.slice(ini + 1, fin)).trim()); re.lastIndex = fin; }
   }
+  // Otra forma frecuente: «Uno. «Artículo 14. Título…»», con el artículo entero entre comillas sin verbo delante.
+  if (!out.length) {
+    const re2 = new RegExp(`«\\s*Art[íi]culo\\s+${num}\\b`, 'gi');
+    while ((m = re2.exec(t)) && out.length < 4) {
+      let prof = 0, fin = -1;
+      for (let i = m.index; i < Math.min(t.length, m.index + 12000); i++) {
+        if (t[i] === '«') prof++;
+        else if (t[i] === '»' && --prof === 0) { fin = i; break; }
+      }
+      if (fin > m.index) { out.push(uneLineas(t.slice(m.index + 1, fin)).trim()); re2.lastIndex = fin; }
+    }
+  }
   return out.length ? out.join('\n[…]\n') : null;
 }
 

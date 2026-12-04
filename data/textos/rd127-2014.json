@@ -1,0 +1,293 @@
+{
+ "id": "rd127-2014",
+ "obtenido": "2026-12-04",
+ "actualizado": "20251219T181153Z",
+ "consolidado": true,
+ "historial": [
+  {
+   "relacion": "SE DEROGA",
+   "texto": "con la excepción indicada, por Real Decreto 659/2023, de 18 de julio",
+   "id": "BOE-A-2023-16889"
+  },
+  {
+   "relacion": "SE MODIFICA",
+   "texto": "los arts. 1, anexos I a XIV y las referencias indicadas, por Real Decreto 498/2024, de 21 de mayo",
+   "id": "BOE-A-2024-10683"
+  }
+ ],
+ "articulos": [
+  {
+   "ref": "Artículo 1",
+   "titulo": "Objeto",
+   "texto": "El presente real decreto tiene por objeto:\na) (Derogada)\nb) El establecimiento, para cada uno de los títulos de Formación Profesional Básica regulado en los anexos I a XIV, del currículo básico, los parámetros básicos del contexto formativo, la correspondencia entre módulos profesionales y unidades de competencia para su acreditación o convalidación y los ciclos formativos de grado medio a los que el título permite la aplicación de criterios preferentes para la admisión en caso de concurrencia competitiva:\n1.º Anexo I: Título Profesional Básico en Servicios Administrativos.\n2.º Anexo II: Título Profesional Básico en Electricidad y Electrónica.\n3.º Anexo III: Título Profesional Básico en Fabricación y Montaje.\n4.º Anexo IV: Título Profesional Básico en Informática y Comunicaciones.\n5.º Anexo V: Título Profesional Básico en Cocina y Restauración.\n6.º Anexo VI: Título Profesional Básico en Mantenimiento de Vehículos.\n7.º Anexo VII: Título Profesional Básico en Agrojardinería y Composiciones Florales.\n8.º Anexo VIII: Título Profesional Básico en Peluquería y Estética.\n9.º Anexo IX: Título Profesional Básico en Servicios Comerciales.\n10.º Anexo X: Título Profesional Básico en Carpintería y Mueble.\n11.º Anexo XI: Título Profesional Básico en Reforma y Mantenimiento de Edificios.\n12.º Anexo XII: Título Profesional Básico en Arreglo y Reparación de Artículos Textiles y de Piel.\n13.º Anexo XIII: Título Profesional Básico en Tapicería y Cortinaje.\n14.º Anexo XIV: Título Profesional Básico en Vidriería y Alfarería.\nc) (Derogada)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a1",
+   "vigencia": "20230723",
+   "mod": {
+    "id": "BOE-A-2023-16889",
+    "norma": "Real Decreto 659/2023, de 18 de julio",
+    "desde": "2023-07-23",
+    "nota": "Se deroga, a excepción del apartado b), por la disposición derogatoria única.3 del Real Decreto 659/2023, de 18 de julio. Ref. BOE-A-2023-16889#dd-2",
+    "versiones": 3
+   }
+  },
+  {
+   "ref": "Artículo 2",
+   "titulo": "Finalidad y objetivos",
+   "texto": "Además de los fines y objetivos establecidos con carácter general para las enseñanzas de Formación Profesional, las enseñanzas conducentes a la obtención de los títulos profesionales básicos, según el artículo 40.2 de la Ley Orgánica 2/2006, de 3 de mayo, contribuirán, además, a que el alumnado adquiera o complete las competencias del aprendizaje permanente.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a2",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 3",
+   "titulo": "Ordenación de las enseñanzas de Formación Profesional Básica",
+   "texto": "1. Las enseñanzas de Formación Profesional Básica forman parte de las enseñanzas de Formación Profesional del sistema educativo y deben responder a un perfil profesional. Asimismo, se ordenarán en ciclos formativos organizados en módulos profesionales de duración variable.\n2. El perfil profesional incluirá al menos unidades de competencia de una cualificación profesional completa de nivel 1 del Catálogo Nacional de Cualificaciones Profesionales, establecido en el artículo 7 de la Ley Orgánica 5/2002, de 19 de junio, de las Cualificaciones y de la Formación Profesional.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a3",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 4",
+   "titulo": "Los módulos profesionales de las enseñanzas de Formación Profesional Básica",
+   "texto": "Los módulos profesionales de las enseñanzas de Formación Profesional Básica estarán constituidos por áreas de conocimiento teórico-prácticas cuyo objeto es la adquisición de las competencias profesionales, personales y sociales y de las competencias del aprendizaje permanente a lo largo de la vida.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a4",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 5",
+   "titulo": "El currículo de los ciclos de Formación Profesional Básica",
+   "texto": "1. Se establecen los currículos básicos de los ciclos formativos conducentes a la obtención de los títulos de formación profesional básica a los que se refiere el artículo 1.b) del presente real decreto.\n2. Las Administraciones educativas establecerán los currículos correspondientes de conformidad con lo dispuesto en los anexos del presente real decreto y en las normas que regulen las enseñanzas de Formación Profesional del sistema educativo. Además de lo establecido con carácter general para la Formación Profesional, se atenderá a las características de los alumnos y las alumnas y a sus necesidades para incorporarse a la vida activa con responsabilidad y autonomía, y se respetará el perfil profesional establecido.\nLos criterios pedagógicos se adaptarán a las características específicas de los alumnos y las alumnas y fomentarán el trabajo en equipo. Asimismo, la tutoría y la orientación educativa y profesional tendrán una especial consideración.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a5",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 6",
+   "titulo": "Duración de los ciclos formativos de la Formación Profesional Básica",
+   "texto": "1. La duración de los ciclos formativos de Formación Profesional Básica será de 2.000 horas, equivalentes a dos cursos académicos a tiempo completo. Dicha duración podrá ser ampliada a tres cursos académicos en los casos en que los ciclos formativos sean incluidos en programas o proyectos de Formación Profesional dual, con el objeto de que los alumnos y las alumnas adquieran la totalidad de los resultados de aprendizaje incluidos en el título.\n2. Los alumnos y las alumnas podrán permanecer cursando un ciclo de Formación Profesional Básica en régimen ordinario durante un máximo de cuatro años.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a6",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 7",
+   "titulo": "Estructura de los títulos profesionales básicos",
+   "texto": "Los títulos profesionales básicos tendrán la misma estructura que el resto de títulos de las enseñanzas de Formación Profesional del sistema educativo, e incluirán además las competencias del aprendizaje permanente.\nAsimismo se indicará, en la estructura de cada título, los ciclos formativos de grado medio para los que dicho título permite la aplicación de criterios de preferencia en los procedimientos de admisión siempre que la demanda de plazas supere a la oferta.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a7",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 8",
+   "titulo": "Estructura de los módulos profesionales",
+   "texto": "Los módulos profesionales de los títulos profesionales básicos estarán expresados en términos de resultados de aprendizaje, criterios de evaluación y contenidos, tomando como referencia las competencias profesionales, personales y sociales o del aprendizaje permanente que se pretenden desarrollar a través del módulo profesional. Su estructura responderá a la de los módulos profesionales del resto de enseñanzas de la Formación Profesional del sistema educativo.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a8",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 9",
+   "titulo": "Tipos de módulos profesionales",
+   "texto": "1. Los ciclos formativos de Formación Profesional Básica incluirán los siguientes módulos profesionales:\na) Módulos asociados a unidades de competencia del Catálogo Nacional de Cualificaciones Profesionales.\nb) Módulos asociados a los bloques comunes establecidos en el artículo 42.4 de la Ley Orgánica 2/2006, de 3 de mayo, según la modificación introducida por el apartado treinta y cinco del artículo único de la Ley Orgánica 8/2013, de 9 de diciembre, para la Mejora de la Calidad Educativa, que garantizarán la adquisición de las competencias del aprendizaje permanente:\nb.1 Módulo de Comunicación y Sociedad I y Módulo de Comunicación y Sociedad II, en los que se desarrollan competencias del bloque común de Comunicación y Ciencias Sociales, que incluyen las siguientes materias:\n1.ª Lengua castellana.\n2.ª Lengua Extranjera.\n3.ª Ciencias Sociales.\n4.ª En su caso, Lengua Cooficial.\nb.2 Módulo de Ciencias Aplicadas I y Ciencias Aplicadas II, en los que se desarrollan competencias de las materias del bloque común de Ciencias Aplicadas, que incluye las siguientes materias:\n1.ª Matemáticas Aplicadas al Contexto Personal y de Aprendizaje de un Campo Profesional.\n2.ª Ciencias Aplicadas al Contexto Personal y de Aprendizaje de un Campo Profesional.\nc) Módulo de formación en centros de trabajo.\nAsimismo, el currículo básico de cada título podrá incluir otros módulos no asociados a unidades de competencia relacionados con el perfil profesional del título.\n2. Los módulos profesionales de Comunicación y Sociedad y Ciencias Aplicadas tendrán como referente el currículo de las materias de la Educación Secundaria Obligatoria incluidas en el bloque común correspondiente y el perfil profesional del título de Formación Profesional en el que se incluyen.\n3. Estos módulos profesionales serán de oferta obligatoria en primero y en segundo curso y estarán contextualizados al campo profesional del perfil del título.\n4. La formación incluida para la obtención de los resultados de aprendizaje relativos a la Lengua Extranjera de los módulos profesionales de Comunicación y Sociedad I y II podrá ser ofertada en unidades formativas diferenciadas cuando así se precise en función de la acreditación de la competencia lingüística del profesorado que imparta el ciclo.\n5. La carga horaria del conjunto de los módulos profesionales de Comunicación y Sociedad y Ciencias Aplicadas será, con carácter general, entre el 35% y el 40% de la duración total del ciclo, incluida una hora de tutoría semanal. No obstante, para determinados grupos específicos, las Administraciones educativas podrán reducir el mínimo hasta el 22% de dicha duración, garantizando, en cualquier caso, la adquisición de todos los resultados de aprendizaje de los citados módulos profesionales.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a9",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 10",
+   "titulo": "Módulo profesional de formación en centros de trabajo",
+   "texto": "1. El módulo profesional de formación en centro de trabajo responderá a lo establecido con carácter general para el conjunto de las enseñanzas de Formación Profesional del sistema educativo.\n2. Las Administraciones educativas determinarán el momento en el que debe cursarse el módulo profesional de formación en centros de trabajo, en función de las características del programa y de la disponibilidad de puestos formativos en las empresas.\n3. Las Administraciones educativas garantizarán que, con anterioridad al inicio del módulo de formación en centros de trabajo, los alumnos y las alumnas hayan adquirido las competencias y los contenidos relativos a los riesgos específicos y las medidas de prevención en las actividades profesionales correspondientes al perfil profesional de cada título profesional básico, según se requiera en la normativa vigente en materia de prevención de riesgos laborales.\n4. Las Administraciones educativas, de forma excepcional, podrán ofrecer la realización del módulo profesional de formación en centros de trabajo establecida en estos ciclos formativos en centros educativos o en instituciones públicas. En estos casos, se dispondrán las actividades adecuadas para su desarrollo bajo la supervisión de un profesional que cumpla la función de tutor o tutora de empresa, que responda a un perfil adecuado a los resultados de aprendizaje del módulo y que no imparta docencia en el ciclo formativo.\n5. Asimismo, también de forma excepcional, las Administraciones educativas podrán disponer medidas de prelación para los alumnos y las alumnas con discapacidad en la selección de las empresas que participan en la impartición del módulo de formación en centros de trabajo, a fin de garantizar sus derechos en relación con lo dispuesto en la normativa vigente en materia de accesibilidad universal y diseño para todos.\n6. La duración de este módulo profesional representará, con carácter general, un mínimo del 12% de la duración total del ciclo formativo.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a10",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 11",
+   "titulo": "Competencias y contenidos de carácter transversal",
+   "texto": "1. Todos los ciclos formativos de Formación Profesional Básica incluirán de forma transversal en el conjunto de módulos profesionales del ciclo los aspectos relativos al trabajo en equipo, a la prevención de riesgos laborales, al emprendimiento, a la actividad empresarial y a la orientación laboral de los alumnos y las alumnas, que tendrán como referente para su concreción las materias de la educación básica y las exigencias del perfil profesional del título y las de la realidad productiva.\n2. Además, se incluirán aspectos relativos a las competencias y los conocimientos relacionados con el respeto al medio ambiente y, de acuerdo con las recomendaciones de los organismos internacionales y lo establecido en la Ley Orgánica 8/2013, de 9 de diciembre, con la promoción de la actividad física y la dieta saludable, acorde con la actividad que se desarrolle.\n3. Asimismo, tendrán un tratamiento transversal las competencias relacionadas con la compresión lectora, la expresión oral y escrita, la comunicación audiovisual, las Tecnologías de la Información y la Comunicación y la Educación Cívica y Constitucional.\n4. Las Administraciones educativas fomentarán el desarrollo de los valores que fomenten la igualdad efectiva entre hombres y mujeres y la prevención de la violencia de género y de los valores inherentes al principio de igualdad de trato y no discriminación por cualquier condición o circunstancia personal o social, especialmente en relación con los derechos de las personas con discapacidad, así como el aprendizaje de los valores que sustentan la libertad, la justicia, la igualdad, el pluralismo político, la paz y el respeto a los derechos humanos y frente a la violencia terrorista, la pluralidad, el respeto al Estado de derecho, el respeto y consideración a las víctimas del terrorismo y la prevención del terrorismo y de cualquier tipo de violencia.\n5. Las Administraciones educativas garantizarán la certificación de la formación necesaria en materia de prevención de riesgos laborales cuando así lo requiera el sector productivo correspondiente al perfil profesional del título. Para ello, se podrá organizar como una unidad formativa específica en el módulo profesional de formación en centros de trabajo.\n6. Para garantizar la incorporación de las competencias y contenidos de carácter transversal en estas enseñanzas, en la programación educativa de los módulos profesionales que configuran cada una de las titulaciones de la Formación Profesional Básica deberán identificarse con claridad el conjunto de actividades de aprendizaje y evaluación asociadas a dichas competencias y contenidos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a11",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 12",
+   "titulo": "Organización y metodología de estas enseñanzas",
+   "texto": "1. La organización de estas enseñanzas tendrá carácter flexible para adaptarse a las distintas situaciones presentadas por los alumnos y las alumnas.\n2. La organización de las enseñanzas en los centros procurará que el número de profesores y profesoras que impartan docencia en un mismo grupo de Formación Profesional Básica sea lo más reducido posible, respetando los elementos educativos y el horario del conjunto de los módulos profesionales incluidos en el título, según lo establecido en el presente real decreto y en cada uno de los títulos profesionales básicos.\n3. La metodología de estas enseñanzas tendrá carácter globalizador y tenderá a la integración de competencias y contenidos entre los distintos módulos profesionales que se incluyen en cada título. Dicho carácter integrador deberá dirigir la programación de cada uno de los módulos y la actividad docente.\n4. La metodología empleada se adaptará a las necesidades de los alumnos y las alumnas y a la adquisición progresiva de las competencias del aprendizaje permanente, para facilitar a cada alumno y alumna la transición hacia la vida activa y ciudadana y su continuidad en el sistema educativo.\n5. Las Administraciones educativas fomentarán el desarrollo de los valores inherentes al principio de igualdad de trato y no discriminación por cualquier condición o circunstancia personal o social, con particular atención a la igualdad efectiva entre hombres y mujeres, así como a la prevención de la violencia de género, y al respeto a los derechos de las personas con discapacidad.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a12",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 13",
+   "titulo": "Atención a la diversidad",
+   "texto": "1. La Formación Profesional Básica se organiza de acuerdo con el principio de atención a la diversidad de los alumnos y las alumnas y su carácter de oferta obligatoria. Las medidas de atención a la diversidad estarán orientadas a responder a las necesidades educativas concretas de los alumnos y las alumnas y a la consecución de los resultados de aprendizaje vinculados a las competencias profesionales del título, y responderá al derecho a una educación inclusiva que les permita alcanzar dichos objetivos y la titulación correspondiente, según lo establecido en la normativa vigente en materia de derechos de las personas con discapacidad y de su inclusión social.\n2. Las Administraciones educativas promoverán medidas metodológicas de atención a la diversidad que permitan a los centros, en el ejercicio de su autonomía, una organización de las enseñanzas adecuada a las características de los alumnos y las alumnas, con especial atención en lo relativo a la adquisición de las competencias lingüísticas contenidas en los módulos profesionales de Comunicación y Sociedad I y II para los alumnos y las alumnas que presenten dificultades en su expresión oral, sin que las medidas adoptadas supongan una minoración de la evaluación de sus aprendizajes.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a13",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 14",
+   "titulo": "Tutoría",
+   "texto": "1. En los ciclos formativos de Formación Profesional Básica, la tutoría y la orientación educativa y profesional tendrán una especial consideración en la organización del ciclo formativo, para cuyo desarrollo las Administraciones educativas promoverán las medidas necesarias.\n2. La acción tutorial orientará el proceso educativo individual y colectivo de los alumnos y las alumnas y contribuirá a la adquisición de competencias sociales y a desarrollar la autoestima de los alumnos y las alumnas, así como a fomentar las habilidades y destrezas que les permitan programar y gestionar su futuro educativo y profesional.\n3. Cada grupo de Formación Profesional Básica contará con una tutoría de al menos una hora lectiva semanal en cada uno de los cursos, según lo que determinen las Administraciones educativas.\n4. El tutor o la tutora realizará una programación anual de la acción tutorial recogida en el proyecto educativo del centro. Dicha programación contemplará los aspectos específicos del grupo al que se dirige para conseguir lo establecido en el apartado 2, e incluirá actividades específicas de información y orientación que garanticen al alumnado una adecuada toma de decisiones sobre su itinerario educativo y profesional al término del ciclo de Formación Profesional Básica.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a14",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 15",
+   "titulo": "Acceso a los ciclos formativos de Formación Profesional Básica",
+   "texto": "1. Podrán acceder a estas enseñanzas los alumnos y las alumnas que cumplan simultáneamente los siguientes requisitos:\na) Tener cumplidos quince años, o cumplirlos durante el año natural en curso, y no superar los diecisiete años de edad en el momento del acceso ni durante el año natural en curso.\nb) Haber cursado el primer ciclo de Educación Secundaria Obligatoria o, excepcionalmente, haber cursado el segundo curso de Educación Secundaria Obligatoria.\nc) Haber sido propuesto por el equipo docente a los padres, madres o tutores legales para la incorporación a un ciclo de Formación Profesional Básica.\n2. Para la oferta a la que se refiere el artículo 18, las condiciones de acceso serán las recogidas en el apartado 1 de dicho artículo.\n3. El consejo orientador al que se refiere el artículo 28.7 de la Ley Orgánica 2/2006, de 3 de mayo, además de la propuesta del equipo docente, deberá contener la identificación, mediante informe motivado, del grado del logro de los objetivos y de adquisición de las competencias correspondientes que justifica la propuesta.\nDicho consejo orientador se incluirá en el expediente del alumno o de la alumna junto con el documento de consentimiento de los padres, madres o tutores legales, para que curse estas enseñanzas.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a15",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 16",
+   "titulo": "Admisión a los ciclos formativos de Formación Profesional Básica",
+   "texto": "Las Administraciones educativas podrán establecer criterios de admisión según la oferta de plazas que tengan programadas para los ciclos formativos de Formación Profesional Básica, para lo que podrán tener en cuenta los criterios de edad de la persona solicitante y de situación de sus estudios, así como de las posibilidades de continuación en el sistema educativo, entre otros.\nAsimismo, en los procesos de admisión, las Autoridades educativas adoptarán los criterios oportunos para contemplar las situaciones que pudieran presentarse en relación con lo establecido en el artículo 18 del presente real decreto.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a16",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 17",
+   "titulo": "Títulos profesionales básicos y sus efectos",
+   "texto": "1. El alumno o la alumna que supere un ciclo de Formación Profesional Básica obtendrá el título profesional básico correspondiente a las enseñanzas cursadas, con valor académico y profesional y con validez en todo el territorio nacional.\n2. El título profesional básico permitirá el acceso a los ciclos formativos de grado medio.\n3. En virtud de lo establecido en el artículo 44.1 de la Ley Orgánica 2/2006, de 3 de mayo:\na) Las personas que se encuentren en posesión de un título profesional básico podrán obtener el título de Graduado en Educación Secundaria Obligatoria por cualquiera de las dos opciones previstas en la Ley Orgánica 2/2006, de 3 de mayo, mediante la superación de la prueba de evaluación final de la Educación Secundaria Obligatoria, en las condiciones previstas en dicha Ley Orgánica.\nb) Las personas mayores de 22 años que tengan acreditadas todas las unidades de competencia incluidas en un título profesional básico, bien a través de certificados de profesionalidad de nivel 1, o por el procedimiento establecido de evaluación y acreditación de competencias profesionales, recibirán el título profesional básico correspondiente.\nc) La expedición del título se ajustará al modelo y a las condiciones que se establecen en la disposición final primera del presente real decreto.\n4. Los alumnos y las alumnas que finalicen sus estudios sin haber obtenido el título profesional básico recibirán la certificación académica de los módulos profesionales superados, que tendrá efectos académicos y de acreditación parcial acumulable de las competencias profesionales adquiridas en relación con el Sistema Nacional de Cualificaciones y Formación Profesional.\n5. El título profesional básico tendrá los mismos efectos laborales que el título de Graduado en Educación Secundaria Obligatoria para el acceso a empleos públicos y privados.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a17",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 18",
+   "titulo": "Oferta de las enseñanzas de Formación Profesional Básica",
+   "texto": "1. Las Administraciones educativas, además de la oferta obligatoria, podrán ofertar ciclos de Formación Profesional Básica para personas que superen los 17 años y que no estén en posesión de un título de Formación Profesional o de cualquier otro título que acredite la finalización de estudios secundarios completos, para favorecer su empleabilidad.\n2. Las Administraciones educativas, cuando exista disponibilidad de plazas, podrán completar los grupos de la oferta obligatoria con personas que cumplan los requisitos establecidos en el presente artículo, en las condiciones que se determinen.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a18",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 19",
+   "titulo": "Convalidaciones y exenciones",
+   "texto": "1. Se aplicará la normativa vigente en materia de convalidación y exención de módulos profesionales incluidos en los títulos profesionales básicos en las condiciones y mediante los procedimientos establecidos con carácter general para las enseñanzas de Formación Profesional.\n2. Quienes hubieran superado los módulos de Comunicación y Sociedad I y II y Ciencias Aplicadas I y II en cualquiera de los ciclos formativos de Formación Profesional Básica correspondiente a los títulos establecidos al amparo de la Ley Orgánica 2/2006, de 3 de mayo, tendrán convalidados dichos módulos en cualquier otro ciclo formativo de Formación Profesional Básica.\n3. Los alumnos y alumnas que hayan cursado un Programa de Cualificación Profesional Inicial y hubieran superado los módulos formativos obligatorios del ámbito de comunicación y del ámbito social que, además, hubieran superado un módulo de Lengua Extranjera, bien establecido por las Administraciones educativas o de oferta de los centros, en el ámbito de sus competencias, podrán obtener la convalidación del módulo profesional de Comunicación y Sociedad I.\nAsimismo, quienes hubieran superado el módulo formativo obligatorio del ámbito científico-tecnológico, podrán obtener la convalidación del módulo profesional de Ciencias Aplicadas I.\n4. Los alumnos y alumnas que estén matriculados en la oferta a la que se refiere el artículo 18 del presente real decreto podrán obtener, además, las siguientes convalidaciones:\na) Quienes tengan superadas las materias del cuarto curso de la Educación Secundaria Obligatoria en cualquiera de sus modalidades, incluidas en el Bloque de Comunicación y Ciencias Sociales, la convalidación de los módulos Comunicación y Sociedad I y II.\nb) Quienes reúnan alguno de los siguientes requisitos podrán obtener la convalidación de los módulos profesionales de Ciencias Aplicadas I y II:\n1.º Haber superado las materias de Matemáticas Orientadas a las Enseñanzas Académicas y Biología y Geología o Física y Química de la modalidad de enseñanzas académicas del cuarto curso de la Educación Secundaria Obligatoria.\n2.º Haber superado las materias de Matemáticas Orientadas a las Enseñanzas Aplicadas y Ciencias Aplicadas a la Actividad Profesional de la modalidad de enseñanzas aplicadas del cuarto curso de la Educación Secundaria Obligatoria.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a19",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 20",
+   "titulo": "Profesorado",
+   "texto": "1. Los módulos profesionales asociados a los bloques comunes serán impartidos:\na) En los centros de titularidad pública, por personal funcionario de los cuerpos de catedráticos y profesores de enseñanza secundaria de alguna de las especialidades que tengan atribución docente para impartir cualquiera de las materias incluidas en el bloque común correspondiente.\nb) En los centros de titularidad privada o de titularidad pública de otras administraciones distintas de las educativas que tengan autorización para impartir esta enseñanzas, por profesorado con la titulación y requisitos establecidos en la normativa vigente para la impartición de alguna de las materias incluidas en el bloque común correspondiente.\n2. Para el resto de los módulos, en cada uno de los títulos de Formación Profesional Básica se establecerán:\na) Las especialidades del profesorado del sector público a las que se atribuye la impartición de los módulos profesionales correspondientes y las titulaciones requeridas para la impartición de los módulos profesionales en los centros de titularidad privada o de titularidad pública de otras Administraciones distintas de las educativas que tengan autorización para impartir estas enseñanzas.\nb) Los módulos que pueden ser impartidos por profesores especialistas, cuando proceda, según lo establecido en el artículo 95.2 de la Ley Orgánica 2/2006, de 3 de mayo.\n3. Cuando no exista disponibilidad de profesores o profesoras de la especialidad correspondiente o de quienes estén en posesión de las titulaciones requeridas para impartir docencia en centros de titularidad privada o de titularidad pública de otras administraciones distintas de las educativas que tengan autorización para impartir estas enseñanzas, se exigirá que las enseñanzas conducentes a las titulaciones que se requieran para impartir docencia engloben los resultados de aprendizaje de los módulos profesionales y, si dichos resultados de aprendizaje no estuvieran incluidos, además de la titulación deberá acreditarse, mediante certificación, una experiencia profesional o de docencia de al menos 3 años vinculada a los módulos correspondientes. En el caso de los módulos profesionales de Comunicación y Sociedad I y II y Ciencias Aplicadas I y II, esta experiencia será de docencia en alguna de las materias incluidas en cada uno de los bloques comunes.\n4. En el caso de que los ciclos de Formación Profesional Básica sean impartidos en una modalidad bilingüe, el profesorado deberá acreditar, al menos, el nivel B2 de la lengua correspondiente del Marco Común Europeo de Referencia para las lenguas.\n5. Las Administraciones competentes velarán para que el profesorado cumpla con los requisitos especificados, con el fin de garantizar así la calidad de estas enseñanzas.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a20",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 21",
+   "titulo": "Espacios y equipamientos",
+   "texto": "1. Los espacios y el equipamiento mínimo necesarios para el desarrollo de las enseñanzas de los ciclos de Formación Profesional Básica quedan establecidos en los anexos por los que se regulan cada uno de los títulos profesionales básicos.\n2. Espacios y equipamientos deberán garantizar el desarrollo de las actividades de enseñanza que permitan la adquisición del conjunto de los resultados de aprendizaje incluidos en cada título.\n3. Los espacios dispondrán de la superficie necesaria y suficiente para desarrollar las actividades de enseñanza que se deriven de los resultados de aprendizaje de cada uno de los módulos profesionales. Además, deberán cumplir las siguientes condiciones:\na) La superficie se establecerá en función del número de personas que ocupen el espacio formativo, y deberá permitir el desarrollo de las actividades de enseñanza aprendizaje con la ergonomía y la movilidad requeridas dentro del mismo.\nb) Deberán cubrir la necesidad espacial de mobiliario, equipamiento e instrumentos auxiliares de trabajo.\nc) Deberán respetar los espacios o superficies de seguridad que exijan las máquinas y equipos en funcionamiento.\nd) Cumplirán la normativa sobre prevención de riesgos laborales, la normativa sobre seguridad y salud en el puesto de trabajo y cuantas otras normas sean de aplicación.\ne) Podrán ser ocupados por diferentes grupos que cursen el mismo u otros ciclos formativos o etapas educativas. La diferenciación de los diversos espacios formativos podrá realizarse sin necesidad de cerramientos, salvo cuando así lo requieran la racionalidad de la oferta educativa y la economía en la gestión de los recursos públicos.\n4. Los equipamientos han de ser los necesarios y suficientes para garantizar a los alumnos y las alumnas el logro de los resultados de aprendizaje y la calidad de la enseñanza. Además, deberán cumplir las siguientes condiciones:\na) El equipamiento dispondrá de la instalación necesaria para su correcto funcionamiento, y cumplirá con las normas de seguridad y prevención de riesgos y con cuantas otras sean de aplicación.\nb) La cantidad y características del equipamiento deberán estar en función del número de personas que lo han de utilizar y permitir el logro de los resultados de aprendizaje, teniendo en cuenta los criterios de evaluación y los contenidos que se incluyen en cada uno de los módulos profesionales que se impartan en los referidos espacios.\n5. Las Administraciones competentes velarán para que los espacios y el equipamiento sean los adecuados en cantidad y características para el desarrollo de los procesos de enseñanza y aprendizaje que se derivan de los resultados de aprendizaje de los módulos correspondientes, con el fin de garantizar la calidad de estas enseñanzas.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a21",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 22",
+   "titulo": "Centros",
+   "texto": "1. Los ciclos de Formación Profesional Básica, conforme a la programación de la oferta de plazas de estas enseñanzas, serán implantados en los centros que determinen las Administraciones educativas.\n2. Las Administraciones educativas podrán establecer el número de alumnos y alumnas por grupo de cada ciclo de Formación Profesional Básica en función de las características del mismo, de la localización del centro educativo y de la organización de grupos específicos. En cualquier caso, en régimen presencial, el número máximo será de 30 alumnos por unidad escolar sin perjuicio de lo establecido en el artículo 87.2 de la Ley Orgánica 2/2006, de 3 de mayo.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a22",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Artículo 23",
+   "titulo": "Evaluación",
+   "texto": "1. La evaluación de los alumnos y las alumnas de los ciclos de formación profesional básica tendrá carácter continuo, formativo e integrador, permitirá orientar sus aprendizajes y las programaciones educativas y se realizará por módulos profesionales.\n2. Los alumnos y las alumnas matriculados en un centro tendrán derecho a un máximo de dos convocatorias anuales cada uno de los cuatro años en que puede estar cursando estas enseñanzas para superar los módulos en que esté matriculado, excepto el módulo de formación en centros de trabajo, que podrá ser objeto de evaluación únicamente en dos convocatorias.\nLos alumnos y las alumnas, sin superar el plazo máximo establecido de permanencia, podrán repetir cada uno de los cursos una sola vez como máximo, si bien excepcionalmente podrán repetir uno de los cursos una segunda vez, previo informe favorable del equipo docente.\n3. La evaluación estará adaptada a las necesidades y evolución de los alumnos y las alumnas, especialmente para las personas en situación de discapacidad, para las que se incluirán medidas de accesibilidad que garanticen una participación no discriminatoria en las pruebas de evaluación.\n4. El alumno o la alumna podrá promocionar a segundo curso cuando los módulos profesionales asociados a unidades de competencia pendientes no superen el 20% del horario semanal; no obstante, deberá matricularse de los módulos profesionales pendientes de primer curso. Los centros deberán organizar las consiguientes actividades de recuperación y evaluación de los módulos profesionales pendientes.\n5. El módulo de formación en centro de trabajo, con independencia del momento en que se realice, se evaluará una vez alcanzada la evaluación positiva en los módulos profesionales asociados a las unidades de competencia del Catálogo Nacional de Cualificaciones Profesionales incluidas en el periodo de formación en centros de trabajo correspondiente.\n6. En el caso de que los módulos se organicen en unidades formativas de acuerdo con el artículo 9.4 del presente real decreto, dichas unidades podrán ser certificables, siendo válida la certificación en el ámbito de la Administración educativa correspondiente. La superación de todas las unidades formativas que constituyen el módulo profesional dará derecho a la certificación del mismo, con validez en todo el territorio nacional.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#a23",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional primera",
+   "titulo": "Correspondencia de los títulos profesionales básicos con las clasificaciones y marcos internacionales y europeos",
+   "texto": "1. Una vez establecido el marco nacional de cualificaciones, de acuerdo con las recomendaciones europeas, se determinará el nivel correspondiente de esta titulación en el marco nacional y su equivalente en el europeo.\n2. Los títulos profesionales básicos se clasifican en la «Clasificación Internacional Normalizada de la Educación» como CINE 3.5.3.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#daprimera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional segunda",
+   "titulo": "Vinculación de los títulos profesionales básicos con actividades profesionales reguladas",
+   "texto": "1. Los títulos profesionales básicos establecidos al amparo del presente real decreto no constituyen una regulación del ejercicio de profesión regulada alguna.\n2. En el caso de que el perfil profesional incluya la posibilidad de desempeñar profesiones reguladas o exigencias específicas para una ocupación concreta, se recogerán, como información complementaria, estas exigencias en cada título de formación profesional básica, sin menoscabo de los dispuesto en el apartado 1 de esta disposición.\n3. La formación conducente a la obtención de los títulos profesionales básicos capacitará para llevar a cabo las funciones de nivel básico de prevención recogidas en el artículo 35 del Real Decreto 39/1997, de 17 de enero, por el que se aprueba el Reglamento de los Servicios de Prevención, y en la normativa vigente en materia de prevención de riesgos laborales. Las Administraciones educativas garantizarán la inclusión de estos contenidos y su duración en función del perfil profesional del título.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dasegunda",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional tercera",
+   "titulo": "Accesibilidad universal y diseño para todos en las enseñanzas de Formación Profesional Básica",
+   "texto": "1. Las Administraciones educativas, en el ámbito de sus respectivas competencias, incluirán en el currículo de los títulos profesionales básicos los elementos necesarios para garantizar que las personas que los cursen desarrollen las competencias vinculadas al «diseño para todos».\n2. Asimismo, dichas Administraciones adoptarán las medidas que estimen necesarias para que los alumnos y las alumnas con discapacidad puedan acceder y cursar los ciclos de Formación Profesional Básica en las condiciones establecidas en la disposición adicional tercera del Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#datercera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional cuarta",
+   "titulo": "Otros programas formativos de formación profesional para los alumnos y las alumnas con necesidades educativas específicas",
+   "texto": "1. A efecto de dar continuidad a los alumnos y las alumnas con necesidades educativas especiales, y responder a colectivos con necesidades específicas, las Administraciones educativas podrán establecer y autorizar otras ofertas formativas de formación profesional adaptadas a sus necesidades. Estos programas podrán incluir módulos profesionales de un título profesional básico y otros módulos de formación apropiados para la adaptación a sus necesidades. Esta formación complementaria seguirá la estructura modular y sus objetivos estarán definidos en resultados de aprendizaje, criterios de evaluación y contenidos, según lo establecido en la normativa vigente.\n2. Cuando se oferten módulos incluidos en un título profesional básico, su superación tendrá carácter acumulable para la obtención de dicho título. La superación del resto de módulos no incluidos en un título profesional básico que formen parte del programa se acreditará mediante certificación académica y las competencias profesionales así adquiridas podrán ser evaluadas y acreditadas de acuerdo con el procedimiento establecido en el Real Decreto 1224/2009, de 17 de julio, de reconocimiento de las competencias profesionales adquiridas por experiencia laboral.\n3. La duración de estos programas será variable, según las necesidades de los colectivos a que vayan destinados.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dacuaa",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional quinta",
+   "titulo": "Efectividad de la autorización de centros que vinieran impartiendo Programas de Cualificación Profesional Inicial",
+   "texto": "Las Administraciones educativas podrán determinar la efectividad de autorización de los centros públicos y privados que vinieran impartiendo Programas de Cualificación Profesional Inicial para impartir enseñanzas conducentes a un título profesional básico sin necesidad de solicitar una nueva autorización, siempre que dicho título contenga el perfil profesional del Programa que venía impartiendo.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#daquinta",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional sexta",
+   "titulo": "Modificación de la implantación de enseñanzas de Formación Profesional",
+   "texto": "Todas las disposiciones contempladas en el Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la Formación Profesional del sistema educativo, a excepción de la disposición adicional séptima, serán de aplicación en el curso 2015-2016 o podrán anticiparse al curso 2014-2105 siempre que no se opongan a lo dispuesto en la Ley Orgánica 2/2006, de 3 de mayo, a lo establecido en la Ley Orgánica 8/2013, de 9 de diciembre, y a lo regulado en este real decreto.\nLos ciclos formativos de grado medio y superior cuya implantación estuviera prevista para el curso escolar 2014-2015 se implantarán en el curso escolar 2015-2016. No obstante, las Administraciones educativas podrán anticipar dicha implantación.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dasexta",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición adicional séptima",
+   "titulo": "Formación Profesional dual en los ciclos formativos de Formación Profesional Básica",
+   "texto": "Hasta el momento en que se desarrolle la formación profesional dual del sistema educativo establecida en el artículo 42.bis de la Ley Orgánica 2/2006, de 3 de mayo, las Administraciones educativas podrán desarrollar Formación Profesional dual en los ciclos formativos de Formación Profesional Básica, armonizando los procesos de enseñanza y aprendizaje entre los centros educativos y los centros de trabajo, de acuerdo con lo establecido para el sistema educativo en el Real Decreto 1529/2012, de 8 de noviembre, por el que se desarrolla el contrato para la formación y el aprendizaje y se establecen las bases de la Formación Profesional dual, excepto en lo relativo a la duración mínima del tiempo de permanencia en los centros de trabajo que será, en general, del 25% de la duración total del ciclo formativo, sin que en ningún caso dicha duración sea inferior al 15%.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#daseptima",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición transitoria primera",
+   "titulo": "Impartición del primer curso de los ciclos de Formación Profesional Básica durante los cursos escolares 2014-2015 y 2015-2016",
+   "texto": "Para los cursos escolares 2014-2015 y 2015-2016, las Administraciones educativas podrán autorizar la impartición del primer curso de los ciclos de Formación Profesional Básica por corporaciones locales, asociaciones profesionales, organizaciones no gubernamentales y otras entidades empresariales y sindicales, bajo la coordinación de las Administraciones educativas, siempre que dichas entidades hayan impartido Programas de Cualificación Profesional Inicial de perfiles profesionales acordes con los ciclos de Formación Profesional Básica que vayan a impartir durante los citados cursos escolares. En este supuesto, las Administraciones educativas determinarán el centro educativo al que están adscritas estas enseñanzas, que en todo caso deberán adaptarse a lo regulado en el presente real decreto y a lo establecido para cada uno de los títulos profesionales básicos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dtprimera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición transitoria segunda",
+   "titulo": "Profesorado, al que hace referencia el artículo 93 de la Ley Orgánica 2/2006, de 3 de mayo, que viniera impartiendo módulos formativos de carácter general de un Programa de Cualificación Profesional Inicial",
+   "texto": "Aquellos profesores y profesoras que vinieran impartiendo módulos formativos de carácter general, podrán seguir impartiendo los módulos profesionales de Comunicación y Sociedad I y Ciencias Aplicadas I en el primer curso de los ciclos de Formación Profesional Básica según las siguientes condiciones:\na) Quienes tuvieran plaza asignada mediante oposición o concurso para impartir dicho módulos durante el curso 2013-2014, podrán seguir impartiendo dichos módulos hasta el momento en que se produzca su cese o pierdan la condición de empleado público.\nb) Quienes hubieran impartido dichos módulos formativos sin tener plaza asignada, podrán impartir dichos módulos profesionales durante cuatro cursos consecutivos a partir del curso 2014-2015. Las Administraciones educativas dispondrán las medidas necesarias para garantizar su movilidad y participación en procesos de traslados al finalizar el periodo transitorio.\nc) Quienes estuvieran en posesión de un contrato en vigor de carácter indefinido o temporal durante el curso 2013-2014, podrán impartir los módulos a que hace referencia esta disposición transitoria hasta el momento en que se extinga dicho contrato.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dtsegunda",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición transitoria tercera",
+   "titulo": "Alumnos y alumnas que hayan superado el primer curso de un Programa de Cualificación Profesional Inicial",
+   "texto": "El alumno o la alumna que hubiera superado el primer curso de un Programa de Cualificación Profesional Inicial durante el curso 2013-2014, y que por razón de la organización de la oferta de estas enseñanzas tuviera módulos obligatorios en segundo curso, según lo establecido por las Administraciones educativas competentes, podrán finalizar dicho programa durante el curso 2014-2015. Además, durante el curso 2014-2015 podrán cursar el segundo curso del Programa de Cualificación Profesional Inicial cuyo primer curso hubieran superado.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dttercera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición final primera",
+   "titulo": "Modificación del Real Decreto 1850/2009, de 4 de diciembre, sobre expedición de títulos académicos y profesionales correspondientes a las enseñanzas establecidas en la Ley orgánica 2/2006, de 3 de mayo, de Educación",
+   "texto": "1. Se incorpora un nuevo apartado 3 al artículo 1, con la siguiente redacción:\n«3. Los títulos profesionales básicos solicitados en aplicación del artículo 44 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación, serán expedidos por la Administración educativa a cuyo ámbito de competencia pertenezca el centro público con oferta de Formación Profesional donde se haya solicitado el título correspondiente. El centro deberá abrir un expediente en el que conste la acreditación de las unidades de competencia profesional incluidas en el título, así como la justificación del cumplimiento del requisito de edad.»\n2. Se modifica el artículo 2 apartado 1, quedando el texto redactado del siguiente modo:\n«Los títulos serán expedidos en nombre del Rey por el Ministro de Educación, Cultura y Deporte o por el titular del órgano correspondiente de la Comunidad Autónoma de que se trate, de acuerdo con los modelos que se incluyen como anexos I y I (bis), según corresponda, y con la totalidad de los elementos identificativos que figuran en el mismo. La denominación de los títulos quedará reservada en exclusiva para cada uno de ellos.»\n3. Se incorpora un anexo I (bis), por el que se establece el modelo general del texto de título profesional básico expedido de acuerdo con el artículo 44.1, párrafo cuarto, de la Ley Orgánica 2/2006, de 3 de mayo:\n«ANEXO I (BIS)\nModelo general del texto de título profesional básico expedido de acuerdo con el artículo 44 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación\nJUAN CARLOS I, REY DE ESPAÑA\nY en su nombre el/la (1)\nConsiderando que, conforme a las disposiciones y circunstancias prevenidas por la legislación vigente,\nDon/doña, nacido/a el día ............. de ........................ de ........... en ..................., de nacionalidad ..........................., con DNI o pasaporte .........................., cumple los requisitos establecidos en el artículo 44.1, párrafo cuarto de la Ley Orgánica 2/2006, de 3 de mayo, de Educación, se expide a su favor, el presente título profesional básico en ..................... (Nombre del título correspondiente) ……......................................, solicitado en el centro público (2) .........…………………………, con carácter oficial y validez en todo el territorio español que le faculta para ejercer los derechos que a este título otorgan las disposiciones vigentes.\nLugar ……., a …... de..... de....\nEl/la interesado/a, El/la (1) El/la Director/a general\nde .............., o titular del Órgano competente\n(1) El Ministerio de Educación, Cultura y Deporte o el titular del Órgano correspondiente de la Comunidad Autónoma respectiva.\n(2) Centro público donde se ha solicitado el título, con su denominación, municipio y provincia.»\n4. Se incorporan nuevos apartados 1.b.bis y 1.d.bis al requisito Segundo del anexo II:\n«1.b.bis) En el caso de que el título se expida en base a lo dispuesto en el artículo 44 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación, se deberá hacer constar, en lugar de lo indicado en el apartado 1.b, lo siguiente: «este título se expide en aplicación del artículo 44 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación. Deberá incluir la mención relativa a la especialidad de acuerdo con lo previsto en el artículo 2 de este real decreto y normas concordantes.\n1.d.bis) Deberán constar la denominación y localización del centro en el que se solicitó el título correspondiente, mes y año.»",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dfprimera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición final segunda",
+   "titulo": "Título competencial",
+   "texto": "El presente real decreto tiene carácter de norma básica y se dicta al amparo del artículo 149.1.30.ª de la Constitución, que atribuye al Estado las competencias para la regulación de las condiciones de obtención, expedición y homologación de los títulos académicos y profesionales y normas básicas para el desarrollo del artículo 27 de la Constitución, a fin de garantizar el cumplimiento de las obligaciones de los poderes públicos en esta materia.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dfsegunda",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición final tercera",
+   "titulo": "Implantación de los ciclos de Formación Profesional Básica",
+   "texto": "1. Sin perjuicio de lo establecido en el presente real decreto, los ciclos de Formación Profesional Básica sustituirán progresivamente a los Programas de Cualificación Profesional Inicial. El primer curso de los ciclos de Formación Profesional Básica se implantará en el curso escolar 2014-2015, curso en el que se suprimirá la oferta de módulos obligatorios de los Programas de Cualificación Profesional Inicial; durante este curso, los alumnos y alumnas que superen los módulos de carácter voluntario obtendrán el título de Graduado en Educación Secundaria Obligatoria. El segundo curso de los ciclos de Formación Profesional Básica se implantará en el curso escolar 2015-2016.\n2. De acuerdo con el artículo 30 del la Ley Orgánica 2/2006, de 3 de mayo, a partir del curso escolar 2013-2014 el equipo docente podrá proponer a los padres, madres o tutores legales, en su caso a través del consejo orientador, la incorporación del alumno o alumna a un ciclo de Formación Profesional Básica cuando el grado de adquisición de las competencias así lo aconseje, siempre que cumpla los requisitos establecidos en el artículo 41.1 de la Ley Orgánica 2/2006, de 3 de mayo.\nEl consejo orientador regulado en el artículo 28.7 de la Ley Orgánica 2/2006, de 3 de mayo, comenzará a entregarse a los padres, madres o tutores legales de cada alumno o alumna al final del curso escolar 2013-2014.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dftercera",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición final cuarta",
+   "titulo": "Desarrollo y creación de nuevos títulos",
+   "texto": "1. Se faculta a la persona titular del Ministerio de Educación, Cultura y Deporte para dictar cuantas disposiciones requiera la aplicación de lo dispuesto en este real decreto, sin perjuicio de las competencias que corresponden a las Comunidades Autónomas.\n2. Corresponde al Gobierno, previa consulta a las comunidades autónomas, la actualización y ampliación del catálogo de títulos de las enseñanzas de Formación Profesional, incluidos los establecidos en el presente real decreto, mediante el establecimiento de nuevos títulos de Formación Profesional Básica y de los currículos básicos correspondientes, al amparo de lo establecido en el artículo 39.6 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dfcuaa",
+   "vigencia": "20140306"
+  },
+  {
+   "ref": "Disposición final quinta",
+   "titulo": "Entrada en vigor",
+   "texto": "El presente real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-2360#dfquinta",
+   "vigencia": "20140306"
+  }
+ ]
+}
