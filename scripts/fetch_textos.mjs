@@ -109,7 +109,7 @@ async function bojaPdf(n) {
     try {
       const r = await get(url, { accept: 'application/pdf', intentos: 2 });
       if (!r) continue;
-      texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer())));
+      texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
     } catch { continue; } // candidato inexistente o que no es un PDF
     if (!compruebaTitulo(texto, n)) continue;
     const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos }).map(a => ({ ...a, url }));

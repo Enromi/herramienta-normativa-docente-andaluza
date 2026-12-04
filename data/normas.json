@@ -920,7 +920,8 @@
     "https://www.juntadeandalucia.es/boja/2010/169/d5.pdf",
     "https://www.juntadeandalucia.es/boja/2010/169/d6.pdf"
    ],
-   "debe_contener": "Orden de 20 de agosto de 2010"
+   "debe_contener": "Orden de 20 de agosto de 2010",
+   "columnas": true
   }
  },
  {
@@ -985,7 +986,8 @@
     "https://www.juntadeandalucia.es/boja/2011/132/d12.pdf"
    ],
    "debe_contener": "Orden de 20 de junio de 2011",
-   "anexos": true
+   "anexos": true,
+   "columnas": true
   }
  },
  {
@@ -1032,7 +1034,8 @@
     "https://www.juntadeandalucia.es/boja/2009/139/d11.pdf",
     "https://www.juntadeandalucia.es/boja/2009/139/d12.pdf"
    ],
-   "debe_contener": "Decreto 301/2009"
+   "debe_contener": "Decreto 301/2009",
+   "columnas": true
   }
  },
  {
@@ -1064,22 +1067,8 @@
    }
   ],
   "fuente": {
-   "tipo": "boja_pdf",
-   "candidatos": [
-    "https://www.juntadeandalucia.es/boja/2013/170/d1.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d2.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d3.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d4.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d5.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d6.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d7.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d8.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d9.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d10.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d11.pdf",
-    "https://www.juntadeandalucia.es/boja/2013/170/d12.pdf"
-   ],
-   "debe_contener": "Decreto 93/2013"
+   "tipo": "pendiente",
+   "nota": "Falta la URL exacta del PDF en el BOJA núm. 170 de 2013"
   }
  },
  {
