@@ -9,8 +9,8 @@ jobs:
   comprobar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -23,5 +23,7 @@ jobs:
         if: always()
         run: node scripts/resumen.mjs
       - run: npm run build
+      - name: Prueba del detector de novedades
+        run: npm run novedades
       - name: Resumen
         run: cat site/data/version.json

@@ -6,7 +6,7 @@ import * as cheerio from 'cheerio';
 import { get, normaliza } from './lib.mjs';
 
 const CLAVES = /(educa|ensenanza|docente|profesorado|formacion profesional|bachillerato|secundaria|alumnado|escolar|centros? (docentes|educativos)|curricul|titulos? de tecnico|cursos? de especializacion)/;
-const DESCARTA = /(universidad|universitari|nombramiento|cese |oposiciones? .*policia|subvenciones? .*deport)/;
+const DESCARTA = /(universidad|universitari|nombramiento|cese |convenio|emplaza|recurso contencioso|guardia civil|militar|fuerzas armadas|anuncio|licitacion|contratos?|antidopaje|correccion de errores|centro de referencia nacional|patronato municipal)/;
 const estado = existsSync('data/estado.json') ? JSON.parse(readFileSync('data/estado.json', 'utf8')) : {};
 const hallazgos = [];
 const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, '');
@@ -34,7 +34,7 @@ async function revisaBoe() {
       recoge((await r.json()).data, '', items);
       for (const it of items) {
         const t = normaliza(`${it.depto} ${it.titulo}`);
-        if (CLAVES.test(t) && !DESCARTA.test(normaliza(it.titulo))) hallazgos.push({ diario: 'BOE', fecha: fmt(d), ...it });
+        if (it.id.startsWith('BOE-A') && CLAVES.test(t) && !DESCARTA.test(normaliza(it.titulo))) hallazgos.push({ diario: 'BOE', fecha: fmt(d), ...it });
       }
     }
     estado.boe_ultimo = fmt(d);
@@ -60,13 +60,23 @@ async function revisaBoja() {
     const paginas = [cheerio.load(await r.text())];
     const secciones = new Set();
     paginas[0]('a').each((_, a) => { const h = new URL(paginas[0](a).attr('href') || '', url).href; if (/\/boja\/\d{4}\/\d+\/s\d+(\.html)?$/.test(h)) secciones.add(h); });
-    for (const s of secciones) { const rs = await get(s, { accept: 'text/html' }); if (rs) paginas.push(cheerio.load(await rs.text())); }
+    for (const s of secciones) {
+      if (!/\/s5[1-4](\.html)?$/.test(s)) continue; // 1, 2.1, 2.2 y 3; se omiten los anuncios (4.x)
+      const rs = await get(s, { accept: 'text/html' });
+      if (rs) paginas.push(cheerio.load(await rs.text()));
+    }
+    // En el BOJA el título de cada disposición es texto plano; los enlaces dicen «Descargar PDF» u «Otros formatos».
     for (const $ of paginas) $('a').each((_, a) => {
-      const titulo = $(a).text().replace(/\s+/g, ' ').trim();
       const href = new URL($(a).attr('href') || '', url).href;
-      if (titulo.length < 40 || !/\/boja\/\d{4}\/\d+\/\d+(\.html)?$/.test(href)) return;
+      if (!/\/boja\/\d{4}\/\d+\/\d+(\.html)?$/.test(href)) return;
+      let el = $(a).parent(), titulo = '';
+      for (let k = 0; k < 4 && el.length; k++, el = el.parent()) {
+        titulo = el.clone().find('a').remove().end().text().replace(/\s+/g, ' ').trim();
+        if (titulo.length > 60) break;
+      }
+      if (titulo.length < 40 || titulo.length > 1200) return;
       const t = normaliza(titulo);
-      if (CLAVES.test(t) && !DESCARTA.test(t)) hallazgos.push({ diario: 'BOJA', fecha: `${anio} núm. ${n}`, titulo, url: href });
+      if (CLAVES.test(t) && !DESCARTA.test(t)) hallazgos.push({ diario: 'BOJA', fecha: `${anio} núm. ${n}`, titulo: titulo.slice(0, 400), url: href });
     });
   }
   estado.boja = { anio, ultimo };
