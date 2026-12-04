@@ -148,9 +148,15 @@ async function bojaPdf(n) {
   for (const url of n.fuente.candidatos) {
     let texto;
     try {
-      const r = await get(url, { accept: 'application/pdf', intentos: 2 });
-      if (!r) { motivos.push(`${url}: 404`); continue; }
-      texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
+      // Un candidato sin http es una copia guardada en el repositorio (data/fuentes/…), para PDF cuyo servidor no responde a GitHub.
+      let buf;
+      if (!/^https?:/.test(url)) buf = readFileSync(url);
+      else {
+        const r = await get(url, { accept: 'application/pdf', intentos: 2 });
+        if (!r) { motivos.push(`${url}: 404`); continue; }
+        buf = Buffer.from(await r.arrayBuffer());
+      }
+      texto = quitaRuidoBoja(pdfATexto(buf, { columnas: !!n.fuente.columnas }));
     } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 220)}`); continue; } // candidato inexistente o que no es un PDF
     if (!compruebaTitulo(texto, n)) {
       motivos.push(`${url}: empieza por «${texto.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3).join(' | ').slice(0, 160)}»`);

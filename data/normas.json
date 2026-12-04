@@ -1225,12 +1225,9 @@
    }
   ],
   "fuente": {
-   "tipo": "boja_pdf",
-   "candidatos": [
-    "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucci%C3%B3n-4-de-diciembre-de-Viceconsejer%C3%ADa-1.pdf"
-   ],
-   "debe_contener": "4 de diciembre de 2023",
-   "secciones": true
+   "tipo": "ninguna",
+   "nota": "Instrucción no publicada en BOJA. La única copia con texto está en blogsaverroes.juntadeandalucia.es, que no responde desde los servidores de GitHub (tiempo de espera agotado), así que el texto íntegro no se puede descargar automáticamente. Se muestran el resumen y el enlace.",
+   "url": "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucci%C3%B3n-4-de-diciembre-de-Viceconsejer%C3%ADa-1.pdf"
   }
  },
  {
@@ -1269,12 +1266,9 @@
    }
   ],
   "fuente": {
-   "tipo": "boja_pdf",
-   "candidatos": [
-    "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf"
-   ],
-   "debe_contener": "8 de marzo de 2017",
-   "secciones": true
+   "tipo": "ninguna",
+   "nota": "Instrucción no publicada en BOJA. La única copia con texto está en blogsaverroes.juntadeandalucia.es, que no responde desde los servidores de GitHub (tiempo de espera agotado), así que el texto íntegro no se puede descargar automáticamente. Se muestran el resumen y el enlace.",
+   "url": "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf"
   }
  },
  {
