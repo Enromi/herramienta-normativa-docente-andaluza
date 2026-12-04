@@ -13,16 +13,17 @@ permissions:
   pages: write
   id-token: write
 
+# Un despliegue de Pages a medias no se cancela (lo recomienda GitHub): el siguiente espera a que acabe.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       # Siempre la última versión de main (incluye los datos que acaba de subir la actualización).
       - uses: actions/checkout@v5
@@ -32,5 +33,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+      # A veces deploy-pages no ve todavía el artefacto recién subido («Found 0 artifact(s)»): es un retraso de
+      # GitHub, no un fallo del contenido. Se reintenta una vez pasado un minuto.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
