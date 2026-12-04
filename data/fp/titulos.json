@@ -174,7 +174,8 @@
   "familias": [
    "Agraria",
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-acceso-y-conservacion-en-instalaciones-deportivas",
@@ -337,7 +338,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2533",
   "familias": [
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-acceso-y-conservacion-en-instalaciones-deportivas",
@@ -479,7 +481,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2484",
   "familias": [
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-acondicionamiento-fisico",
@@ -641,7 +644,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2491",
   "familias": [
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-ensenanza-y-animacion-sociodeportiva",
@@ -818,7 +822,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2485",
   "familias": [
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-informatica-de-oficina",
@@ -935,7 +940,8 @@
   "familias": [
    "Informática y Comunicaciones",
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-administracion-y-finanzas",
@@ -1102,7 +1108,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2329",
   "familias": [
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-gestion-administrativa",
@@ -1275,7 +1282,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2299",
   "familias": [
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-asistencia-a-la-direccion",
@@ -1432,7 +1440,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2328",
   "familias": [
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-actividades-agropecuarias",
@@ -1558,7 +1567,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2483",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-servicios-administrativos",
@@ -1706,7 +1716,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2518",
   "familias": [
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-aprovechamientos-forestales",
@@ -1836,7 +1847,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2425",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-gestion-forestal-y-del-medio-natural",
@@ -2003,7 +2015,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=ILxFVaw0D23yCZoK7nMjgdJcZB25nXZn4k4J2W5lQ6RkSFrdicG_fA"
    }
   ],
-  "rd_boe": "BOE-A-2023-13219",
+  "rd_boe": "BOE-A-2011-6236",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/gestion-forestal-medio-natural.html",
   "todofp_boe": [
    {
@@ -2034,6 +2046,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2323",
   "familias": [
    "Agraria"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13219"
   ]
  },
  {
@@ -2209,7 +2224,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2309",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-agro-jardineria-y-composiciones-florales",
@@ -2363,7 +2379,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2405",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-guia-en-el-medio-natural-y-de-tiempo-libre",
@@ -2545,7 +2562,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2508",
   "familias": [
    "Actividades Físicas y Deportivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-aprovechamientos-forestales",
@@ -2691,7 +2709,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2505",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-insecticultura",
@@ -2753,7 +2772,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2690",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-floristeria-y-arte-floral",
@@ -2829,7 +2849,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2750",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-ganaderia-y-asistencia-en-sanidad-animal",
@@ -2995,7 +3016,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2397",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-aprovechamiento-y-conservacion-del-medio-natural",
@@ -3173,7 +3195,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2375",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-servicios-administrativos",
@@ -3305,7 +3328,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2488",
   "familias": [
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-produccion-agropecuaria",
@@ -3469,7 +3493,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2286",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-artes-graficas",
@@ -3620,7 +3645,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2455",
   "familias": [
    "Artes Gráficas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-impresion-grafica",
@@ -3774,7 +3800,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2327",
   "familias": [
    "Artes Gráficas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-paisajismo-y-medio-rural",
@@ -3938,7 +3965,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2322",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-artes-graficas",
@@ -4073,7 +4101,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2524",
   "familias": [
    "Artes Gráficas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-preimpresion-digital",
@@ -4217,7 +4246,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=QYLmcZHlVX95j924GuJkMY4hzvtcqDOs6nYLOVKC906YbOTbzAh6Qg"
    }
   ],
-  "rd_boe": "BOE-A-2023-13220",
+  "rd_boe": "BOE-A-2011-19535",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/preimpresion-digital.html",
   "todofp_boe": [
    {
@@ -4252,6 +4281,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2325",
   "familias": [
    "Artes Gráficas"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13220"
   ]
  },
  {
@@ -4389,7 +4421,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2456",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-comercio-internacional",
@@ -4561,7 +4594,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2333",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-produccion-agroecologica",
@@ -4723,7 +4757,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2278",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-actividades-comerciales",
@@ -4882,7 +4917,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=vK4V04wFfjmdiUupwljNqwo0BmmrEW0cLnoNzHoq-x_wPLOY_olzpw"
    }
   ],
-  "rd_boe": "BOE-A-2012-3443",
+  "rd_boe": "BOE-A-2011-20275",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/actividades-comerciales.html",
   "todofp_boe": [
    {
@@ -4913,7 +4948,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2334",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-marketing-y-publicidad",
@@ -5081,7 +5117,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2339",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-postimpresion-y-acabados-graficos",
@@ -5176,7 +5213,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=LlTjPNgCeA-Nso9ZG3tk0a8uNltRLf_chFSWevG3VlTHm149VBNf9g"
    }
   ],
-  "rd_boe": "BOE-A-2012-2673",
+  "rd_boe": "BOE-A-2011-19602",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/postimpresion-acabados-graficos.html",
   "todofp_boe": [
    {
@@ -5207,7 +5244,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2367",
   "familias": [
    "Artes Gráficas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-y-edicion-de-publicaciones-impresas-y-multimedia",
@@ -5339,7 +5377,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=GaVmCyhxw8H9hIVrnbTAqMinwAefwK_L2lgzKXCncICOeTPqXg1vXA"
    }
   ],
-  "rd_boe": "BOE-A-2023-13220",
+  "rd_boe": "BOE-A-2013-3703",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/diseno-edicion-public-impresas-multimedia.html",
   "todofp_boe": [
    {
@@ -5370,6 +5408,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2392",
   "familias": [
    "Artes Gráficas"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13220"
   ]
  },
  {
@@ -5445,7 +5486,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2506",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-agrojardineria-y-composiciones-florales",
@@ -5570,7 +5612,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2444",
   "familias": [
    "Agraria"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-servicios-comerciales",
@@ -5700,7 +5743,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2490",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-posicionamiento-en-buscadores-seo-sem-y-comunicacion-en-redes-socia",
@@ -5789,7 +5833,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2479",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-transporte-y-logistica",
@@ -5941,7 +5986,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=bDmIr1vD3TXF6wQac-8H8fOcPxUWwHDYHi1UBr-eEB3Th6CSklFIfA"
    }
   ],
-  "rd_boe": "BOE-A-2012-2309",
+  "rd_boe": "BOE-A-2011-19437",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/transporte-logistica.html",
   "todofp_boe": [
    {
@@ -5972,7 +6017,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2324",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-y-gestion-de-la-produccion-grafica",
@@ -6099,7 +6145,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=CCjgMbXQa2jR8iLV2BRTThxv2yItdNANYsFadssTlYt2WmsOMkBlRA"
    }
   ],
-  "rd_boe": "BOE-A-2023-13220",
+  "rd_boe": "BOE-A-2013-3233",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/diseno-gestion-produccion-grafica.html",
   "todofp_boe": [
    {
@@ -6130,6 +6176,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2374",
   "familias": [
    "Artes Gráficas"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13220"
   ]
  },
  {
@@ -6271,7 +6320,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=7l2dam0zmh66nb0jxomVk1MK_doja3rFMD2gzv1ZPfOCJnU8qBDU0A"
    }
   ],
-  "rd_boe": "BOE-A-2023-13218",
+  "rd_boe": "BOE-A-2010-9273",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/proyectos-edificacion.html",
   "todofp_boe": [
    {
@@ -6302,6 +6351,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2307",
   "familias": [
    "Edificación y Obra Civil"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13218"
   ]
  },
  {
@@ -6481,7 +6533,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=A1-xLhqgkP_FUU_A2P9RSN473CSE7UqvSV0DadRSadbKX3lnGp4icg"
    }
   ],
-  "rd_boe": "BOE-A-2012-2311",
+  "rd_boe": "BOE-A-2011-19440",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/construccion.html",
   "todofp_boe": [
    {
@@ -6512,7 +6564,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2369",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-comercio-electronico",
@@ -6593,7 +6646,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2404",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-comercializacion-de-productos-alimentarios",
@@ -6761,7 +6815,8 @@
   "familias": [
    "Hostelería y Turismo",
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-instalaciones-de-telecomunicaciones",
@@ -6928,7 +6983,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2277",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-gestion-de-ventas-y-espacios-comerciales",
@@ -7070,7 +7126,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=a97ejeAhUNDHPaFmM1YEsinYnBEe1l-OBNtzgfIALlLCSqwoGet2gA"
    }
   ],
-  "rd_boe": "BOE-A-2012-2310",
+  "rd_boe": "BOE-A-2011-19438",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/gestion-ventas-espacios-comerciales.html",
   "todofp_boe": [
    {
@@ -7101,7 +7157,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2336",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-reforma-y-mantenimiento-de-edificios",
@@ -7249,7 +7306,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2436",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-sistemas-electrotecnicos-y-automatizados",
@@ -7390,7 +7448,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=vi9nHDbGQhtapfLeFX0mreTdC2M2Gq_X3EF1YZkk8zCLYNnxS7Qrcg"
    }
   ],
-  "rd_boe": "BOE-A-2023-13217",
+  "rd_boe": "BOE-A-2010-15355",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/sistemas-electrotecnicos-automatizados.html",
   "todofp_boe": [
    {
@@ -7421,6 +7479,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2308",
   "familias": [
    "Electricidad y Electrónica"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13217"
   ]
  },
  {
@@ -7602,7 +7663,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2335",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-proyectos-de-obra-civil",
@@ -7778,7 +7840,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2313",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-fabricacion-de-elementos-metalicos",
@@ -7910,7 +7973,8 @@
   "familias": [
    "Fabricación Mecánica",
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-servicios-comerciales",
@@ -8056,7 +8120,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2452",
   "familias": [
    "Comercio y Marketing"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-reforma-y-mantenimiento-de-edificios",
@@ -8188,7 +8253,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2512",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-instalaciones-electrotecnicas-y-mecanica",
@@ -8314,7 +8380,8 @@
   "familias": [
    "Fabricación Mecánica",
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-instalaciones-electricas-y-automaticas",
@@ -8479,7 +8546,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2267",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-implementacion-de-redes-5g",
@@ -8546,7 +8614,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2535",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-instalacion-y-mantenimiento-de-sistemas-conectados-a-internet-iot",
@@ -8615,7 +8684,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2504",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-electromedicina-clinica",
@@ -8778,7 +8848,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2478",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-organizacion-y-control-de-obras-de-construccion",
@@ -8954,7 +9025,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2500",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-sistemas-de-senalizacion-y-telecomunicaciones-ferroviarias",
@@ -9043,7 +9115,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2520",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mantenimiento-electronico",
@@ -9178,7 +9251,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=_h5tzLBfz0u_LszyoGrqcGBNszWXvzzAc9FazIzIaiRKzDsvxAonFg"
    }
   ],
-  "rd_boe": "BOE-A-2023-13217",
+  "rd_boe": "BOE-A-2011-19528",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/mantenimiento-electronico.html",
   "todofp_boe": [
    {
@@ -9209,6 +9282,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2343",
   "familias": [
    "Electricidad y Electrónica"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13217"
   ]
  },
  {
@@ -9350,7 +9426,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=FnRuKKZStG8BqT-FUvjwmF74iOAjOHqxjUoDKnJAINP_cx14AUO_NQ"
    }
   ],
-  "rd_boe": "BOE-A-2023-13217",
+  "rd_boe": "BOE-A-2011-19530",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/automatizacion-robotica-industrial.html",
   "todofp_boe": [
    {
@@ -9389,6 +9465,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2344",
   "familias": [
    "Electricidad y Electrónica"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13217"
   ]
  },
  {
@@ -9473,7 +9552,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2516",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-auditoria-energetica",
@@ -9557,7 +9637,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2555",
   "familias": [
    "Energía y Agua"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-sistemas-de-telecomunicaciones-e-informaticos",
@@ -9724,7 +9805,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2338",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-gestion-del-agua",
@@ -9888,7 +9970,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2576",
   "familias": [
    "Energía y Agua"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-eficiencia-energetica-y-energia-solar-termica",
@@ -10045,7 +10128,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2274",
   "familias": [
    "Energía y Agua"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-instalaciones-electrotecnicas-y-mecanica",
@@ -10187,7 +10271,8 @@
   "familias": [
    "Fabricación Mecánica",
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-redes-y-estaciones-de-tratamiento-de-aguas",
@@ -10363,7 +10448,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2423",
   "familias": [
    "Energía y Agua"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-mecanizado",
@@ -10513,7 +10599,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2243",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-robotica-colaborativa",
@@ -10600,7 +10687,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2473",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-optica-de-anteojeria",
@@ -10707,7 +10795,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=403",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-conformado-por-moldeo-de-metales-y-polimeros",
@@ -10888,7 +10977,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2319",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-materiales-compuestos-de-la-industria-aeroespacial",
@@ -10957,7 +11047,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2493",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-en-fabricacion-mecanica",
@@ -11102,7 +11193,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2300",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-electricidad-y-electronica",
@@ -11236,7 +11328,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2507",
   "familias": [
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-programacion-de-la-produccion-en-moldeo-de-metales-y-polimero",
@@ -11399,7 +11492,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2337",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-fabricacion-y-montaje",
@@ -11543,7 +11637,8 @@
   "familias": [
    "Instalación y Mantenimiento",
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-guia-informacion-y-asistencias-turisticas",
@@ -11706,7 +11801,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2280",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-fabricacion-aditiva",
@@ -11810,7 +11906,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2482",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-fabricacion-y-montaje",
@@ -11942,7 +12039,8 @@
   "familias": [
    "Instalación y Mantenimiento",
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-energias-renovables",
@@ -12106,7 +12204,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2312",
   "familias": [
    "Energía y Agua"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-soldadura-y-caldereria",
@@ -12255,7 +12354,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2256",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-direccion-de-servicios-en-restauracion",
@@ -12400,7 +12500,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2296",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-cocina-y-restauracion",
@@ -12535,7 +12636,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2578",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-programacion-de-la-produccion-en-fabricacion-mecanica",
@@ -12692,7 +12794,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2253",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-turismo-micologico",
@@ -12749,7 +12852,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2630",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-direccion-de-cocina",
@@ -12881,7 +12985,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=EIuwqqYl-Y5RS3de2nb1OnlVIlmOMEkns9FVHIOnWgkXs1uYdCq4YA"
    }
   ],
-  "rd_boe": "BOE-A-2010-12971",
+  "rd_boe": "BOE-A-2010-9270",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/direccion-cocina.html",
   "todofp_boe": [
    {
@@ -12912,7 +13016,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2295",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-servicios-en-restauracion",
@@ -13067,7 +13172,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2244",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-panaderia-y-bolleria-artesanales",
@@ -13134,7 +13240,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=0BXmbAL0NNtDRL9Wp7Vdy8OSBwXbcvGrAXEVEgdgqZaOEzMxTpr-mQ"
    }
   ],
-  "rd_boe": "BOE-A-2021-8658",
+  "rd_boe": "BOE-A-2020-4966",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/ce-panaderia-bolleria-artesanal.html",
   "todofp_boe": [
    {
@@ -13165,7 +13271,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2474",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-gestion-de-alojamientos-turisticos",
@@ -13327,7 +13434,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2264",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-construcciones-metalicas",
@@ -13481,7 +13589,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2250",
   "familias": [
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-maestria-de-corte-y-cata-de-jamon-y-paleta-curados",
@@ -13531,7 +13640,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2610",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-alojamiento-y-lavanderia",
@@ -13682,7 +13792,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2439",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-termalismo-y-bienestar",
@@ -13835,7 +13946,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2331",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-actividades-de-panaderia-y-pasteleria",
@@ -13955,7 +14067,8 @@
   "familias": [
    "Industrias Alimentarias",
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-fabricacion-de-elementos-metalicos",
@@ -14104,7 +14217,8 @@
   "familias": [
    "Fabricación Mecánica",
    "Electricidad y Electrónica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-cocina-y-gastronomia",
@@ -14250,7 +14364,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2257",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-caracterizacion-y-maquillaje-profesional",
@@ -14421,7 +14536,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2362",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-produccion-de-audiovisuales-y-espectaculos",
@@ -14580,7 +14696,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2358",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-alojamiento-y-lavanderia",
@@ -14715,7 +14832,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2429",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-agencias-de-viajes-y-gestion-de-eventos",
@@ -14877,7 +14995,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2282",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-estetica-integral-y-bienestar",
@@ -15047,7 +15166,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2330",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-actividades-de-panaderia-y-pasteleria",
@@ -15178,7 +15298,8 @@
   "familias": [
    "Industrias Alimentarias",
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-panaderia-reposteria-y-confiteria",
@@ -15351,7 +15472,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2252",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-animaciones-3d-juegos-y-entornos-interactivos",
@@ -15479,7 +15601,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=hhr2YC8_-xGL51wb02uhE0mq3QI_zoH4UV3DRW1slesTWPMdbqU66A"
    }
   ],
-  "rd_boe": "BOE-A-2012-3441",
+  "rd_boe": "BOE-A-2011-19532",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/animaciones3d-juegos-entornos-interactivos.html",
   "todofp_boe": [
    {
@@ -15510,7 +15632,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2351",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-estilismo-y-direccion-de-peluqueria",
@@ -15682,7 +15805,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2363",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-asesoria-de-imagen-personal-y-corporativa",
@@ -15857,7 +15981,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2332",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-cocina-y-restauracion",
@@ -16008,7 +16133,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2498",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-elaboracion-de-productos-alimenticios",
@@ -16170,7 +16296,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2301",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-peluqueria-y-cosmetica-capilar",
@@ -16346,7 +16473,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2340",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-peluqueria-y-estetica",
@@ -16495,7 +16623,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2441",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-coordinacion-del-personal-en-reuniones-profesionales-congresos-feri",
@@ -16570,7 +16699,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2399",
   "familias": [
    "Hostelería y Turismo"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-sonido-para-audiovisuales-y-espectaculos",
@@ -16733,7 +16863,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2356",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-realizacion-de-proyectos-audiovisuales-y-espectaculos",
@@ -16893,7 +17024,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2345",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-desarrollo-de-aplicaciones-multiplataforma",
@@ -17025,7 +17157,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=CjBJjrnJZjX0Y4YGectnBmH_f1UXiJParrZdYXp_OzGOnSSyDtEb4A"
    }
   ],
-  "rd_boe": "BOE-A-2023-13221",
+  "rd_boe": "BOE-A-2010-8067",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/des-aplicaciones-multiplataforma.html",
   "todofp_boe": [
    {
@@ -17056,6 +17188,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2291",
   "familias": [
    "Informática y Comunicaciones"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13221"
   ]
  },
  {
@@ -17134,7 +17269,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2492",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-video-disc-jockey-y-sonido",
@@ -17287,7 +17423,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2365",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-estetica-y-belleza",
@@ -17441,7 +17578,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=xpDNB8bsk_tSrykntEljoLCRDfqsRCww1A-tj5YnGcwlvB-v71BxoQ"
    }
   ],
-  "rd_boe": "BOE-A-2011-8560",
+  "rd_boe": "BOE-A-2011-6232",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/estetica-belleza.html",
   "todofp_boe": [
    {
@@ -17472,7 +17609,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2305",
   "familias": [
    "Imagen Personal"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-industrias-alimentarias",
@@ -17600,7 +17738,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2554",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-industrias-alimentarias",
@@ -17744,7 +17883,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2426",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-desarrollo-de-videojuegos-y-realidad-virtual",
@@ -17829,7 +17969,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2521",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-procesos-y-calidad-en-la-industria-alimentaria",
@@ -18016,7 +18157,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2281",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-tecnologia-y-gestion-quesera",
@@ -18086,7 +18228,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2770",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-iluminacion-captacion-y-tratamiento-de-imagen",
@@ -18255,7 +18398,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2357",
   "familias": [
    "Imagen y Sonido"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-piedra-natural",
@@ -18436,7 +18580,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2352",
   "familias": [
    "Industrias Extractivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-sistemas-microinformaticos-y-redes",
@@ -18598,7 +18743,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2275",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-prevencion-de-riesgos-profesionales",
@@ -18723,7 +18869,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=400",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-vitivinicultura",
@@ -18886,7 +19033,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2268",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-recursos-y-servicios-en-la-nube",
@@ -18955,7 +19103,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2670",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-aceites-de-oliva-y-vinos",
@@ -19123,7 +19272,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2272",
   "familias": [
    "Industrias Alimentarias"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-ciberseguridad-en-entornos-de-las-tecnologias-de-la-informacion",
@@ -19213,7 +19363,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2480",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-desarrollo-de-aplicaciones-en-lenguaje-python",
@@ -19283,7 +19434,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2502",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-desarrollo-de-aplicaciones-web",
@@ -19409,7 +19561,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=sNIEeENqbR3YEX5WeRvggpcZB1rRKJpfR1WqJSM594PA7KolTtKIgQ"
    }
   ],
-  "rd_boe": "BOE-A-2023-13221",
+  "rd_boe": "BOE-A-2010-9269",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/des-aplicaciones-web.html",
   "todofp_boe": [
    {
@@ -19440,6 +19592,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2292",
   "familias": [
    "Informática y Comunicaciones"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-13221"
   ]
  },
  {
@@ -19598,7 +19753,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2266",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-informatica-y-comunicaciones",
@@ -19737,7 +19893,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2511",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-excavaciones-y-sondeos",
@@ -19908,7 +20065,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2353",
   "familias": [
    "Industrias Extractivas"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-instalaciones-frigorificas-y-de-climatizacion",
@@ -20057,7 +20215,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2310",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-administracion-de-sistemas-informaticos-en-red",
@@ -20224,7 +20383,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2287",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-informatica-de-oficina",
@@ -20352,7 +20512,8 @@
   "familias": [
    "Informática y Comunicaciones",
    "Administración y Gestión"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-carpinteria-y-mueble",
@@ -20502,7 +20663,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2513",
   "familias": [
    "Madera, Mueble y Corcho"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-despliegue-de-productos-software-en-contenedores",
@@ -20571,7 +20733,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2650",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-fabricacion-inteligente",
@@ -20646,7 +20809,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2510",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-digitalizacion-del-mantenimiento-industrial",
@@ -20729,7 +20893,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2260",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-modelado-de-la-informacion-de-la-construccion-bim",
@@ -20794,7 +20959,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2476",
   "familias": [
    "Edificación y Obra Civil"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-actividades-maritimo-pesqueras",
@@ -20932,7 +21098,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2457",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-mantenimiento-de-viviendas",
@@ -21074,7 +21241,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2424",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-carpinteria-y-mueble",
@@ -21205,7 +21373,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2400",
   "familias": [
    "Madera, Mueble y Corcho"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-instalaciones-de-produccion-de-calor",
@@ -21363,7 +21532,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2302",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-inteligencia-artificial-y-big-data",
@@ -21447,7 +21617,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2517",
   "familias": [
    "Informática y Comunicaciones"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mantenimiento-de-instalaciones-termicas-y-de-fluidos",
@@ -21615,7 +21786,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2262",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-actividades-maritimo-pesqueras",
@@ -21742,7 +21914,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2438",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-aprendizaje-automatico-gestion-de-datos-y-entrenamiento",
@@ -21807,7 +21980,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2710",
   "familias": [
    "Inteligencia Artificial y Data"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-aprendizaje-automatico-instalacion-despliegue-y-explotacion-de-sist",
@@ -21866,7 +22040,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2730",
   "familias": [
    "Inteligencia Artificial y Data"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-cultivos-acuicolas",
@@ -22014,7 +22189,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=5NgnNyVVDU7Du9H7TM5dHkPNByYZ4Jx17BU6FrtYJ2GtAFoPjm-6RA"
    }
   ],
-  "rd_boe": "BOE-A-2011-8559",
+  "rd_boe": "BOE-A-2011-6230",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/cultivos-acuicolas.html",
   "todofp_boe": [
    {
@@ -22045,7 +22220,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2303",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mecatronica-industrial",
@@ -22208,7 +22384,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2359",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-navegacion-y-pesca-de-litoral",
@@ -22380,7 +22557,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2370",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-y-amueblamiento",
@@ -22536,7 +22714,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2348",
   "familias": [
    "Madera, Mueble y Corcho"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-laboratorio-de-analisis-y-de-control-de-calidad",
@@ -22669,7 +22848,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=Zho8BZROygN9OwiwN6RsyG9Lk4SJQmP9YN6GuxnK-EgmfA2BNepc-Q"
    }
   ],
-  "rd_boe": "BOE-A-2023-10396",
+  "rd_boe": "BOE-A-2007-20083",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/lab-analisis-control-calidad.html",
   "todofp_boe": [
    {
@@ -22700,6 +22879,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2249",
   "familias": [
    "Química"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-10396"
   ]
  },
  {
@@ -22863,7 +23045,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2390",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-mantenimiento-de-embarcaciones-deportivas-y-de-recreo",
@@ -23005,7 +23188,8 @@
   "familias": [
    "Transporte y Mantenimiento de Vehículos",
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-operaciones-de-laboratorio",
@@ -23147,7 +23331,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=ki305A7_E8v5DU0CqCCdPvKcsfKA_EEDnf8tUSVtr-lhoQLsRnoyqA"
    }
   ],
-  "rd_boe": "BOE-A-2023-10396",
+  "rd_boe": "BOE-A-2012-5181",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/operaciones-laboratorio.html",
   "todofp_boe": [
    {
@@ -23178,6 +23362,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2366",
   "familias": [
    "Química"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-10396"
   ]
  },
  {
@@ -23339,7 +23526,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2347",
   "familias": [
    "Instalación y Mantenimiento"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-carpinteria-y-mueble",
@@ -23506,7 +23694,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2321",
   "familias": [
    "Madera, Mueble y Corcho"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-transporte-maritimo-y-pesca-de-altura",
@@ -23654,7 +23843,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2346",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-fabricacion-de-productos-farmaceuticos-biotecnologicos-y-afin",
@@ -23829,7 +24019,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2522",
   "familias": [
    "Química"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-cuidados-auxiliares-de-enfermeria",
@@ -23936,7 +24127,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=324",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-organizacion-del-mantenimiento-de-maquinaria-de-buques-y-emba",
@@ -24097,7 +24289,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2382",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-acuicultura",
@@ -24260,7 +24453,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2342",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-instalacion-y-amueblamiento",
@@ -24400,7 +24594,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=2rEYU2oAhw5zOoyjbWMBTQKJxnS9P2QqWhReQhUuHXRBt6yua1ZN5Q"
    }
   ],
-  "rd_boe": "BOE-A-2011-15212",
+  "rd_boe": "BOE-A-2011-12633",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/instalacion-amueblamiento.html",
   "todofp_boe": [
    {
@@ -24431,7 +24625,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2314",
   "familias": [
    "Madera, Mueble y Corcho"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-documentacion-y-administracion-sanitarias",
@@ -24597,7 +24792,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2495",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-emergencias-sanitarias",
@@ -24776,7 +24972,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2259",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-radioterapia-y-dosimetria",
@@ -24924,7 +25121,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2532",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-ortoprotesis-y-productos-de-apoyo",
@@ -25084,7 +25282,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2396",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-operaciones-subacuaticas-e-hiperbaricas",
@@ -25230,7 +25429,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=eb_RLLZyZzu2Fq1FIbygiJ5PO5Sv17aNCq1WKMg0_pZDebcdDVGbDg"
    }
   ],
-  "rd_boe": "BOE-A-2013-113",
+  "rd_boe": "BOE-A-2012-10865",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/oper-subacuaticas-hiperbaricas.html",
   "todofp_boe": [
    {
@@ -25261,7 +25460,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2391",
   "familias": [
    "Marítimo-Pesquera"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-planta-quimica",
@@ -25409,7 +25609,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=OD44Rre2HcixtII1jSHF64Rd7bh-eA8JPnODsvb0mvBtcNxIDOH-eg"
    }
   ],
-  "rd_boe": "BOE-A-2023-10396",
+  "rd_boe": "BOE-A-2008-3958",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/planta-quimica.html",
   "todofp_boe": [
    {
@@ -25440,6 +25640,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2251",
   "familias": [
    "Química"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-10396"
   ]
  },
  {
@@ -25508,7 +25711,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=dzn9g-5l6191hshHz8TSSpcgnoQvZT21uB5DxUtGyoMEyxdQaAPOsQ"
    }
   ],
-  "rd_boe": "BOE-A-2022-2119",
+  "rd_boe": "BOE-A-2022-1056",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/ce-cultivos-celulares.html",
   "todofp_boe": [
    {
@@ -25535,7 +25738,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2384",
   "familias": [
    "Química"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-protesis-dentales",
@@ -25688,7 +25892,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2360",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-quimica-y-salud-ambiental",
@@ -25821,7 +26026,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=J3Nmilr-Zr4WvDWxSeOnUCtuuUc8tXiu_-wlAb8rrzJoGqWuJ5iXQg"
    }
   ],
-  "rd_boe": "BOE-A-2019-8508",
+  "rd_boe": "BOE-A-2019-6882",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/quimica-salud-ambiental.html",
   "todofp_boe": [
    {
@@ -25852,7 +26057,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2553",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-emergencias-y-proteccion-civil",
@@ -26019,7 +26225,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2385",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-quimica-industrial",
@@ -26189,7 +26396,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2263",
   "familias": [
    "Química"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-educacion-y-control-ambiental",
@@ -26355,7 +26563,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2320",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-higiene-bucodental",
@@ -26515,7 +26724,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2509",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-imagen-para-el-diagnostico-y-medicina-nuclear",
@@ -26678,7 +26888,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2523",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-atencion-a-personas-en-situacion-de-dependencia",
@@ -26828,7 +27039,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=_1fyvjZtm7ze9oNevwCJfr6ZB3M4nCTnCwZQy9yQ2O1E1YycBfZU4w"
    }
   ],
-  "rd_boe": "BOE-A-2012-2401",
+  "rd_boe": "BOE-A-2011-19542",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/atencion-personas-situacion-dependencia.html",
   "todofp_boe": [
    {
@@ -26859,7 +27070,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2355",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-farmacia-y-parafarmacia",
@@ -27033,7 +27245,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2245",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-integracion-social",
@@ -27219,7 +27432,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2381",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-dietetica",
@@ -27335,7 +27549,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=376",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-anatomia-patologica-y-citodiagnostico",
@@ -27487,7 +27702,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2494",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-animacion-sociocultural-y-turistica",
@@ -27660,7 +27876,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2341",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-confeccion-y-moda",
@@ -27830,7 +28047,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2261",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-coordinacion-de-emergencias-y-proteccion-civil",
@@ -27966,7 +28184,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=5-apQmFMz_T43DHF_hGSCCBbmI62pjRXo_jnhSDiFsScC_pot5qd2w"
    }
   ],
-  "rd_boe": "BOE-A-2016-9476",
+  "rd_boe": "BOE-A-2013-13163",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/coord-emergencias-proteccion-civil.html",
   "todofp_boe": [
    {
@@ -27997,7 +28215,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2383",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-arreglo-y-reparacion-de-articulos-textiles-y-de-piel",
@@ -28133,7 +28352,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2437",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-prevencion-de-riesgos-profesionales-rd659-2023",
@@ -28272,7 +28492,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2810",
   "familias": [
    "Seguridad y Medio Ambiente"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-laboratorio-clinico-y-biomedico",
@@ -28421,7 +28642,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2528",
   "familias": [
    "Sanidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-educacion-infantil",
@@ -28574,7 +28796,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2246",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-arreglo-y-reparacion-de-articulos-textiles-y-de-piel",
@@ -28724,7 +28947,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2489",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-actividades-domesticas-y-limpieza-de-edificios",
@@ -28855,7 +29079,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2435",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-promocion-de-igualdad-de-genero",
@@ -29014,7 +29239,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2364",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-audiologia-protesica",
@@ -29130,7 +29356,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=JhPWJFXF10gKVHKF7R0LLBzlW1XEBgBrlrd6gA8JUbc_JzFZkCXnEg"
    }
   ],
-  "rd_boe": "BOE-A-2023-10393",
+  "rd_boe": "BOE-A-2008-645",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/audiologia-protesica.html",
   "todofp_boe": [
    {
@@ -29161,6 +29387,9 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2258",
   "familias": [
    "Sanidad"
+  ],
+  "rd_extra": [
+   "BOE-A-2023-10393"
   ]
  },
  {
@@ -29335,7 +29564,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2269",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-tapiceria-y-cortinaje",
@@ -29466,7 +29696,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2527",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-aeronaves-pilotadas-de-forma-remota-drones",
@@ -29573,7 +29804,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2401",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-actividades-domesticas-y-limpieza-de-edificios",
@@ -29720,7 +29952,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2552",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-y-produccion-de-calzado-y-complementos",
@@ -29862,7 +30095,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2306",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-formacion-para-la-movilidad-segura-y-sostenible",
@@ -30023,7 +30257,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2534",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-conduccion-de-vehiculos-de-transporte-por-carretera",
@@ -30193,7 +30428,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2349",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-mantenimiento-de-material-rodante-ferroviario",
@@ -30365,7 +30601,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2376",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-tapiceria-y-cortinaje",
@@ -30512,7 +30749,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2428",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mantenimiento-aeromecanico-de-helicopteros-con-motor-de-turbi",
@@ -30679,7 +30917,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2445",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-calzado-y-complementos-de-moda",
@@ -30861,7 +31100,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2311",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mediacion-comunicativa",
@@ -31036,7 +31276,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2537",
   "familias": [
    "Servicios Socioculturales y a la Comunidad"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-electromecanica-de-maquinaria",
@@ -31202,7 +31443,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2304",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-mantenimiento-y-seguridad-en-sistemas-de-vehiculos-hibridos-y-elect",
@@ -31285,7 +31527,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2486",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mantenimiento-de-sistemas-electronicos-y-avionicos-en-aeronav",
@@ -31432,7 +31675,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2368",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-automocion",
@@ -31585,7 +31829,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2270",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-mantenimiento-de-vehiculos",
@@ -31707,7 +31952,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2503",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-diseno-tecnico-en-textil-y-piel",
@@ -31828,7 +32074,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2380",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-desarrollo-y-fabricacion-de-productos-ceramicos",
@@ -31941,7 +32188,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2271",
   "familias": [
    "Vidrio y Cerámica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-carroceria",
@@ -32092,7 +32340,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2276",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-mantenimiento-de-vehiculos",
@@ -32230,7 +32479,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2525",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-inspeccion-tecnica-y-peritacion-de-siniestros-en-vehiculos",
@@ -32289,7 +32539,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2790",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-vestuario-a-medida-y-de-espectaculos",
@@ -32416,7 +32667,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=UvQvJv2nYiixyexiny1hu2Hsohu1yygYrYAAd4jZrogzFV3cKtaLrA"
    }
   ],
-  "rd_boe": "BOE-A-2012-2672",
+  "rd_boe": "BOE-A-2011-19598",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/vestuario-medida-espectaculos.html",
   "todofp_boe": [
    {
@@ -32447,7 +32698,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2354",
   "familias": [
    "Textil, Confección y Piel"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-mantenimiento-avanzado-de-sistemas-de-material-rodante-ferroviario",
@@ -32545,7 +32797,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2442",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "basico-vidrieria-y-alfareria",
@@ -32711,7 +32964,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2556",
   "familias": [
    "Vidrio y Cerámica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-montaje-de-estructuras-e-instalacion-de-sistemas-aeronauticos",
@@ -32886,7 +33140,8 @@
   "familias": [
    "Transporte y Mantenimiento de Vehículos",
    "Fabricación Mecánica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "superior-mantenimiento-aeromecanico-de-aviones-con-motor-de-turbina",
@@ -33067,7 +33322,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2298",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "ce-mantenimiento-de-vehiculos-hibridos-y-electricos",
@@ -33134,7 +33390,7 @@
     "enlace": "https://seneca.juntadeandalucia.es/api/public/centros/get-fichero-adjunto?code=IKjlSsBqLpEcet086NWev_bPe1T8j97Lf71JW_Saa6WT_U0N2E5IrA"
    }
   ],
-  "rd_boe": "BOE-A-2021-8451",
+  "rd_boe": "BOE-A-2021-7687",
   "todofp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-mantenimiento-vehiculos-electricos-hibridos.html",
   "todofp_boe": [
    {
@@ -33165,7 +33421,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2443",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "programa-vidrieria-y-alfareria",
@@ -33315,7 +33572,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2440",
   "familias": [
    "Vidrio y Cerámica"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-electromecanica-de-vehiculos-automoviles",
@@ -33478,7 +33736,8 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2294",
   "familias": [
    "Transporte y Mantenimiento de Vehículos"
-  ]
+  ],
+  "rd_extra": []
  },
  {
   "id": "medio-fabricacion-de-productos-ceramicos",
@@ -33589,6 +33848,7 @@
   "ficha_junta": "https://www.juntadeandalucia.es/educacion/portales/web/formacion-profesional-andaluza/orientacion/buscador-estudios/resultado-de-busqueda?idTitulo=2293",
   "familias": [
    "Vidrio y Cerámica"
-  ]
+  ],
+  "rd_extra": []
  }
 ]

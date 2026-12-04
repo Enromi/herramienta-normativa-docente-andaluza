@@ -433,7 +433,7 @@ async function vFavoritos() {
 // Ficha de cada título que se oferta en Andalucía (módulos y horas, normativa) y currículo estatal de cada módulo
 // (resultados de aprendizaje, criterios de evaluación y contenidos básicos del real decreto, desde el BOE).
 let FP = null, cargaFP = null;
-const RD = {}, COMUNES_FP = ["BOE-A-2024-10682", "BOE-A-2024-10683", "BOE-A-2024-10684", "BOE-A-2024-10685"];
+const RD = {}, COMUNES_FP = ["BOE-A-2023-16889", "BOE-A-2014-2360", "BOE-A-2024-10682", "BOE-A-2024-10683", "BOE-A-2024-10684", "BOE-A-2024-10685"];
 const GRADOS = [["basico", "Grado básico"], ["medio", "Grado medio"], ["superior", "Grado superior"], ["ce-medio", "Especialización (medio)"], ["ce-superior", "Especialización (superior)"], ["programa", "Programas específicos"]];
 const filtroFP = { grado: "Todos", fam: "Todas", q: "" };
 function cargaTitulos() {
@@ -487,8 +487,10 @@ async function vTituloFP(id, mod) {
   if (!FP) { $("#main").innerHTML = `<p class="empty">Cargando el título…</p>`; await cargaTitulos(); }
   const t = FP.find(x => x.id === id);
   if (!t) return `<h1>Título no encontrado</h1><p><a href="#/fp">Volver a los títulos de FP</a></p>`;
-  const [rd, ...com] = await Promise.all([t.rd_boe ? cargaRD(t.rd_boe) : null, ...COMUNES_FP.map(cargaRD)]);
-  const ficha = c => rd?.modulos?.[c] ? { m: rd.modulos[c], de: rd } : (() => { const k = com.findIndex(r => r?.modulos?.[c]); return k >= 0 ? { m: com[k].modulos[c], de: com[k] } : null; })();
+  // Orden de preferencia: RD que actualizan el título, RD del título y RD con módulos comunes (659/2023, 497-500/2024).
+  const fuentes = (await Promise.all([...(t.rd_extra || []), t.rd_boe, ...COMUNES_FP].filter(Boolean).map(cargaRD))).filter(Boolean);
+  const rd = fuentes.find(r => r.id === t.rd_boe);
+  const ficha = c => { const de = fuentes.find(r => r.modulos?.[c]); return de ? { m: de.modulos[c], de } : null; };
   const cursos = [...new Set(t.modulos.map(m => m.curso))];
   const total = c => t.modulos.filter(m => m.curso === c).reduce((s, m) => s + (m.horas || 0), 0);
   const rdLink = t.rd_boe ? `https://www.boe.es/buscar/doc.php?id=${t.rd_boe}` : null;

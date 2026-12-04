@@ -2,14 +2,17 @@
 // (resultados de aprendizaje, criterios de evaluación, contenidos básicos y orientaciones pedagógicas).
 //   Fuente: texto original del BOE en XML (los reales decretos de títulos casi nunca tienen texto consolidado).
 //   Se guarda un fichero por real decreto en data/fp/rd/<BOE-A-…>.json con los módulos indexados por código.
-//   Los RD 497/2024 a 500/2024 se descargan siempre: definen módulos comunes nuevos (itinerario para la
-//   empleabilidad, digitalización, sostenibilidad, inglés profesional…) y cambian la estructura de los títulos.
+//   Se descargan siempre el RD 659/2023 (anexos V a X: itinerario para la empleabilidad, digitalización,
+//   sostenibilidad e inglés profesional, módulos comunes a todos los títulos) y los RD 497/2024 a 500/2024,
+//   que adaptan los títulos a la Ley 3/2022 (proyecto intermodular y estructura), y el RD 127/2014, con los
+//   módulos comunes de grado básico (comunicación y sociedad, ciencias aplicadas). Los RD de 2023 que
+//   «actualizan» títulos (rd_extra) sustituyen módulos del real decreto original y tienen preferencia.
 // Uso: node scripts/fetch_fp.mjs [--muestra N] [--forzar] [BOE-A-… …]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import { get, limpia } from './lib.mjs';
 
-export const COMUNES = ['BOE-A-2024-10682', 'BOE-A-2024-10683', 'BOE-A-2024-10684', 'BOE-A-2024-10685'];
+export const COMUNES = ['BOE-A-2023-16889', 'BOE-A-2014-2360', 'BOE-A-2024-10682', 'BOE-A-2024-10683', 'BOE-A-2024-10684', 'BOE-A-2024-10685'];
 const DIR = 'data/fp/rd';
 
 // Trocea el XML de un real decreto en módulos profesionales: «Módulo profesional: Nombre.» seguido de «Código: 0020.».
@@ -57,7 +60,7 @@ async function main() {
   const muestra = iM >= 0 ? +args[iM + 1] : 0;
   const pedidos = args.filter(a => /^BOE-A-/.test(a));
   const titulos = JSON.parse(readFileSync('data/fp/titulos.json', 'utf8'));
-  let ids = pedidos.length ? pedidos : [...new Set([...COMUNES, ...titulos.map(t => t.rd_boe).filter(Boolean)])];
+  let ids = pedidos.length ? pedidos : [...new Set([...COMUNES, ...titulos.flatMap(t => [t.rd_boe, ...(t.rd_extra || [])]).filter(Boolean)])];
   // En las comprobaciones de una PR basta una muestra variada (comunes + títulos de grados distintos).
   if (muestra) ids = [...COMUNES, ...ids.filter(i => !COMUNES.includes(i)).filter((_, k, a) => k % Math.ceil(a.length / muestra) === 0)];
   mkdirSync(DIR, { recursive: true });
@@ -81,7 +84,7 @@ async function main() {
   }
   // Comprobación de cobertura: cuántos módulos de los títulos andaluces tienen su ficha estatal.
   const fichas = {};
-  for (const id of [...new Set([...COMUNES, ...titulos.map(t => t.rd_boe).filter(Boolean)])]) {
+  for (const id of [...new Set([...COMUNES, ...titulos.flatMap(t => [t.rd_boe, ...(t.rd_extra || [])]).filter(Boolean)])]) {
     const f = `${DIR}/${id}.json`;
     if (existsSync(f)) fichas[id] = JSON.parse(readFileSync(f, 'utf8')).modulos;
   }
@@ -89,7 +92,7 @@ async function main() {
   for (const t of titulos) for (const m of t.modulos) {
     if (!fichas[t.rd_boe]) continue;
     total++;
-    if (fichas[t.rd_boe][m.codigo] || COMUNES.some(c => fichas[c]?.[m.codigo])) con++;
+    if ([...(t.rd_extra || []), t.rd_boe, ...COMUNES].some(c => fichas[c]?.[m.codigo])) con++;
   }
   console.log(`${ids.length} reales decretos revisados, ${fallos} fallos, ${sinModulos} sin módulos. Módulos con currículo estatal: ${con} de ${total} (de los títulos con su RD descargado).`);
   if (fallos > Math.max(2, ids.length * 0.2)) process.exitCode = 1;
