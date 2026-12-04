@@ -17,12 +17,12 @@
    "norma": "o-admision",
    "tipo": "modifica",
    "arts": [],
-   "detalle": "Modifica los anexos (modelos de solicitud y documentación).",
+   "detalle": "Aprueba la modificación de los anexos (modelos de solicitud y documentación).",
    "por": "Resolución de 9 de febrero de 2024",
-   "diario": "BOJA de febrero de 2024",
-   "enlace": null,
+   "diario": "BOJA núm. 33 de 2024",
+   "enlace": "https://www.juntadeandalucia.es/boja/2024/33/1",
    "desde": "2024-02-15",
-   "verificado": false
+   "verificado": true
   },
   {
    "norma": "d103",
@@ -30,10 +30,88 @@
    "arts": [],
    "detalle": "Corrección de errores del texto publicado.",
    "por": "Corrección de errores del Decreto 103/2023",
-   "diario": "BOJA de 14/06/2023",
-   "enlace": null,
+   "diario": "BOJA núm. 112, de 14/06/2023",
+   "enlace": "https://www.juntadeandalucia.es/boja/2023/112/2",
    "desde": "2023-06-14",
-   "verificado": false
+   "verificado": true
+  },
+  {
+   "norma": "o-convivencia",
+   "tipo": "modifica",
+   "arts": ["Artículo 14"],
+   "detalle": "Nueva redacción: los protocolos de acoso escolar, maltrato infantil, violencia de género, agresión y el nuevo de identidad de género se recogen en los Anexos I, II, III, IV y VIII.",
+   "por": "Orden de 28 de abril de 2015",
+   "diario": "BOJA núm. 96, de 21/05/2015",
+   "enlace": "https://www.juntadeandalucia.es/boja/2015/96/1",
+   "desde": "2015-05-22",
+   "debe_contener": "Orden de 28 de abril de 2015",
+   "verificado": true
+  },
+  {
+   "norma": "o-convivencia",
+   "tipo": "añade",
+   "arts": [],
+   "detalle": "Añade el Anexo VIII, Protocolo de actuación sobre identidad de género en el sistema educativo andaluz (comunicación, medidas organizativas como nombre elegido, documentación, vestimenta y aseos, sensibilización y coordinación).",
+   "por": "Orden de 28 de abril de 2015",
+   "diario": "BOJA núm. 96, de 21/05/2015",
+   "enlace": "https://www.juntadeandalucia.es/boja/2015/96/1",
+   "desde": "2015-05-22",
+   "verificado": true
+  },
+  {
+   "norma": "d301",
+   "tipo": "modifica",
+   "arts": ["Artículo 2", "Artículo 4", "Artículo 5", "Artículo 7", "Artículo 17"],
+   "detalle": "Art. 2.b) curso escolar del 1 de septiembre al 30 de junio (enseñanzas deportivas hasta el 31 de agosto); art. 4.3 nueva redacción y se añade el 4.5 (calendario propio de enseñanzas deportivas); se añade el 5.3; el art. 7 (ESO, Bachillerato y FP: inicio de clases el 15 de septiembre, 175 días lectivos) se sustituye entero; nueva redacción del 17.2.",
+   "por": "Decreto 183/2020, de 10 de noviembre",
+   "diario": "BOJA núm. 221, de 16/11/2020",
+   "enlace": "https://www.juntadeandalucia.es/boja/2020/221/6",
+   "desde": "2020-11-17",
+   "verificado": true
+  },
+  {
+   "norma": "d301",
+   "tipo": "añade",
+   "arts": [],
+   "detalle": "Añade el artículo 9 bis: régimen ordinario de clase propio para las enseñanzas deportivas, con autorización de la Delegación Territorial.",
+   "por": "Decreto 183/2020, de 10 de noviembre",
+   "diario": "BOJA núm. 221, de 16/11/2020",
+   "enlace": "https://www.juntadeandalucia.es/boja/2020/221/6",
+   "desde": "2020-11-17",
+   "verificado": true
+  },
+  {
+   "norma": "o-admision",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores del texto publicado.",
+   "por": "Corrección de errores de la Orden de 20 de febrero de 2020",
+   "diario": "BOJA núm. 124 de 2020",
+   "enlace": "https://www.juntadeandalucia.es/boja/2020/124/3",
+   "desde": null,
+   "verificado": true
+  },
+  {
+   "norma": "o-fp-eval",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores del texto publicado.",
+   "por": "Corrección de errores de la Orden de 18 de septiembre de 2025",
+   "diario": "BOJA núm. 217 de 2025",
+   "enlace": "https://www.juntadeandalucia.es/boja/2025/217/2",
+   "desde": null,
+   "verificado": true
+  },
+  {
+   "norma": "o-fp-eval",
+   "tipo": "modifica",
+   "arts": [],
+   "detalle": "Modifica los anexos VIII, IX, X, XI, XII, XIII, XIV, XV, XVII, XVIII, XIX, XX y XXII (modelos de documentos de evaluación).",
+   "por": "Resolución de 29 de marzo de 2026, de la Dirección General de Formación Profesional y Educación Permanente",
+   "diario": "BOJA núm. 65 de 2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/65/2",
+   "desde": null,
+   "verificado": true
   },
   {
    "norma": "d327",
