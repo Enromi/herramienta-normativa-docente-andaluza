@@ -148,22 +148,27 @@ async function bojaPdf(n) {
   for (const url of n.fuente.candidatos) {
     let texto;
     try {
-      // Un candidato sin http es una copia guardada en el repositorio (data/fuentes/…), para PDF cuyo servidor no responde a GitHub.
-      let buf;
-      if (!/^https?:/.test(url)) buf = readFileSync(url);
+      // Un candidato sin http es una copia guardada en el repositorio (data/fuentes/…), para documentos cuyo servidor
+      // no responde a GitHub: un PDF, o un .txt con el texto ya extraído del PDF original (que se enlaza en «origen»).
+      if (/\.txt$/.test(url)) texto = readFileSync(url, 'utf8');
       else {
-        const r = await get(url, { accept: 'application/pdf', intentos: 2 });
-        if (!r) { motivos.push(`${url}: 404`); continue; }
-        buf = Buffer.from(await r.arrayBuffer());
+        let buf;
+        if (!/^https?:/.test(url)) buf = readFileSync(url);
+        else {
+          const r = await get(url, { accept: 'application/pdf', intentos: 2 });
+          if (!r) { motivos.push(`${url}: 404`); continue; }
+          buf = Buffer.from(await r.arrayBuffer());
+        }
+        texto = quitaRuidoBoja(pdfATexto(buf, { columnas: !!n.fuente.columnas }));
       }
-      texto = quitaRuidoBoja(pdfATexto(buf, { columnas: !!n.fuente.columnas }));
     } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 220)}`); continue; } // candidato inexistente o que no es un PDF
     if (!compruebaTitulo(texto, n)) {
       motivos.push(`${url}: empieza por «${texto.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3).join(' | ').slice(0, 160)}»`);
       continue;
     }
-    const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones }).map(a => ({ ...a, url }));
-    return { actualizado: null, consolidado: false, fuente_url: url, articulos };
+    const publico = /^https?:/.test(url) ? url : (n.fuente.origen || url);
+    const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones, subapartados: !!n.fuente.subapartados }).map(a => ({ ...a, url: publico }));
+    return { actualizado: null, consolidado: false, fuente_url: publico, articulos };
   }
   // Con varios candidatos (boletines antiguos por páginas) lo normal es que casi todos fallen: solo se detalla si son pocos.
   throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»${motivos.length <= 2 ? ` (${motivos.join('; ')})` : ''}`);
@@ -179,7 +184,7 @@ async function bojaHtml(n) {
   raiz.find('p,div,h1,h2,h3,h4,li').each((_, e) => { $(e).append('\n'); });
   const texto = raiz.text();
   if (!compruebaTitulo(texto, n)) throw new Error(`La página no contiene «${n.fuente.debe_contener}»`);
-  const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones }).map(a => ({ ...a, url: n.fuente.url }));
+  const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones, subapartados: !!n.fuente.subapartados }).map(a => ({ ...a, url: n.fuente.url }));
   return { actualizado: null, consolidado: false, fuente_url: n.fuente.url, articulos };
 }
 

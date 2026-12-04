@@ -80,3 +80,10 @@ test('detecta en el cuerpo de un decreto ómnibus las normas del catálogo que m
     `${'x '.repeat(200)}Según el Decreto 93/2013, de 27 de agosto, la formación del profesorado se organiza en centros.`;
   assert.deepEqual(citaCuerpo(cuerpo, p).map(x => x.id), ['d327', 'd301']);
 });
+
+test('con subapartados, los epígrafes 2.1 / 2.1.1 también cortan (protocolos largos)', () => {
+  const t = 'INSTRUCCIONES DE 8 DE MARZO DE 2017\nPrimera. Objeto.\nTexto.\n2. DETECCIÓN DEL ALUMNADO\nIntro.\n2.1. Detección en el primer ciclo.\nUno.\n2.1.1.Protocolo de detección\nDos, con 3.5 horas.\n';
+  const a = troceaArticulos(t, { secciones: true, subapartados: true });
+  assert.deepEqual(a.map(x => x.ref), ['Primera', 'Apartado 2', 'Apartado 2.1', 'Apartado 2.1.1']);
+  assert.equal(a[3].titulo, 'Protocolo de detección');
+});

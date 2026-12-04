@@ -87,8 +87,13 @@ export function depura(arts) {
 // Instrucciones y circulares no tienen artículos: se ordenan en apartados «PRIMERA. Objeto», «Instrucción segunda»
 // o epígrafes numerados en mayúsculas («1. DETECCIÓN DEL ALUMNADO…»). Con secciones: true se usan como cabeceras.
 const ORD = '(?:PRIMER[OA]|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|SÉPTIM[OA]|OCTAV[OA]|NOVEN[OA]|DÉCIM[OA](?:\\s*(?:PRIMER[OA]|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|SÉPTIM[OA]|OCTAV[OA]|NOVEN[OA]))?|UNDÉCIM[OA]|DUODÉCIM[OA]|VIGÉSIM[OA])';
-const SECCION = new RegExp(`^((?:(?:Instrucción|Apartado)\\s+)?${ORD}|\\d{1,2}(?=\\.\\s+[A-ZÁÉÍÓÚÑ]{3}))[.:\\-–]+\\s*[-–]?\\s*(.*)$`, 'i');
-export function esSeccion(l) {
+const SECCION = new RegExp(`^((?:(?:Instrucción|Apartado)\\s+)?${ORD}|\\d{1,2}(?=\\.\\s*[A-ZÁÉÍÓÚÑ]{3}))[.:\\-–]+\\s*[-–]?\\s*(.*)$`, 'i');
+// Con subapartados también cortan los epígrafes de segundo y tercer nivel («2.1. Detección en el primer ciclo…»),
+// para que los protocolos largos no queden en apartados de decenas de páginas.
+const SUBAPARTADO = /^(\d{1,2}(?:\.\d{1,2}){1,3})\.?\s*([A-ZÁÉÍÓÚÑ][^]{2,110})$/;
+export function esSeccion(l, { subapartados = false } = {}) {
+  const s = subapartados ? l.match(SUBAPARTADO) : null;
+  if (s && !/[,;:]$/.test(s[2]) && l.length <= 120) return { ref: `Apartado ${s[1]}`, titulo: s[2].replace(/\.$/, '').trim() };
   const m = l.match(SECCION);
   if (!m) return null;
   // Los epígrafes numerados solo cuentan si están en mayúsculas (no los párrafos «1. El centro…»).
@@ -98,7 +103,7 @@ export function esSeccion(l) {
 }
 
 // Trocea un texto normativo en artículos y disposiciones. Se detiene en el primer ANEXO.
-export function troceaArticulos(texto, { anexos = false, secciones = false } = {}) {
+export function troceaArticulos(texto, { anexos = false, secciones = false, subapartados = false } = {}) {
   const lineas = limpia(texto).split('\n');
   const out = [];
   let actual = null, enAnexo = false;
@@ -112,7 +117,7 @@ export function troceaArticulos(texto, { anexos = false, secciones = false } = {
       enAnexo = true;
       continue;
     }
-    const sec = !enAnexo && secciones ? esSeccion(l) : null;
+    const sec = !enAnexo && secciones ? esSeccion(l, { subapartados }) : null;
     if (sec) {
       if (actual) out.push(actual);
       actual = { ...sec, texto: '' };
