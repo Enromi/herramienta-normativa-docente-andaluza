@@ -1,2 +1,2 @@
-// Dirección del asistente IA (Cloudflare Worker). Vacío = asistente desactivado; la web funciona solo con el buscador.
-window.ASISTENTE_URL = "";
+// Dirección del asistente IA (Cloudflare Worker). La escribe el flujo «Desplegar asistente IA».
+window.ASISTENTE_URL = "https://normativa-docente-asistente.romir-enrique.workers.dev";
