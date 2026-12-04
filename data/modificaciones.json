@@ -278,6 +278,28 @@
    "enlace": "https://www.juntadeandalucia.es/boja/2025/217/28",
    "desde": null,
    "verificado": true
+  },
+  {
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "norma": "d227-2011",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 4",
+    "Artículo 8",
+    "Artículo 9",
+    "Artículo 11"
+   ],
+   "detalle": "Contenidos curriculares de los libros (añade el 4.4), solicitud de inscripción en el registro (8), depósito de ejemplares (9) e instrucción y resolución (11.2).",
+   "tramo": [
+    "Artículo 19. Modificación del Decreto 227/2011",
+    "Disposición adicional primera. Inspección"
+   ]
   }
  ]
 }

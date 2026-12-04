@@ -57,3 +57,11 @@ test('con anexos: true, cada anexo es una sección (protocolos)', () => {
   assert.equal(a[2].titulo, 'Protocolo de actuación en supuestos de acoso escolar');
   assert.match(a[2].texto, /Paso 1/);
 });
+
+test('trocea instrucciones por apartados ordinales o epígrafes numerados en mayúsculas', () => {
+  const t = 'INSTRUCCIONES DE 4 DE DICIEMBRE DE 2023\nPreámbulo.\nPRIMERA. Objeto.\nTexto uno.\nSegunda.- Ámbito.\n1. El centro hará algo.\n2. DETECCIÓN DEL ALUMNADO\nTexto dos.\nANEXO I\nModelo';
+  const a = troceaArticulos(t, { secciones: true });
+  assert.deepEqual(a.map(x => x.ref), ['Primera', 'Segunda', 'Apartado 2']);
+  assert.equal(a[1].titulo, 'Ámbito');
+  assert.match(a[1].texto, /El centro hará algo/);
+});

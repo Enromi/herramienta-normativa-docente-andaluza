@@ -72,8 +72,21 @@ export function depura(arts) {
   return utiles.filter((a, i) => ultima.get(a.ref) === i);
 }
 
+// Instrucciones y circulares no tienen artículos: se ordenan en apartados «PRIMERA. Objeto», «Instrucción segunda»
+// o epígrafes numerados en mayúsculas («1. DETECCIÓN DEL ALUMNADO…»). Con secciones: true se usan como cabeceras.
+const ORD = '(?:PRIMER[OA]|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|SÉPTIM[OA]|OCTAV[OA]|NOVEN[OA]|DÉCIM[OA](?:\\s*(?:PRIMER[OA]|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|SÉPTIM[OA]|OCTAV[OA]|NOVEN[OA]))?|UNDÉCIM[OA]|DUODÉCIM[OA]|VIGÉSIM[OA])';
+const SECCION = new RegExp(`^((?:(?:Instrucción|Apartado)\\s+)?${ORD}|\\d{1,2}(?=\\.\\s+[A-ZÁÉÍÓÚÑ]{3}))[.:\\-–]+\\s*[-–]?\\s*(.*)$`, 'i');
+export function esSeccion(l) {
+  const m = l.match(SECCION);
+  if (!m) return null;
+  // Los epígrafes numerados solo cuentan si están en mayúsculas (no los párrafos «1. El centro…»).
+  if (/^\d/.test(m[1]) && (m[2] !== m[2].toUpperCase() || m[2].length > 140)) return null;
+  if (!/^\d/.test(m[1]) && l.length > 200) return null;
+  return { ref: /^\d/.test(m[1]) ? `Apartado ${m[1]}` : m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), titulo: m[2].replace(/\.$/, '') };
+}
+
 // Trocea un texto normativo en artículos y disposiciones. Se detiene en el primer ANEXO.
-export function troceaArticulos(texto, { anexos = false } = {}) {
+export function troceaArticulos(texto, { anexos = false, secciones = false } = {}) {
   const lineas = limpia(texto).split('\n');
   const out = [];
   let actual = null, enAnexo = false;
@@ -85,6 +98,12 @@ export function troceaArticulos(texto, { anexos = false } = {}) {
       if (actual) out.push(actual);
       actual = { ref: `Anexo ${an[1] || ''}`.trim(), titulo: an[2].replace(/\.$/, ''), texto: '' };
       enAnexo = true;
+      continue;
+    }
+    const sec = !enAnexo && secciones ? esSeccion(l) : null;
+    if (sec) {
+      if (actual) out.push(actual);
+      actual = { ...sec, texto: '' };
       continue;
     }
     const m = enAnexo ? null : l.match(CABECERA);

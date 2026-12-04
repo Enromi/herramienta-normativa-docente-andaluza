@@ -1213,7 +1213,7 @@
   "estado": "vigente",
   "verificado": false,
   "enlace": "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucción-4-de-diciembre-de-Viceconsejería-1.pdf",
-  "resumen": "Limita el uso del teléfono móvil por el alumnado durante la jornada escolar. Los centros concretan las normas en su Reglamento de organización y funcionamiento.",
+  "resumen": "Limita el uso del teléfono móvil por el alumnado durante la jornada escolar. Los centros concretan las normas en su Reglamento de organización y funcionamiento. No se publica en el BOJA: el texto procede de la copia firmada difundida en los blogs de centros de la Junta (la copia del portal de la Consejería es una imagen escaneada sin texto).",
   "puntos": [
    {
     "art": "Contenido",
@@ -1225,8 +1225,12 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Instrucción sin publicación en BOJA; copia en blog de centro"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://blogsaverroes.juntadeandalucia.es/iessanblas/files/2024/01/Instrucci%C3%B3n-4-de-diciembre-de-Viceconsejer%C3%ADa-1.pdf"
+   ],
+   "debe_contener": "4 de diciembre de 2023",
+   "secciones": true
   }
  },
  {
@@ -1247,7 +1251,7 @@
   "estado": "vigente",
   "verificado": false,
   "enlace": "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf",
-  "resumen": "Protocolo de detección e identificación del alumnado NEAE, evaluación psicopedagógica, dictamen de escolarización y medidas de atención educativa. Comprobar actualizaciones posteriores.",
+  "resumen": "Protocolo de detección e identificación del alumnado NEAE, evaluación psicopedagógica, dictamen de escolarización y medidas de atención educativa. No se publica en el BOJA: el texto procede de la copia difundida por la Red de Orientación de Jaén (Junta de Andalucía).",
   "puntos": [
    {
     "art": "Detección",
@@ -1265,8 +1269,12 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Sin publicación en BOJA; buscar copia oficial en el portal de la Consejería"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://blogsaverroes.juntadeandalucia.es/orientajaen/files/2017/07/INSTRUCCIONES-8_3_2017-CON-ANEXOS-1.pdf"
+   ],
+   "debe_contener": "8 de marzo de 2017",
+   "secciones": true
   }
  },
  {
@@ -2984,7 +2992,7 @@
   ],
   "estado": "vigente",
   "verificado": true,
-  "enlace": "https://www.juntadeandalucia.es/boja/2002/58/d3.pdf",
+  "enlace": "https://www.juntadeandalucia.es/boja/2002/58/3",
   "resumen": "Atención educativa del alumnado con necesidades educativas especiales: escolarización, evaluación psicopedagógica, dictamen y recursos. Anterior a la LOE y la LEA: aplicar en lo que no las contradiga.",
   "puntos": [
    {
@@ -3003,8 +3011,190 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "El PDF del BOJA de 2002 (boja/2002/58/d3.pdf) agrupa varias disposiciones por páginas y no se puede trocear con seguridad"
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2002/58/3",
+   "debe_contener": "Decreto 147/2002"
+  }
+ },
+ {
+  "id": "o-evalpsico-2002",
+  "corto": "Orden 19/09/2002 (evaluación psicopedagógica y dictamen)",
+  "titulo": "Orden de 19 de septiembre de 2002, por la que se regula la realización de la evaluación psicopedagógica y el dictamen de escolarización",
+  "ambito": "Andalucía",
+  "rango": "Orden",
+  "diario": "BOJA núm. 125, de 26/10/2002",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2002/125/4",
+  "resumen": "Quién hace la evaluación psicopedagógica y el dictamen de escolarización, cuándo y con qué contenido. Las Instrucciones de 8 de marzo de 2017 (protocolo NEAE) concretan su aplicación.",
+  "puntos": [
+   {
+    "art": "Evaluación psicopedagógica",
+    "texto": "Concepto, finalidad, profesionales responsables y momentos en que se realiza.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Dictamen de escolarización",
+    "texto": "Contenido del dictamen y propuesta de modalidad de escolarización del alumnado con NEE.",
+    "temas": [
+     "diversidad"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2002/125/4",
+   "debe_contener": "Orden de 19 de septiembre de 2002"
+  }
+ },
+ {
+  "id": "d167-2003",
+  "corto": "Decreto 167/2003 (educación compensatoria)",
+  "titulo": "Decreto 167/2003, de 17 de junio, por el que se establece la ordenación de la atención educativa a los alumnos y alumnas con necesidades educativas especiales asociadas a condiciones sociales desfavorecidas",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 118, de 23/06/2003",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "diversidad"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2003/118/3",
+  "resumen": "Atención educativa al alumnado en situación de desventaja socioeducativa: planes de compensación educativa, absentismo y recursos. Anterior a la LOE y la LEA: aplicar en lo que no las contradiga.",
+  "puntos": [
+   {
+    "art": "Compensación educativa",
+    "texto": "Planes de compensación educativa en los centros y medidas para el alumnado en desventaja.",
+    "temas": [
+     "diversidad"
+    ]
+   },
+   {
+    "art": "Absentismo",
+    "texto": "Prevención, seguimiento y control del absentismo escolar.",
+    "temas": [
+     "diversidad",
+     "convivencia"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2003/118/3",
+   "debe_contener": "Decreto 167/2003"
+  }
+ },
+ {
+  "id": "d227-2011",
+  "corto": "Decreto 227/2011 (libros de texto)",
+  "titulo": "Decreto 227/2011, de 5 de julio, por el que se regula el depósito, el registro y la supervisión de los libros de texto, así como el procedimiento de selección de los mismos por los centros docentes públicos de Andalucía",
+  "ambito": "Andalucía",
+  "rango": "Decreto",
+  "diario": "BOJA núm. 142, de 21/07/2011",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "curriculo",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.juntadeandalucia.es/boja/2011/142/1",
+  "resumen": "Registro y supervisión de los libros de texto y procedimiento por el que los departamentos y el centro los seleccionan. Modificado por el Decreto 483/2026 (arts. 4, 8, 9 y 11).",
+  "puntos": [
+   {
+    "art": "Selección",
+    "texto": "Procedimiento de selección de los libros de texto por los centros públicos y periodo mínimo de vigencia.",
+    "temas": [
+     "curriculo",
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 4, 8, 9 y 11",
+    "texto": "Contenidos curriculares de los libros, registro, depósito y resolución (redacción del Decreto 483/2026).",
+    "temas": [
+     "curriculo"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boja_html",
+   "url": "https://www.juntadeandalucia.es/boja/2011/142/1",
+   "debe_contener": "Decreto 227/2011"
+  }
+ },
+ {
+  "id": "ley31-1995",
+  "corto": "Ley 31/1995 (prevención de riesgos laborales)",
+  "titulo": "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales",
+  "ambito": "Estatal",
+  "rango": "Ley",
+  "diario": "BOE núm. 269, de 10/11/1995",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado",
+   "centros"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292",
+  "resumen": "Seguridad y salud del personal docente como trabajador: evaluación de riesgos, medidas de emergencia (plan de autoprotección), protección de la maternidad y de trabajadores especialmente sensibles.",
+  "puntos": [
+   {
+    "art": "Art. 14",
+    "texto": "Derecho a una protección eficaz en materia de seguridad y salud en el trabajo.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 20",
+    "texto": "Medidas de emergencia: primeros auxilios, lucha contra incendios y evacuación.",
+    "temas": [
+     "centros"
+    ]
+   },
+   {
+    "art": "Arts. 25 y 26",
+    "texto": "Protección de trabajadores especialmente sensibles y de la maternidad (adaptación del puesto).",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Art. 29",
+    "texto": "Obligaciones del personal en materia de prevención.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1995-24292"
   }
  }
 ]
