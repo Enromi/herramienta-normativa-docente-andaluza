@@ -502,10 +502,18 @@ async function vTituloFP(id, mod) {
   ${t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
   <h2>Módulos profesionales y horas en Andalucía</h2>
   <p class="nota">Pulsa un módulo para ver sus resultados de aprendizaje, criterios de evaluación y contenidos básicos según el real decreto estatal. La orden andaluza mantiene esos resultados y criterios y desarrolla los contenidos y orientaciones: consúltala en la normativa de abajo.</p>
-  ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> ${E(m.nombre)} <span class="h">${m.horas ?? "—"} h</span></summary>${f ? `${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (texto original publicado en el BOE).</p>` : `<p class="nota">${t.rd_boe && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados."}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`}</details>`; }).join("")}</div>`).join("")}
+  ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> ${E(m.nombre)} <span class="h">${m.horas ?? "—"} h</span></summary>${f ? `${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (texto original publicado en el BOE).</p>` : `<p class="nota">${sinFichaFP(m.codigo) || (t.rd_boe && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados.")}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`}</details>`; }).join("")}</div>`).join("")}
   <h2>Normativa del título</h2>
   <ul class="list">${t.normativa.map(n => `<li><a href="${E(n.enlace)}" target="_blank" rel="noopener"><strong>${E(n.texto)}</strong><small>${E(tipoN[n.tipo] || "")}</small></a></li>`).join("")}${t.todofp_boe.filter(b => /Modificaci|Actualizaci|Correci/.test(b.texto)).map(b => `<li><a href="${E(b.enlace)}" target="_blank" rel="noopener"><strong>${E(b.texto)}</strong><small>BOE · según TodoFP</small></a></li>`).join("")}</ul>
   <p class="nota">Los RD 497/2024, 498/2024, 499/2024 y 500/2024 adaptaron todos los títulos a la Ley Orgánica 3/2022 de FP (formación en empresa, módulos comunes nuevos y horas). La distribución horaria de esta página es la que publica la Junta para Andalucía.</p>`;
+}
+
+// Módulos sin ficha en un real decreto estatal: los propios de la oferta andaluza (códigos 999x) y los
+// módulos comunes de grado básico con código andaluz (3159, 3161-3164), cuyo currículo fija la Junta.
+function sinFichaFP(c) {
+  if (/^999\d$/.test(c)) return "Módulo propio de la oferta andaluza (tutoría, optativa o unidad formativa): no tiene currículo en el BOE; lo concretan la orden andaluza y el centro.";
+  if (/^(3159|316[1-4])$/.test(c)) return "Módulo común de los ciclos de grado básico con código andaluz: su currículo lo fija la orden andaluza del título (ver «Normativa» más abajo).";
+  return "";
 }
 
 // ---------- Router ----------

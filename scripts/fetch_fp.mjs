@@ -17,27 +17,36 @@ const DIR = 'data/fp/rd';
 
 // Trocea el XML de un real decreto en módulos profesionales: «Módulo profesional: Nombre.» seguido de «Código: 0020.».
 // Un módulo acaba en el siguiente módulo o en el siguiente anexo (espacios, equipamientos, convalidaciones…).
+// Algunos RD escriben «Código: 386» en vez de «0386».
+const normCodigo = c => (/^\d{2,3}$/.test(c) ? c.padStart(4, '0') : c.toUpperCase());
+
 export function modulosDeXml(xml) {
   const $ = cheerio.load(xml, { xmlMode: true });
   const titulo = limpia($('metadatos titulo').first().text());
   const cuerpo = $('texto').filter((_, e) => $(e).children('p').length > 0).first();
   const modulos = {};
-  let actual = null, enAnexo = false;
+  let actual = null, enAnexo = false, enCita = false;
   const cierra = () => {
     if (actual?.codigo && !modulos[actual.codigo]) modulos[actual.codigo] = { nombre: actual.nombre, texto: actual.lineas.join('\n').trim() };
     actual = null;
   };
-  cuerpo.children('p').each((_, p) => {
+  // Los RD de 2023 que «actualizan» un título traen los anexos nuevos citados dentro de <blockquote>, sin
+  // encabezado de anexo: todo párrafo citado cuenta como anexo. Las tablas (espacios, convalidaciones) no interesan.
+  cuerpo.find('p').filter((_, p) => !$(p).parents('table').length).each((_, p) => {
     const clase = $(p).attr('class') || '';
     const t = limpia($(p).text());
     if (!t) return;
-    if (clase === 'anexo_num') { cierra(); enAnexo = true; return; }
-    if (!enAnexo) return;
-    const m = t.match(/^M[óo]dulo\s+profesional\s*:\s*(.+?)\.?$/i);
-    if (m) { cierra(); actual = { nombre: m[1].trim(), codigo: null, lineas: [] }; return; }
+    const cita = $(p).parents('blockquote').length > 0;
+    if (cita !== enCita) { cierra(); enCita = cita; }
+    // El encabezado del anexo viene marcado como «anexo_num», «anexo» o, en algunos RD, como párrafo normal.
+    if (clase === 'anexo_num' || clase === 'anexo' || /^ANEXO\s+[IVXL]+(\s*[A-Z]\))?\.?$/i.test(t)) { cierra(); enAnexo = true; return; }
+    if (!enAnexo && !enCita) return;
+    // A veces el código va en la misma línea («Módulo Profesional: X. Código: 0404») o seguido de texto.
+    const m = t.match(/^M[óo]dulo\s+profesional\s*:\s*(.+?)\.?(?:\s+C[óo]digo\s*:?\s*([A-Z]{0,3}\d{2,5})\.?)?$/i);
+    if (m) { cierra(); actual = { nombre: m[1].trim(), codigo: m[2] ? normCodigo(m[2]) : null, lineas: [] }; return; }
     if (!actual) return;
-    const c = !actual.codigo && t.match(/^C[óo]digo\s*:\s*([A-Z]{0,3}\d{2,5})\.?$/i);
-    if (c) { actual.codigo = c[1].toUpperCase(); return; }
+    const c = !actual.codigo && t.match(/^C[óo]digo\s*:?\s*([A-Z]{0,3}\d{2,5})\b\.?\s*(.*)$/i);
+    if (c) { actual.codigo = normCodigo(c[1]); if (c[2]) actual.lineas.push(c[2]); return; }
     if (!actual.codigo && actual.lineas.length > 3) { actual = null; return; } // no era la ficha de un módulo
     actual.lineas.push(t);
   });
@@ -90,7 +99,8 @@ async function main() {
   }
   let total = 0, con = 0;
   for (const t of titulos) for (const m of t.modulos) {
-    if (!fichas[t.rd_boe]) continue;
+    // Los códigos 999x (tutoría, optativas) y los comunes andaluces de grado básico no tienen ficha estatal.
+    if (!fichas[t.rd_boe] || /^(999\d|3159|316[1-4])$/.test(m.codigo)) continue;
     total++;
     if ([...(t.rd_extra || []), t.rd_boe, ...COMUNES].some(c => fichas[c]?.[m.codigo])) con++;
   }

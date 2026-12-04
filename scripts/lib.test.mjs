@@ -105,3 +105,41 @@ test('trocea los módulos profesionales del XML de un real decreto de título de
   assert.match(r.modulos['0020'].texto, /a\) Se ha asegurado la zona/);
   assert.doesNotMatch(r.modulos['1709'].texto, /Espacios/);
 });
+
+test('reconoce el anexo I aunque no lleve la clase «anexo_num» (RD 1688/2011)', async () => {
+  const { modulosDeXml } = await import('./fetch_fp.mjs');
+  const xml = `<documento><metadatos><titulo>RD</titulo></metadatos><texto>
+  <p class="parrafo">Los módulos del anexo I se imparten…</p>
+  <p class="anexo">ANEXO I</p><p class="normal">Módulos Profesionales</p>
+  <p class="normal">Módulo Profesional: Marketing en la actividad comercial.</p><p class="pie de página">Código: 1226</p>
+  <p class="normal">1. Caracteriza el marketing.</p>
+  <p class="anexo_num">ANEXO II</p><p class="normal">Espacios.</p></texto></documento>`;
+  const r = modulosDeXml(xml);
+  assert.deepEqual(Object.keys(r.modulos), ['1226']);
+  assert.doesNotMatch(r.modulos['1226'].texto, /Espacios/);
+});
+
+test('admite el código en la misma línea del módulo o seguido de texto', async () => {
+  const { modulosDeXml } = await import('./fetch_fp.mjs');
+  const xml = `<documento><metadatos><titulo>RD</titulo></metadatos><texto>
+  <p class="anexo_num">ANEXO I</p>
+  <p class="centro_negrita">Módulo Profesional: Fundamentos Agronómicos. Código: 0404</p><p class="normal">1. Caracteriza.</p>
+  <p class="NBC_SUBCAPITULO">Módulo profesional: Moda y tendencias</p><p class="RBC">Código: 0264 Resultados de aprendizaje y criterios de evaluación</p>
+  <p class="normal">Módulo profesional: Viejo.</p><p class="normal">Código: 386.</p><p class="normal">a) algo</p></texto></documento>`;
+  const r = modulosDeXml(xml);
+  assert.deepEqual(Object.keys(r.modulos).sort(), ['0264', '0386', '0404']);
+  assert.match(r.modulos['0264'].texto, /^Resultados de aprendizaje/);
+  assert.equal(r.modulos['0404'].nombre, 'Fundamentos Agronómicos');
+});
+
+test('lee los módulos citados dentro de <blockquote> en los RD que actualizan un título', async () => {
+  const { modulosDeXml } = await import('./fetch_fp.mjs');
+  const xml = `<documento><metadatos><titulo>RD 403/2023</titulo></metadatos><texto>
+  <p class="parrafo">Siete. Se modifica el anexo I en los siguientes términos:</p>
+  <blockquote><p class="parrafo_2">Módulo profesional: Botánica agronómica.</p><p class="parrafo">Código: 0690.</p><p class="parrafo">1. Identifica.</p>
+  <table><tr><td><p>Espacio formativo</p></td></tr></table></blockquote>
+  <p class="parrafo">Disposición final primera.</p></texto></documento>`;
+  const r = modulosDeXml(xml);
+  assert.deepEqual(Object.keys(r.modulos), ['0690']);
+  assert.doesNotMatch(r.modulos['0690'].texto, /Espacio formativo|Disposición/);
+});
