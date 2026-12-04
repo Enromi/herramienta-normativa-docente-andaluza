@@ -136,23 +136,31 @@ function compruebaTitulo(texto, n) {
   if (!debe) return true;
   const lineas = texto.split('\n').map(l => l.trim()).filter(Boolean);
   const i = lineas.findIndex(l => /^(DECRETO|Decreto|ORDEN|Orden|LEY|Ley|RESOLUCIÓN|Resolución|INSTRUCCI|Instrucci)/.test(l));
+  // Instrucciones y circulares (secciones: true) suelen llevar antes membretes y sellos de firma: basta con que
+  // el título aparezca en las primeras líneas.
+  if (n.fuente.secciones && normaliza(lineas.slice(0, 40).join(' ')).includes(normaliza(debe))) return true;
   if (i < 0) return false;
   return normaliza(lineas.slice(i, i + 4).join(' ')).includes(normaliza(debe));
 }
 
 async function bojaPdf(n) {
+  const motivos = [];
   for (const url of n.fuente.candidatos) {
     let texto;
     try {
       const r = await get(url, { accept: 'application/pdf', intentos: 2 });
-      if (!r) continue;
+      if (!r) { motivos.push(`${url}: 404`); continue; }
       texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
-    } catch { continue; } // candidato inexistente o que no es un PDF
-    if (!compruebaTitulo(texto, n)) continue;
+    } catch (e) { motivos.push(`${url}: ${e.message.slice(0, 80)}`); continue; } // candidato inexistente o que no es un PDF
+    if (!compruebaTitulo(texto, n)) {
+      motivos.push(`${url}: empieza por «${texto.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3).join(' | ').slice(0, 160)}»`);
+      continue;
+    }
     const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos, secciones: !!n.fuente.secciones }).map(a => ({ ...a, url }));
     return { actualizado: null, consolidado: false, fuente_url: url, articulos };
   }
-  throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»`);
+  // Con varios candidatos (boletines antiguos por páginas) lo normal es que casi todos fallen: solo se detalla si son pocos.
+  throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»${motivos.length <= 2 ? ` (${motivos.join('; ')})` : ''}`);
 }
 
 async function bojaHtml(n) {
