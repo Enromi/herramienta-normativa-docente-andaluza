@@ -42,9 +42,15 @@ async function boe(n) {
   return { actualizado, consolidado: true, articulos: depura(articulos) };
 }
 
+// Comprueba que el documento es la norma buscada mirando su TÍTULO (la primera línea que empieza
+// por Decreto, Orden, Ley…), no cualquier mención: una orden de desarrollo cita su decreto en el preámbulo.
 function compruebaTitulo(texto, n) {
   const debe = n.fuente.debe_contener;
-  return !debe || normaliza(texto).includes(normaliza(debe));
+  if (!debe) return true;
+  const lineas = texto.split('\n').map(l => l.trim()).filter(Boolean);
+  const i = lineas.findIndex(l => /^(DECRETO|Decreto|ORDEN|Orden|LEY|Ley|RESOLUCIÓN|Resolución|INSTRUCCI|Instrucci)/.test(l));
+  if (i < 0) return false;
+  return normaliza(lineas.slice(i, i + 4).join(' ')).includes(normaliza(debe));
 }
 
 async function bojaPdf(n) {
@@ -52,7 +58,7 @@ async function bojaPdf(n) {
     const r = await get(url, { accept: 'application/pdf' });
     if (!r) continue;
     const texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer())));
-    if (!compruebaTitulo(texto.slice(0, 4000), n)) continue;
+    if (!compruebaTitulo(texto, n)) continue;
     const articulos = troceaArticulos(texto).map(a => ({ ...a, url }));
     return { actualizado: null, consolidado: false, fuente_url: url, articulos };
   }
