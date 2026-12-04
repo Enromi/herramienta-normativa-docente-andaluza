@@ -237,10 +237,19 @@ function buscaArticulos(ts, q = ULTQ) {
     // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
     .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
 }
-function buscaPuntos(ts) {
-  const rs = ts.map(raiz), out = [];
-  D.filter(pasa).forEach(n => n.puntos.forEach((p, i) => { const b = N(p.texto + " " + p.art); let h = 0; rs.forEach(t => { if (b.includes(t)) h++; }); if (h) out.push({ n, p, i, s: h / rs.length }); }));
-  return out.sort((a, b) => b.s - a.s).slice(0, 4);
+// Puntos clave: cada palabra pesa según lo rara que es en el corpus («acoso» pesa mucho más que «procedimiento»),
+// y solo se muestran los que cubren al menos la mitad del peso de la pregunta.
+function buscaPuntos(ts, q = ULTQ) {
+  const gs = grupos(q).filter(g => g.some(t => claves(t).length)); if (!gs.length) return [];
+  const Nn = A.length || 1;
+  const peso = gs.map(g => Math.max(...g.flatMap(t => claves(t).map(k => Math.log(1 + Nn / (IDX.get(k).length + 1)))), .1));
+  const total = peso.reduce((x, y) => x + y, 0), out = [];
+  D.filter(pasa).forEach(n => n.puntos.forEach((p, i) => {
+    const b = N(p.texto + " " + p.art + " " + p.temas.join(" "));
+    const sc = gs.reduce((acc, g, gi) => acc + (g.some(t => b.includes(t)) ? peso[gi] : 0), 0) / total;
+    if (sc >= .5) out.push({ n, p, i, s: sc });
+  }));
+  return out.sort((x, y) => y.s - x.s).slice(0, 4);
 }
 function hl(text, ts) {
   if (!ts.length) return E(text);
@@ -314,7 +323,7 @@ function filtrosHtml() {
   return `<div class="filters">${seg("amb", ["Todos", "Estatal", "Andalucía"], "Ámbito")}${seg("eta", ["Todas", "ESO", "Bachillerato", "FP"], "Etapa")}</div>`;
 }
 
-let ULT = null, ULTQ = "";
+let ULT = null, ULTQ = "", FR = [];
 // Respuesta rápida sin IA: las frases literales de los mejores artículos que más términos de la pregunta contienen.
 function respuestaRapida(ar, ts) {
   const rs = [...new Set(ts.map(raiz))];
@@ -336,13 +345,14 @@ async function vBuscar(q) {
   $("#q").value = q;
   if (!A.length) { $("#main").innerHTML = `<p class="empty">Buscando en el texto de las normas…</p>`; await articulos(); }
   ULTQ = q;
-  const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts) : [];
+  const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts, q) : [];
   ULT = { q, ar, pu, ts };
   const normasRel = [...new Set([...ar.map(h => h.a.n), ...pu.map(h => h.n.id)])].slice(0, 6).map(porId);
   const rr = respuestaRapida(ar, ts);
+  FR = rr.map(x => ({ norma: porId(x.h.a.n).corto, ref: x.h.a.r + (x.h.a.t ? ". " + x.h.a.t : ""), url: `#/norma/${x.h.a.n}/${x.h.a.s}`, k: { tipo: "art", n: x.h.a.n, r: x.h.a.r } }));
   const caja = window.ASISTENTE_URL && (ar.length || pu.length)
     ? `<div class="ia" id="ia" aria-live="polite"><h3>Respuesta del asistente</h3><p class="nota">Redactando una respuesta con los artículos encontrados…</p></div>`
-    : rr.length ? `<div class="ia rapida"><h3>Lo que dice la norma</h3><ul>${rr.map(x => `<li><p>«${hl(x.f, ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a>${marcaArt(x.h.a)}</li>`).join("")}</ul><p class="nota">Frases literales elegidas automáticamente. Lee el artículo completo antes de aplicarlo.</p></div>` : "";
+    : rr.length ? `<div class="ia rapida"><h3>Lo que dice la norma</h3><ul>${rr.map(x => `<li><p>«${hl(x.f, ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}" data-cita="${rr.indexOf(x)}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a>${marcaArt(x.h.a)}</li>`).join("")}</ul><p class="nota">Frases literales elegidas automáticamente. Lee el artículo completo antes de aplicarlo.</p></div>` : "";
   const vacio = `<div class="empty"><p>No encuentro artículos para «${E(q)}».</p><p>Prueba con palabras de la norma (por ejemplo «promoción», «titulación», «conductas contrarias», «reclamación») o con una de estas preguntas:</p><div class="chips">${EJEMPLOS.map(e => `<a class="chip" href="${buscarHref(e)}">${E(e)}</a>`).join("")}</div>${A.length ? "" : `<p class="warn">El texto de los artículos aún no está cargado en esta versión de la web. Vuelve a intentarlo en unos minutos.</p>`}</div>`;
   return `<p class="crumbs"><a href="#/">Inicio</a> › Búsqueda</p><h1>${E(q)}</h1>${filtrosHtml()}
   <div class="layout"><section>
@@ -444,6 +454,9 @@ function pintaFavs() { const c = $("#nfav"); c.hidden = !favs.length; c.textCont
 // ---------- Eventos ----------
 $("#f").addEventListener("submit", e => { e.preventDefault(); const q = $("#q").value.trim(); if (q) location.hash = buscarHref(q); });
 document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cita]");
+  if (c && FR[+c.dataset.cita] && !e.ctrlKey && !e.metaKey) { e.preventDefault(); abrePanel(FR[+c.dataset.cita], +c.dataset.cita + 1, c); return; }
+  if (e.target.closest("[data-cerrar]") || e.target.id === "velo") { cierraPanel(); return; }
   const f = e.target.closest("[data-filtro] button");
   if (f) { filtro[f.closest("[data-filtro]").dataset.filtro] = f.dataset.v; ruta(); return; }
   const b = e.target.closest("[data-act]");
@@ -469,7 +482,32 @@ document.addEventListener("input", e => {
   }
   if (e.target.dataset.nota !== undefined) { favs[+e.target.dataset.nota].nota = e.target.value; store.set("nd-favs", favs); }
 });
-window.addEventListener("hashchange", ruta);
+window.addEventListener("hashchange", () => { cierraPanel(true); ruta(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cierraPanel(); });
+
+// Panel lateral con el artículo citado: se lee sin perder la respuesta y se cierra con la X, con Esc o tocando fuera.
+let PANEL_ORIGEN = null;
+function abrePanel(f, num, origen) {
+  PANEL_ORIGEN = origen;
+  const n = porId(f.k.n);
+  let cuerpo = "";
+  if (f.k.tipo === "art") {
+    const a = A.find(x => x.n === f.k.n && x.r === f.k.r);
+    cuerpo = a ? `<div class="tags">${tags(n)}${marcaArt(a)}</div>${estadoArt(a, ULT?.ts || [])}<p class="txt">${hl(a.x, ULT?.ts || [])}</p>${accionesArt(n, a)}<p><a class="btn" href="#/norma/${n.id}/${a.s}">Abrir en la norma completa</a></p>` : `<p>${E(f.texto)}</p>`;
+  } else {
+    const p = n.puntos[f.k.i];
+    cuerpo = `<p class="txt">${E(p.texto)}</p><p class="nota">Punto clave: resumen orientativo de la norma.</p><p><a class="btn" href="#/norma/${n.id}">Abrir la norma</a></p>`;
+  }
+  const el = $("#panel");
+  el.innerHTML = `<div class="phead"><span class="pnum">[${num}]</span><div><b>${E(f.ref)}</b><small>${E(n.corto)}</small></div><button class="btn" type="button" data-cerrar aria-label="Cerrar y volver a la respuesta">✕ Volver a la respuesta</button></div><div class="pbody">${cuerpo}</div>`;
+  el.hidden = false; $("#velo").hidden = false; document.body.classList.add("con-panel");
+  el.querySelector("[data-cerrar]").focus();
+}
+function cierraPanel(sinFoco) {
+  const el = $("#panel"); if (!el || el.hidden) return;
+  el.hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-panel");
+  if (!sinFoco && PANEL_ORIGEN && document.contains(PANEL_ORIGEN)) PANEL_ORIGEN.focus();
+}
 
 // Asistente IA: envía la pregunta y los fragmentos encontrados; la respuesta cita [n].
 // Cada fragmento lleva su estado de vigencia para que la respuesta use la redacción vigente y avise de los cambios.
@@ -488,10 +526,20 @@ function textoParaIA(a) {
 async function pregunta(forzar) {
   const box = $("#ia"); if (!box || !ULT) return;
   const q = ULT.q;
-  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
+  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion", k: { tipo: "art", n: n.id, r: h.a.r } }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion", k: { tipo: "punto", n: h.n.id, i: h.i } }))].slice(0, 8);
+  FR = fr;
   const pinta = txt => {
-    const html = E(txt).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => { const f = fr[+k - 1]; return f ? `<a class="cita" href="${E(f.url)}" title="${E(f.norma + " · " + f.ref)}">[${k}]</a>` : m; }).replace(/\n+/g, "<br>");
-    box.innerHTML = `<h3>Respuesta del asistente</h3><p>${html}</p><details><summary>Artículos usados (${fr.length})</summary><ol>${fr.map(f => `<li><a href="${E(f.url)}">${E(f.norma)} · ${E(f.ref)}</a> · <a href="${E(f.oficial)}" target="_blank" rel="noopener">diario oficial</a></li>`).join("")}</ol></details><p class="nota">Redactada por IA solo con los artículos de abajo. Puede contener errores: comprueba siempre los artículos citados.</p>`;
+    // Formato ligero: negritas, viñetas «* » o «- » y citas [n] que abren el artículo en un panel sin salir de la respuesta.
+    const linea = l => E(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => fr[+k - 1] ? `<a class="cita" href="${E(fr[+k - 1].url)}" data-cita="${+k - 1}" title="${E(fr[+k - 1].norma + " · " + fr[+k - 1].ref)}">[${k}]</a>` : m);
+    let html = "", lista = false;
+    for (const l of txt.split(/\n+/).map(x => x.trim()).filter(Boolean)) {
+      const v = l.match(/^[*\-•]\s+(.*)$/);
+      if (v && !lista) { html += "<ul class=\"resp\">"; lista = true; }
+      if (!v && lista) { html += "</ul>"; lista = false; }
+      html += v ? `<li>${linea(v[1])}</li>` : `<p>${linea(l)}</p>`;
+    }
+    if (lista) html += "</ul>";
+    box.innerHTML = `<h3>Respuesta del asistente</h3>${html}<div class="usados"><h4>Artículos usados (${fr.length})</h4><ol>${fr.map((f, i) => `<li><a href="${E(f.url)}" data-cita="${i}">${E(f.norma)} · ${E(f.ref)}</a></li>`).join("")}</ol></div><p class="nota">Redactada por IA solo con estos artículos. Puede contener errores: pulsa cada cita para comprobarla.</p>`;
   };
   const clave = "nd-ia:" + N(q);
   let guardada = null; try { guardada = sessionStorage.getItem(clave); } catch {}

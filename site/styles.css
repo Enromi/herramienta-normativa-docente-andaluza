@@ -184,3 +184,22 @@ details.puntosd summary{cursor:pointer;font-weight:600;padding:6px 0}
 .ia summary{cursor:pointer;color:var(--soft)}
 h2.sub{font-size:18px;margin:18px 0 10px}
 .empty .chips{margin-top:8px}
+
+/* Respuesta: viñetas y artículos usados */
+.ia ul.resp{list-style:disc;padding-left:22px;margin:6px 0}
+.ia ul.resp li{border:0;padding:3px 0;font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.usados{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.usados h4{font:600 14px/1.3 "Public Sans",sans-serif;color:var(--soft);margin:0 0 4px}
+.usados ol{margin:4px 0}.usados li{padding:2px 0;border:0}
+.usados a{font-weight:500}
+
+/* Panel del artículo citado */
+#velo{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:21;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#panel[hidden],#velo[hidden]{display:none}
+.phead{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.phead div{flex:1;min-width:0}.phead b{display:block}.phead small{color:var(--soft)}
+.pnum{font-weight:700;color:var(--green)}
+.pbody{overflow-y:auto;padding:4px 16px 24px;flex:1}
+body.con-panel{overflow:hidden}
+@media (max-width:640px){#panel{top:auto;height:85vh;border-radius:14px 14px 0 0}.phead{flex-wrap:wrap}.phead .btn{width:100%;justify-content:center}}
