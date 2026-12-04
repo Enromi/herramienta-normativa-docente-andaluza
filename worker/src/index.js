@@ -13,7 +13,7 @@ Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
 - Si incluye una REDACCIÓN VIGENTE y un TEXTO ORIGINAL, usa solo la redacción vigente y di qué norma la modificó y desde cuándo.
 - Si dice que el texto es el ORIGINAL y que fue modificado sin incluir la nueva redacción, no presentes ese texto como vigente: avisa de la modificación, nombra la norma modificadora y recomienda consultarla.
 - Si un artículo está DEROGADO, no lo uses como norma vigente y dilo.
-Cuando la respuesta dependa de un artículo modificado, termina con una línea «Actualizaciones:» que resuma qué norma cambió qué.`;
+Cuando la respuesta dependa de un artículo modificado, termina con una línea «Actualizaciones:» que resuma qué norma cambió qué. Si ningún fragmento usado tiene línea «Vigencia», no escribas esa línea.`;
 
 const MAX_FRAG = 8, MAX_CHARS = 2400;
 
