@@ -26,6 +26,7 @@ test('ordinales compuestos, bis, citas en minúscula e índice inicial', () => {
 test('nombre de la norma modificadora a partir de la nota del BOE', () => {
   assert.equal(normaDeNota('Se modifica por el art. único.10 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264'), 'Ley Orgánica 3/2020, de 29 de diciembre');
   assert.equal(normaDeNota('Se modifica el apartado 2 por el Real Decreto 984/2021, de 16 de noviembre. Ref. BOE-A-2021-18812'), 'Real Decreto 984/2021, de 16 de noviembre');
+  assert.equal(normaDeNota('Se declara inconstitucional y nulo el segundo párrafo por Sentencia del TC 55/2018, de 24 de mayo. Ref. BOE-A-2018-8574'), 'Sentencia del TC 55/2018, de 24 de mayo');
   assert.equal(normaDeNota('Sin referencia'), null);
 });
 
@@ -45,4 +46,5 @@ test('reconoce normas del catálogo citadas en el título de otra disposición',
   assert.deepEqual(citaCatalogo('Decreto 5/2027, por el que se modifica el Decreto 327/2010, de 13 de julio', p).map(x => x.id), ['d327']);
   assert.deepEqual(citaCatalogo('Orden de 3 de mayo de 2027, por la que se modifica la Orden de 20 de junio de 2011', p).map(x => x.id), ['o-conv']);
   assert.deepEqual(citaCatalogo('Decreto 32/2010, sobre otra materia', p), []);
+  assert.deepEqual(citaCatalogo('Resolución de 9 de abril de 2026, sobre evaluación de asesores, según lo dispuesto en el Decreto 327/2010, por el que se regula el desarrollo', p), []);
 });

@@ -4,13 +4,12 @@
 // Uso: node scripts/barrido_boja.mjs [desde] [hasta]   (por defecto, desde 2007 hasta el año actual)
 // Escribe barrido.md con los hallazgos agrupados por norma.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { disposicionesBoja, patronesCatalogo, citaCatalogo, normaliza } from './lib.mjs';
+import { disposicionesBoja, patronesCatalogo, citaCatalogo } from './lib.mjs';
 
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
 const andaluzas = normas.filter(n => n.ambito === 'Andalucía');
 const PATRONES = patronesCatalogo(andaluzas);
 const desde = +(process.argv[2] || 2007), hasta = +(process.argv[3] || new Date().getUTCFullYear());
-const RELEVANTE = /(modific|deroga|correcci|sustitu|anade|suprim|desarroll|actualiza|prorroga|suspende)/;
 const hallazgos = new Map(PATRONES.map(p => [p.id, []]));
 let boletines = 0;
 
@@ -23,10 +22,7 @@ for (let anio = desde; anio <= hasta; anio++) {
       if (!disp) { fallos++; continue; }
       fallos = 0; boletines++;
       for (const d of disp) {
-        if (!RELEVANTE.test(normaliza(d.titulo))) continue;
         for (const p of citaCatalogo(d.titulo, PATRONES)) {
-          // La propia norma también aparece en el índice del día en que se publicó: se descarta.
-          if (normaliza(d.titulo).startsWith(p.clave)) continue;
           hallazgos.get(p.id).push({ anio, n: n + k, ...d });
         }
       }

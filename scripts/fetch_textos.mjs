@@ -45,14 +45,30 @@ async function boe(n) {
     const $b = $(b);
     const tipo = $b.attr('tipo');
     if (tipo !== 'precepto') return;
-    const versiones = $b.children('version');
-    const v = versiones.last();
-    const ps = v.find('p').toArray().map(p => ({ c: $(p).attr('class') || '', t: limpia($(p).text()) })).filter(p => p.t);
-    if (!ps.length) return;
+    const versiones = $b.children('version').toArray().map(x => $(x));
+    // Versión en vigor hoy: la última cuya fecha de vigencia ya ha llegado. Las posteriores (reformas con
+    // efectos futuros) se guardan aparte para avisar de que el texto va a cambiar.
+    const hoy8 = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    let iv = versiones.length - 1;
+    while (iv > 0 && (versiones[iv].attr('fecha_vigencia') || '') > hoy8) iv--;
+    const lee = v => {
+      const ps = v.find('p').toArray().map(p => ({ c: $(p).attr('class') || '', t: limpia($(p).text()) })).filter(p => p.t);
+      const cab = ps.length && ps[0].c.includes('articulo') ? ps.shift().t : null;
+      return { cab, texto: ps.filter(p => !/nota_pie/.test(p.c)).map(p => p.t).join('\n'), notas: ps.filter(p => /nota_pie/.test(p.c)).map(p => p.t) };
+    };
+    const quien = (v, notas) => {
+      const por = v.attr('id_norma');
+      if (!por || por === id) return null;
+      const nota = notas.find(t => t.includes(por)) || notas.find(t => /modifica|redacci|añade|suprime|deroga|inconstitucional|nul/i.test(t)) || '';
+      return { id: por, norma: normaDeNota(nota), desde: iso(v.attr('fecha_vigencia')), nota: nota.slice(0, 400) };
+    };
+    const v = versiones[iv];
+    const act = lee(v);
+    const fin = versiones[versiones.length - 1];
     const titulo = $b.attr('titulo') || '';
-    const cab = ps[0].c.includes('articulo') ? ps.shift().t : titulo;
-    const texto = ps.filter(p => !/nota_pie/.test(p.c)).map(p => p.t).join('\n');
-    const notas = ps.filter(p => /nota_pie/.test(p.c)).map(p => p.t);
+    const cab = act.cab || lee(fin).cab || titulo;
+    if (!act.texto && !cab) return;
+    const texto = act.texto, notas = act.notas;
     const m = cab.match(/^(Artículo\s+(?:\d+|único)(?:\s*(?:bis|ter|quater|quinquies|sexies))?|Disposición\s+(?:adicional|transitoria|derogatoria|final)\s+[^.]{1,40}?)\.\s*(.*)$/i);
     const a = {
       ref: m ? m[1].replace(/\.$/, '') : titulo,
@@ -61,11 +77,12 @@ async function boe(n) {
       url: `https://www.boe.es/buscar/act.php?id=${id}#${$b.attr('id')}`,
       vigencia: v.attr('fecha_vigencia') || null,
     };
-    // Si la última versión la introdujo otra norma, el artículo está modificado: se guarda quién y desde cuándo.
-    const por = v.attr('id_norma');
-    if (por && por !== id) {
-      const nota = notas.find(t => t.includes(por)) || notas.find(t => /modifica|redacci|añade|suprime|deroga/i.test(t)) || '';
-      a.mod = { id: por, norma: normaDeNota(nota), desde: iso(v.attr('fecha_vigencia')), versiones: versiones.length, nota: nota.slice(0, 400) };
+    // Si la versión vigente la introdujo otra norma, el artículo está modificado: se guarda quién y desde cuándo.
+    const q = quien(v, notas);
+    if (q) a.mod = { ...q, versiones: versiones.length };
+    if (iv < versiones.length - 1) {
+      const f = lee(fin);
+      a.futuro = { ...(quien(fin, f.notas) || { desde: iso(fin.attr('fecha_vigencia')) }), texto: f.texto };
     }
     if (/^\(?\s*(derogad|suprimid|sin contenido|anulad)/i.test(texto)) a.derogado = true;
     articulos.push(a);

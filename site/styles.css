@@ -171,3 +171,5 @@ details.puntosd summary{cursor:pointer;font-weight:600;padding:6px 0}
 .hist small{color:var(--soft)}.sinv{color:var(--amber)!important}
 .toc a.tmod::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:middle}
 .toc a.tder{text-decoration:line-through;opacity:.7}
+.tag.fut{color:var(--ink);background:var(--card);border:1px dashed var(--soft)}
+.aviso details{margin-top:4px}.aviso summary{cursor:pointer;font-weight:600}

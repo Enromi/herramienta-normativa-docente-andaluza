@@ -135,7 +135,8 @@ const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">$
 const nombreCorto = n => (n.titulo.match(/^(.*?\d{4}(?:, de \d+ de [a-z]+(?: de \d{4})?)?)/i) || [, n.corto])[1];
 const fechaES = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
 const vigenteDe = a => (a.m || []).find(m => m.vigente);
-const pendientes = a => (a.m || []).filter(m => !m.vigente && m.tipo !== "correccion");
+const pendientes = a => (a.m || []).filter(m => !m.vigente && m.tipo !== "correccion" && m.tipo !== "futuro");
+const futuros = a => (a.m || []).filter(m => m.tipo === "futuro");
 const cita = (n, a) => { const v = vigenteDe(a), p = pendientes(a); return `${a.r}${a.t ? ` («${a.t}»)` : ""} del ${nombreCorto(n)} (${n.diario})${v ? `, en la redacción dada por ${v.por}` : ""}${p.length ? `, modificado por ${p.map(m => m.por).join(" y ")}` : ""}. ${a.u}`; };
 // Avisos de vigencia de un artículo: qué norma le dio la redacción actual, o qué norma lo modificó después
 // cuando el texto mostrado es el original (normas que el BOE no consolida).
@@ -145,12 +146,13 @@ function estadoArt(a, ts = []) {
   for (const m of a.m || []) {
     const lk = m.enlace ? ` <a href="${E(m.enlace)}" target="_blank" rel="noopener">Ver ${m.vigente ? "la norma modificadora" : "la modificación"}</a>` : "";
     if (m.vigente) h += `<p class="aviso ok"><b>Redacción vigente</b> dada por ${E(m.por)}${m.desde ? `, en vigor desde el ${fechaES(m.desde)}` : ""}.${lk}</p>`;
+    else if (m.tipo === "futuro") h += `<div class="aviso inf"><p><b>Cambiará el ${fechaES(m.desde)}:</b> ${E(m.por)} da a este artículo una nueva redacción que aún no está en vigor. Hasta esa fecha rige el texto de abajo.${lk}</p>${m.nuevo ? `<details><summary>Ver la redacción que entrará en vigor</summary><p class="txt nuevo">${hl(m.nuevo, ts)}</p></details>` : ""}</div>`;
     else if (m.tipo === "correccion") h += `<p class="aviso inf"><b>Corrección de errores</b> publicada en ${E(m.diario || "el diario oficial")}.${lk}</p>`;
     else h += `<div class="aviso mod"><p><b>${m.tipo === "deroga" ? "Derogado" : m.tipo === "añade" ? "Añadido" : "Modificado"} por ${E(m.por)}</b>${m.diario ? ` (${E(m.diario)})` : ""}${m.desde ? `, desde el ${fechaES(m.desde)}` : ""}. ${E(m.nota)}${lk}</p>${m.nuevo ? `<p class="nuevo-t">Redacción vigente según ${E(m.por)}:</p><p class="txt nuevo">${hl(m.nuevo, ts)}</p><p class="orig-t">Texto original publicado (ya no vigente en lo modificado):</p>` : `<p class="orig-t">El texto de abajo es el original publicado: comprueba la redacción vigente en la norma modificadora.</p>`}</div>`;
   }
   return h;
 }
-const marcaArt = a => a.d ? `<span class="tag der">Derogado</span>` : pendientes(a).length ? `<span class="tag mod">Modificado después</span>` : vigenteDe(a) ? `<span class="tag ok" title="Redacción dada por ${E(vigenteDe(a).por)}">Redacción de ${E((vigenteDe(a).desde || "").slice(0, 4) || "reforma")}</span>` : "";
+const marcaArt = a => (futuros(a).length ? `<span class="tag fut">Cambia el ${E(fecha8((futuros(a)[0].desde || "").replace(/-/g, "")))}</span>` : "") + (a.d ? `<span class="tag der">Derogado</span>` : pendientes(a).length ? `<span class="tag mod">Modificado después</span>` : vigenteDe(a) ? `<span class="tag ok" title="Redacción dada por ${E(vigenteDe(a).por)}">Redacción de ${E((vigenteDe(a).desde || "").slice(0, 4) || "reforma")}</span>` : "");
 const enlace = (n, a) => `${location.origin}${location.pathname}#/norma/${n.id}/${a.s || slug(a.r)}`;
 const esFav = (n, r) => favs.some(f => f.n === n && f.r === r);
 
@@ -325,6 +327,7 @@ function estadoParaIA(a) {
   const out = [];
   if (a.d) out.push("DEROGADO: este artículo ya no está en vigor.");
   const v = vigenteDe(a); if (v) out.push(`Texto vigente en la redacción dada por ${v.por}${v.desde ? ` (en vigor desde ${v.desde})` : ""}.`);
+  for (const m of futuros(a)) out.push(`CAMBIO PREVISTO: desde ${m.desde} regirá una nueva redacción dada por ${m.por}; el texto incluido es el vigente HOY.`);
   for (const m of pendientes(a)) out.push(`MODIFICADO por ${m.por}${m.diario ? `, ${m.diario}` : ""}${m.desde ? `, desde ${m.desde}` : ""}${m.nota ? `: ${m.nota}` : ""}. ${m.nuevo ? "Se incluye la redacción vigente y después el texto original." : "El texto incluido es el ORIGINAL y puede no estar vigente en lo modificado."}`);
   return out.join(" ");
 }

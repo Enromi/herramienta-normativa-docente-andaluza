@@ -96,7 +96,7 @@ export const normaliza = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerC
 // Nombre legible de la norma que dio la redacción vigente, sacado de la nota del BOE
 // («Se modifica por el art. único.10 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264»).
 export function normaDeNota(nota) {
-  const m = nota.match(/\b((?:Ley Orgánica|Ley|Real Decreto-ley|Real Decreto Legislativo|Real Decreto|Decreto-ley|Decreto Legislativo|Decreto|Orden [A-Z]{2,4}\/\d+\/\d{4}|Orden)\s+(?:\d+\/\d{4}|de \d{1,2} de [a-záéíóú]+ de \d{4})(?:,\s*de \d{1,2} de [a-záéíóú]+(?: de \d{4})?)?)/);
+  const m = nota.match(/\b((?:Sentencia del (?:TC|Tribunal Constitucional)|Ley Orgánica|Ley|Real Decreto-ley|Real Decreto Legislativo|Real Decreto|Decreto-ley|Decreto Legislativo|Decreto|Orden [A-Z]{2,4}\/\d+\/\d{4}|Orden)\s+(?:\d+\/\d{4}|de \d{1,2} de [a-záéíóú]+ de \d{4})(?:,\s*de \d{1,2} de [a-záéíóú]+(?: de \d{4})?)?)/);
   return m ? m[1] : null;
 }
 
@@ -137,13 +137,16 @@ export function patronesCatalogo(normas) {
 
 // Qué normas del catálogo cita un título («por el que se modifica el Decreto 327/2010…»).
 // Para las órdenes, que se citan por su fecha, se exige además que el título no sea el de la propia norma.
+// Solo cuenta si antes de la cita aparece un verbo de cambio («modifica», «deroga», «corrección de errores»…):
+// así se descartan las resoluciones que solo aplican la norma («según lo dispuesto en el Decreto…»).
+const VERBO = /(modific|deroga|correccion de errores|sustitu|anade|suprim|desarrolla\b|actualiza|da nueva redaccion)/;
 export function citaCatalogo(titulo, patrones) {
   const t = normaliza(titulo).replace(/\s+/g, ' ');
   return patrones.filter(p => {
     const i = t.indexOf(p.clave);
-    if (i < 0) return false;
-    const sig = t.charAt(i + p.clave.length);
-    return !/\d/.test(sig); // «Decreto 32/2010» no debe casar con «Decreto 32/20101»
+    if (i <= 0) return false; // en la posición 0 es el título de la propia norma
+    if (/\d/.test(t.charAt(i + p.clave.length))) return false; // «Decreto 32/2010» no casa con «Decreto 32/20101»
+    return VERBO.test(t.slice(0, i));
   });
 }
 

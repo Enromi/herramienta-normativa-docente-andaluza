@@ -30,6 +30,8 @@ const corpus = normas.map(n => {
       const m = [];
       // Texto consolidado del BOE: el texto ya es el vigente; se indica qué norma le dio esta redacción.
       if (a.mod) m.push({ tipo: 'redaccion', por: a.mod.norma || a.mod.id, desde: a.mod.desde || fechaBoe(a.vigencia), nota: a.mod.nota || '', enlace: `https://www.boe.es/buscar/doc.php?id=${a.mod.id}`, vigente: true });
+      // Reforma ya publicada con efectos futuros: el texto mostrado sigue siendo el vigente hoy.
+      if (a.futuro) m.push({ tipo: 'futuro', por: a.futuro.norma || a.futuro.id || 'una reforma posterior', desde: a.futuro.desde, nota: a.futuro.nota || '', enlace: a.futuro.id ? `https://www.boe.es/buscar/doc.php?id=${a.futuro.id}` : null, nuevo: a.futuro.texto || null, vigente: false });
       // Normas no consolidadas: el texto es el original y el cambio se avisa, con la nueva redacción si se pudo extraer.
       for (const c of propios.filter(c => c.arts?.some(r => mismoArt(r, a.ref)))) {
         const red = (t.redacciones || []).find(x => x.por === c.por && mismoArt(x.ref, a.ref));
@@ -47,5 +49,6 @@ mkdirSync('site/data', { recursive: true });
 writeFileSync('site/data/corpus.json', JSON.stringify(corpus));
 writeFileSync('site/data/articulos.json', '[\n' + articulos.map(a => JSON.stringify(a)).join(',\n') + '\n]\n');
 const conCambios = articulos.filter(a => a.m).length;
+const futuros = articulos.filter(a => a.m?.some(m => m.tipo === 'futuro')).length;
 writeFileSync('site/data/version.json', JSON.stringify({ generado: new Date().toISOString(), normas: corpus.length, articulos: articulos.length, modificados: conCambios }));
-console.log(`${corpus.length} normas, ${articulos.length} artículos, ${conCambios} con cambios posteriores señalados`);
+console.log(`${corpus.length} normas, ${articulos.length} artículos, ${conCambios} con cambios posteriores señalados (${futuros} con reformas aún no en vigor)`);
