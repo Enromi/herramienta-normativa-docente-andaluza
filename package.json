@@ -5,6 +5,7 @@
   "description": "Herramienta gratuita de normativa educativa (BOE y BOJA) para docentes",
   "scripts": {
     "textos": "node scripts/fetch_textos.mjs",
+    "fp": "node scripts/fetch_fp.mjs",
     "build": "node scripts/build.mjs",
     "novedades": "node scripts/check_novedades.mjs",
     "test": "node --test scripts/lib.test.mjs"

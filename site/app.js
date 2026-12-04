@@ -314,6 +314,8 @@ function vInicio() {
   <div class="grid">${Object.entries(TEMAS).filter(([t]) => cuenta(t)).map(([t, [nom, desc, d]]) => `<a class="tema" href="#/tema/${t}"><span class="ic">${ico(d)}</span><span><b>${nom}</b><small>${desc} · ${cuenta(t)} ${cuenta(t) === 1 ? "norma" : "normas"}</small></span></a>`).join("")}</div>
   <h2>Preguntas frecuentes por perfil</h2>
   <div class="perfiles">${PERFILES.map(([p, qs]) => `<div class="perfil"><h3>${p}</h3><ul>${qs.map(q => `<li><a href="${buscarHref(q)}">${E(q)}</a></li>`).join("")}</ul></div>`).join("")}</div>
+  <h2>Títulos de Formación Profesional</h2>
+  <div class="grid"><a class="tema" href="#/fp"><span class="ic">${ico("M4 7h16v12H4zM9 7V4h6v3M4 12h16")}</span><span><b>Títulos de FP en Andalucía</b><small>Módulos y horas de cada curso, normativa de currículo y resultados de aprendizaje y criterios de evaluación de cada módulo</small></span></a></div>
   <h2>Guías paso a paso</h2>
   <div class="grid">${GUIAS.map(g => `<a class="tema" href="#/guia/${g.id}"><span class="ic">${ico("M5 4h14v16H5zM9 9h6M9 13h6M9 17h3")}</span><span><b>${E(g.t)}</b><small>${E(g.para)}</small></span></a>`).join("")}</div>`;
 }
@@ -345,6 +347,7 @@ async function vBuscar(q) {
   $("#q").value = q;
   if (!A.length) { $("#main").innerHTML = `<p class="empty">Buscando en el texto de las normas…</p>`; await articulos(); }
   ULTQ = q;
+  await Promise.race([cargaTitulos(), new Promise(r => setTimeout(r, 1500))]);
   const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts, q) : [];
   ULT = { q, ar, pu, ts };
   const normasRel = [...new Set([...ar.map(h => h.a.n), ...pu.map(h => h.n.id)])].slice(0, 6).map(porId);
@@ -361,6 +364,7 @@ async function vBuscar(q) {
     ${ar.length ? `<h2 class="sub">Artículos aplicables</h2>` + ar.map(h => { const n = porId(h.a.n); return `<article class="hit"><div class="head"><span class="ref">${E(h.a.r)}${h.a.t ? ". " + E(h.a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${h.a.s}">${E(n.corto)}</a></span></div><div class="tags">${tags(n)}${marcaArt(h.a)}</div>${estadoArt(h.a, ts)}<p class="txt">${hl(extracto(h.a.x, ts), ts)}</p>${accionesArt(n, h.a)}</article>`; }).join("") : vacio}
   </section><aside class="side">
     ${pu.length ? `<h3>Puntos clave relacionados</h3>${pu.map(h => `<div class="pk"><b>${E(h.p.art)}</b> · <a href="#/norma/${h.n.id}">${E(h.n.corto)}</a><p>${hl(h.p.texto, ts)}</p></div>`).join("")}<p class="nota">Los puntos clave son resúmenes orientativos.</p>` : ""}
+    ${(() => { const tf = buscaTitulos(toks(q)); return tf.length ? `<h3 style="margin-top:18px">Títulos de FP</h3><ul class="list">${tf.map(filaTitulo).join("")}</ul>` : ""; })()}
     ${normasRel.length ? `<h3 style="margin-top:18px">Normas relacionadas</h3><ul class="list">${normasRel.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.diario)}</small></a></li>`).join("")}</ul>` : ""}
     ${GUIAS.filter(g => g.claves.some(c => ts.map(raiz).some(t => raiz(c) === t))).slice(0, 2).map(g => `<a class="tema" style="margin-top:14px" href="#/guia/${g.id}"><span class="ic">${ico("M5 4h14v16H5zM9 9h6M9 13h6M9 17h3")}</span><span><b>Guía: ${E(g.t)}</b><small>${E(g.para)}</small></span></a>`).join("")}
   </aside></div>`;
@@ -424,6 +428,94 @@ async function vFavoritos() {
   ${favs.length ? favs.map((f, i) => { const n = porId(f.n), a = A.find(x => x.n === f.n && x.r === f.r); if (!n) return ""; return `<article class="hit fav"><div class="head"><span class="ref">${E(f.r)}${a?.t ? ". " + E(a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${slug(f.r)}">${E(n.corto)}</a></span></div>${a ? `<div class="tags">${marcaArt(a)}</div>${estadoArt(a)}` : ""}${a ? `<p class="txt">${E(extracto(a.x, [], 400))}</p>` : ""}<label class="nota" for="nota${i}">Tu nota</label><textarea id="nota${i}" data-nota="${i}" placeholder="Por ejemplo: aplicar en la sesión de evaluación de junio">${E(f.nota || "")}</textarea>${a ? accionesArt(n, a) : ""}</article>`; }).join("") : `<p class="empty">Aún no has guardado ningún artículo. Pulsa «Guardar» en cualquier artículo para tenerlo aquí.</p>`}`;
 }
 
+
+// ---------- Títulos de FP ----------
+// Ficha de cada título que se oferta en Andalucía (módulos y horas, normativa) y currículo estatal de cada módulo
+// (resultados de aprendizaje, criterios de evaluación y contenidos básicos del real decreto, desde el BOE).
+let FP = null, cargaFP = null;
+const RD = {}, COMUNES_FP = ["BOE-A-2023-16889", "BOE-A-2014-2360", "BOE-A-2024-10682", "BOE-A-2024-10683", "BOE-A-2024-10684", "BOE-A-2024-10685"];
+const GRADOS = [["basico", "Grado básico"], ["medio", "Grado medio"], ["superior", "Grado superior"], ["ce-medio", "Especialización (medio)"], ["ce-superior", "Especialización (superior)"], ["programa", "Programas específicos"]];
+const filtroFP = { grado: "Todos", fam: "Todas", q: "" };
+function cargaTitulos() {
+  if (!cargaFP) cargaFP = fetch("data/fp.json").then(r => r.ok ? r.json() : []).catch(() => []).then(t => { FP = t; });
+  return cargaFP;
+}
+function cargaRD(id) {
+  if (!RD[id]) RD[id] = fetch(`data/fp/rd/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  return RD[id];
+}
+const fpTxt = t => N(`${t.nombre} ${t.familia} ${t.modulos.map(m => m.nombre + " " + m.codigo).join(" ")} ${t.salidas.join(" ")}`);
+function buscaTitulos(ts, max = 6) {
+  if (!FP || !ts.length) return [];
+  const rs = [...new Set(ts.map(raiz))];
+  return FP.map(t => { const x = fpTxt(t), nom = N(t.nombre); const c = rs.filter(r => x.includes(r)).length; return { t, s: c / rs.length + rs.filter(r => nom.includes(r)).length * .5 }; })
+    .filter(h => h.s >= .67).sort((a, b) => b.s - a.s).slice(0, max).map(h => h.t);
+}
+function filaTitulo(t) {
+  return `<li><a href="#/fp/${t.id}"><strong>${E(t.nombre)}</strong><small>${E(t.grado_texto)}${t.familia ? " · " + E(t.familia) : ""}${t.horas ? ` · ${t.horas} horas` : ""} · ${t.modulos.length} módulos</small></a></li>`;
+}
+async function vFP() {
+  if (!FP) { $("#main").innerHTML = `<p class="empty">Cargando los títulos de FP…</p>`; await cargaTitulos(); }
+  if (!FP.length) return `<p class="crumbs"><a href="#/">Inicio</a> › Títulos de FP</p><h1>Títulos de FP</h1><p class="warn">Los títulos de FP aún no están cargados en esta versión de la web.</p>`;
+  const fams = [...new Set(FP.flatMap(t => t.familias || [t.familia]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  const ts = toks(filtroFP.q).map(raiz);
+  const L = FP.filter(t => (filtroFP.grado === "Todos" || t.grado === filtroFP.grado) && (filtroFP.fam === "Todas" || (t.familias || [t.familia]).includes(filtroFP.fam)) && (!ts.length || ts.every(r => fpTxt(t).includes(r))));
+  const porFam = {}; for (const t of L) for (const f of (t.familias?.length ? t.familias : [t.familia || "Otras"])) if (filtroFP.fam === "Todas" || f === filtroFP.fam) (porFam[f] ||= []).push(t);
+  const orden = g => GRADOS.findIndex(x => x[0] === g);
+  return `<p class="crumbs"><a href="#/">Inicio</a> › Títulos de FP</p><h1>Títulos de Formación Profesional</h1>
+  <p class="lead">Los ${FP.length} títulos, cursos de especialización y programas específicos que se ofertan en Andalucía: módulos y horas de cada curso, normativa de currículo y, para cada módulo, los resultados de aprendizaje y criterios de evaluación del real decreto.</p>
+  <div class="filters"><div class="chips" data-fpf="grado"><span>Grado</span>${[["Todos", "Todos"], ...GRADOS].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${filtroFP.grado === v}">${l}</button>`).join("")}</div>
+  <div class="chips"><span>Familia</span><select id="fpfam" class="field" aria-label="Familia profesional"><option>Todas</option>${fams.map(f => `<option${filtroFP.fam === f ? " selected" : ""}>${E(f)}</option>`).join("")}</select>
+  <input id="fpq" class="field" type="search" placeholder="Buscar título, módulo o salida profesional" value="${E(filtroFP.q)}" aria-label="Buscar en los títulos de FP"></div></div>
+  ${L.length ? Object.keys(porFam).sort((a, b) => a.localeCompare(b, "es")).map(f => `<h2>${E(f)} <small>(${porFam[f].length})</small></h2><ul class="list">${porFam[f].sort((a, b) => orden(a.grado) - orden(b.grado) || a.nombre.localeCompare(b.nombre, "es")).map(filaTitulo).join("")}</ul>`).join("") : `<p class="empty">Ningún título con estos filtros.</p>`}`;
+}
+// Texto de un módulo del real decreto: resultados de aprendizaje en negrita, criterios en lista.
+function moduloHtml(txt) {
+  const out = []; let lista = false;
+  const cierra = () => { if (lista) { out.push("</ul>"); lista = false; } };
+  for (const l of txt.split("\n")) {
+    if (/^[a-zñ]\)\s/.test(l)) { if (!lista) { out.push('<ul class="crit">'); lista = true; } out.push(`<li>${E(l)}</li>`); continue; }
+    cierra();
+    if (/^\d{1,2}\.\s/.test(l) && l.length < 400) out.push(`<p class="ra"><b>${E(l)}</b></p>`);
+    else if (/^(Criterios de evaluaci[óo]n|Resultados de aprendizaje|Contenidos b[áa]sicos|Orientaciones pedag[óo]gicas|Duraci[óo]n|Equivalencia en cr[ée]ditos)/i.test(l)) out.push(`<h4>${E(l)}</h4>`);
+    else out.push(`<p>${E(l)}</p>`);
+  }
+  cierra();
+  return out.join("");
+}
+async function vTituloFP(id, mod) {
+  if (!FP) { $("#main").innerHTML = `<p class="empty">Cargando el título…</p>`; await cargaTitulos(); }
+  const t = FP.find(x => x.id === id);
+  if (!t) return `<h1>Título no encontrado</h1><p><a href="#/fp">Volver a los títulos de FP</a></p>`;
+  // Orden de preferencia: RD que actualizan el título, RD del título y RD con módulos comunes (659/2023, 497-500/2024).
+  const fuentes = (await Promise.all([...(t.rd_extra || []), t.rd_boe, ...COMUNES_FP].filter(Boolean).map(cargaRD))).filter(Boolean);
+  const rd = fuentes.find(r => r.id === t.rd_boe);
+  const ficha = c => { const de = fuentes.find(r => r.modulos?.[c]); return de ? { m: de.modulos[c], de } : null; };
+  const cursos = [...new Set(t.modulos.map(m => m.curso))];
+  const total = c => t.modulos.filter(m => m.curso === c).reduce((s, m) => s + (m.horas || 0), 0);
+  const rdLink = t.rd_boe ? `https://www.boe.es/buscar/doc.php?id=${t.rd_boe}` : null;
+  const tipoN = { rd: "Real decreto (título y currículo básico estatal)", orden: "Orden de la Consejería (currículo en Andalucía)", correccion: "Corrección de errores", decreto: "Decreto andaluz", otro: "Otros documentos" };
+  return `<p class="crumbs"><a href="#/">Inicio</a> › <a href="#/fp">Títulos de FP</a> › ${E(t.nombre)}</p>
+  <div class="tags"><span class="tag">${E(t.grado_texto)}</span>${(t.familias || [t.familia]).filter(Boolean).map(f => `<span class="tag">${E(f)}</span>`).join("")}</div><h1>${E(t.nombre)}</h1>
+  <div class="meta"><div><b>Duración</b>${t.horas ? t.horas + " horas" : "—"}</div><div><b>Módulos</b>${t.modulos.length}</div><div><b>Real decreto</b>${rdLink ? `<a href="${rdLink}" target="_blank" rel="noopener">Abrir en el BOE</a>` : "—"}</div><div><b>Ficha oficial</b><a href="${E(t.ficha_junta)}" target="_blank" rel="noopener">Junta de Andalucía</a>${t.todofp ? ` · <a href="${E(t.todofp)}" target="_blank" rel="noopener">TodoFP</a>` : ""}</div></div>
+  ${t.competencia ? `<p>${E(t.competencia)}</p>` : ""}
+  ${t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
+  <h2>Módulos profesionales y horas en Andalucía</h2>
+  <p class="nota">Pulsa un módulo para ver sus resultados de aprendizaje, criterios de evaluación y contenidos básicos según el real decreto estatal. La orden andaluza mantiene esos resultados y criterios y desarrolla los contenidos y orientaciones: consúltala en la normativa de abajo.</p>
+  ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> ${E(m.nombre)} <span class="h">${m.horas ?? "—"} h</span></summary>${f ? `${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (texto original publicado en el BOE).</p>` : `<p class="nota">${sinFichaFP(m.codigo) || (t.rd_boe && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados.")}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`}</details>`; }).join("")}</div>`).join("")}
+  <h2>Normativa del título</h2>
+  <ul class="list">${t.normativa.map(n => `<li><a href="${E(n.enlace)}" target="_blank" rel="noopener"><strong>${E(n.texto)}</strong><small>${E(tipoN[n.tipo] || "")}</small></a></li>`).join("")}${t.todofp_boe.filter(b => /Modificaci|Actualizaci|Correci/.test(b.texto)).map(b => `<li><a href="${E(b.enlace)}" target="_blank" rel="noopener"><strong>${E(b.texto)}</strong><small>BOE · según TodoFP</small></a></li>`).join("")}</ul>
+  <p class="nota">Los RD 497/2024, 498/2024, 499/2024 y 500/2024 adaptaron todos los títulos a la Ley Orgánica 3/2022 de FP (formación en empresa, módulos comunes nuevos y horas). La distribución horaria de esta página es la que publica la Junta para Andalucía.</p>`;
+}
+
+// Módulos sin ficha en un real decreto estatal: los propios de la oferta andaluza (códigos 999x) y los
+// módulos comunes de grado básico con código andaluz (3159, 3161-3164), cuyo currículo fija la Junta.
+function sinFichaFP(c) {
+  if (/^999\d$/.test(c)) return "Módulo propio de la oferta andaluza (tutoría, optativa o unidad formativa): no tiene currículo en el BOE; lo concretan la orden andaluza y el centro.";
+  if (/^(3159|316[1-4])$/.test(c)) return "Módulo común de los ciclos de grado básico con código andaluz: su currículo lo fija la orden andaluza del título (ver «Normativa» más abajo).";
+  return "";
+}
+
 // ---------- Router ----------
 async function ruta() {
   const h = location.hash.replace(/^#\/?/, "");
@@ -439,14 +531,17 @@ async function ruta() {
   else if (p[0] === "guias") { html = vGuias(); nav = "guias"; }
   else if (p[0] === "guia") { html = vGuia(p[1]); nav = "guias"; }
   else if (p[0] === "favoritos") { html = await vFavoritos(); nav = "favoritos"; }
+  else if (p[0] === "fp" && p[1]) { html = await vTituloFP(p[1], p[2]); nav = "fp"; }
+  else if (p[0] === "fp") { html = await vFP(); nav = "fp"; }
   else html = vInicio();
   $("#main").innerHTML = html;
   if (p[0] === "buscar" && $("#ia") && window.ASISTENTE_URL) pregunta();
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (p[0] !== "buscar") $("#q").value = "";
-  const tit = { normas: "Normas", guias: "Guías", favoritos: "Guardados" }[nav];
-  document.title = (p[0] === "buscar" ? params.get("q") + " · " : p[0] === "norma" && porId(p[1]) ? porId(p[1]).corto + " · " : tit ? tit + " · " : "") + "Normativa docente";
+  const tit = { normas: "Normas", guias: "Guías", favoritos: "Guardados", fp: "Títulos de FP" }[nav];
+  document.title = (p[0] === "buscar" ? params.get("q") + " · " : p[0] === "norma" && porId(p[1]) ? porId(p[1]).corto + " · " : p[0] === "fp" && p[1] && FP?.find(t => t.id === p[1]) ? FP.find(t => t.id === p[1]).nombre + " · " : tit ? tit + " · " : "") + "Normativa docente";
   if (art) { const el = document.getElementById("a-" + art); if (el) { el.classList.add("target"); el.scrollIntoView({ block: "start" }); document.querySelector(`.toc a[data-s="${art}"]`)?.classList.add("on"); } }
+  else if (p[0] === "fp" && p[2] && document.getElementById("m-" + p[2])) document.getElementById("m-" + p[2]).scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
   pintaFavs();
 }
@@ -463,6 +558,8 @@ document.addEventListener("click", e => {
   if (c && CITAS[c.dataset.cita] && !e.ctrlKey && !e.metaKey) { e.preventDefault(); abrePanel(CITAS[c.dataset.cita], +c.dataset.cita.split("-")[1] + 1, c); return; }
   const re = e.target.closest("[data-reintentar]"); if (re && CONV) { pideTurno(+re.dataset.reintentar); return; }
   if (e.target.closest("[data-cerrar]") || e.target.id === "velo") { cierraPanel(); return; }
+  const g = e.target.closest("[data-fpf] button");
+  if (g) { filtroFP.grado = g.dataset.v; ruta(); return; }
   const f = e.target.closest("[data-filtro] button");
   if (f) { filtro[f.closest("[data-filtro]").dataset.filtro] = f.dataset.v; ruta(); return; }
   const b = e.target.closest("[data-act]");
@@ -485,6 +582,8 @@ document.addEventListener("input", e => {
     const ts = toks(e.target.value).map(raiz);
     document.querySelectorAll("#arts .art").forEach(s => { const ok = !ts.length || ts.every(t => N(s.textContent).includes(t)); s.hidden = !ok; const l = document.querySelector(`.toc a[data-s="${s.dataset.s}"]`); if (l) l.parentElement.hidden = !ok; });
   }
+  if (e.target.id === "fpq") { filtroFP.q = e.target.value; clearTimeout(vFP.t); vFP.t = setTimeout(async () => { const pos = e.target.selectionStart; $("#main").innerHTML = await vFP(); const q = $("#fpq"); q.focus(); q.setSelectionRange(pos, pos); }, 250); }
+  if (e.target.id === "fpfam") { filtroFP.fam = e.target.value; ruta(); }
   if (e.target.dataset.nota !== undefined) { favs[+e.target.dataset.nota].nota = e.target.value; store.set("nd-favs", favs); }
 });
 window.addEventListener("hashchange", () => { cierraPanel(true); ruta(); });

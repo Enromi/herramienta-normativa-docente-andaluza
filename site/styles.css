@@ -213,3 +213,19 @@ details.usados summary{font-size:14px;color:var(--soft);cursor:pointer}
 .seguir label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .seguir div{display:flex;gap:8px}
 .seguir input{flex:1;min-width:0}
+/* Títulos de FP */
+.mods{border-top:1px solid var(--line)}
+.mod{border-bottom:1px solid var(--line)}
+.mod summary{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 6px;list-style:none}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary:hover{background:var(--card)}
+.mod[open] summary{font-weight:600}
+.mod .cod{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.mod .h{color:var(--soft);font-size:14px;white-space:nowrap}
+.mod>:not(summary){margin-inline:6px}
+.mod h4{margin:16px 0 6px;font-size:15px;color:var(--green)}
+.mod .ra{margin:14px 0 4px}
+.mod ul.crit{margin:4px 0 10px;padding-left:22px}
+.mod ul.crit li{margin:2px 0}
+#fpfam,#fpq{min-width:0;flex:1 1 220px}
+h2 small,h3 small{color:var(--soft);font-weight:400;font-size:.8em}
