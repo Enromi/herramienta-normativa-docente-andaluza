@@ -106,7 +106,9 @@ async function boeDiario(n) {
   const url = `https://www.boe.es/diario_boe/txt.php?id=${id}`;
   const articulos = [];
   let actual = null;
-  for (const p of $('texto').first().children('p').toArray()) {
+  // El análisis también tiene elementos <texto> (dentro de las referencias): el cuerpo es el que tiene párrafos.
+  const cuerpo = $('texto').filter((_, e) => $(e).children('p').length > 0).first();
+  for (const p of cuerpo.children('p').toArray()) {
     const c = $(p).attr('class') || '';
     const t = limpia($(p).text());
     if (!t) continue;
@@ -206,7 +208,7 @@ function recorta(texto, [desde, hasta]) {
 
 async function redacciones(n) {
   const out = [];
-  for (const c of CAMBIOS.filter(c => c.norma === n.id && c.enlace && c.debe_contener && c.arts?.length && c.tipo !== 'correccion')) {
+  for (const c of CAMBIOS.filter(c => c.norma === n.id && c.enlace && c.debe_contener && c.arts?.length && !['correccion', 'deroga'].includes(c.tipo))) {
     try {
       const { texto: completo, url } = await textoDisposicion(c.enlace, c.debe_contener);
       // Una disposición que modifica varias normas (p. ej. el Decreto 483/2026) repite números de artículo:

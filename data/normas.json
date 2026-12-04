@@ -2984,7 +2984,7 @@
   ],
   "estado": "vigente",
   "verificado": true,
-  "enlace": "https://www.juntadeandalucia.es/boja/2002/58/",
+  "enlace": "https://www.juntadeandalucia.es/boja/2002/58/d3.pdf",
   "resumen": "Atención educativa del alumnado con necesidades educativas especiales: escolarización, evaluación psicopedagógica, dictamen y recursos. Anterior a la LOE y la LEA: aplicar en lo que no las contradiga.",
   "puntos": [
    {
@@ -3003,17 +3003,8 @@
    }
   ],
   "fuente": {
-   "tipo": "boja_pdf",
-   "candidatos": [
-    "https://www.juntadeandalucia.es/boja/2002/58/d1.pdf",
-    "https://www.juntadeandalucia.es/boja/2002/58/d2.pdf",
-    "https://www.juntadeandalucia.es/boja/2002/58/d3.pdf",
-    "https://www.juntadeandalucia.es/boja/2002/58/d4.pdf",
-    "https://www.juntadeandalucia.es/boja/2002/58/d5.pdf",
-    "https://www.juntadeandalucia.es/boja/2002/58/d6.pdf"
-   ],
-   "debe_contener": "Decreto 147/2002",
-   "columnas": true
+   "tipo": "pendiente",
+   "nota": "El PDF del BOJA de 2002 (boja/2002/58/d3.pdf) agrupa varias disposiciones por páginas y no se puede trocear con seguridad"
   }
  }
 ]
