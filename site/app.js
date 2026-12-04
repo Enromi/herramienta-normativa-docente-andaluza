@@ -147,7 +147,25 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 // ---------- Estado ----------
 let D = [], A = [], IDX = new Map(), KEYS = [], LEN = [], AVG = 1, cargaA = null;
 const porId = id => D.find(n => n.id === id);
-const filtro = { amb: "Todos", eta: "Todas", q: "" };
+const filtro = { amb: "Todos", eta: "Todas", q: "", orden: store.get("nd-orden", "catalogo") };
+// Orden del catálogo de normas. «catalogo» es el orden en que están en data/normas.json (primero las normas básicas);
+// los demás desempatan con ese mismo orden (sort estable), así la LOE va antes que otras leyes orgánicas.
+const RANGO = { "Ley orgánica": 0, "Ley": 1, "Real decreto legislativo": 1.5, "Real decreto": 2, "Decreto": 3, "Orden": 4, "Instrucción": 5, "Proyecto de ley": 8, "Proyecto de orden": 9 };
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+// Fecha de la norma: la de su título («de 8 de marzo de 2017») o, si no la tiene, la de publicación en el diario.
+function fechaNorma(n) {
+  if (n._f !== undefined) return n._f;
+  const m = N(n.titulo).match(/de (\d{1,2}) de ([a-z]+) de (\d{4})/), d = (n.diario || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return n._f = m && MESES.includes(m[2]) ? +m[3] * 1e4 + (MESES.indexOf(m[2]) + 1) * 100 + +m[1] : d ? +d[3] * 1e4 + +d[2] * 100 + +d[1] : 0;
+}
+const ORDENES = {
+  catalogo: ["Recomendado", null],
+  jerarquia: ["Jerarquía normativa", (a, b) => (RANGO[a.rango] ?? 7) - (RANGO[b.rango] ?? 7) || (a.ambito === "Estatal" ? 0 : 1) - (b.ambito === "Estatal" ? 0 : 1)],
+  recientes: ["Más recientes", (a, b) => fechaNorma(b) - fechaNorma(a)],
+  antiguas: ["Más antiguas", (a, b) => fechaNorma(a) - fechaNorma(b)],
+  ambito: ["Ámbito (estatal, andaluza)", (a, b) => (a.ambito === "Estatal" ? 0 : 1) - (b.ambito === "Estatal" ? 0 : 1) || (RANGO[a.rango] ?? 7) - (RANGO[b.rango] ?? 7)],
+  alfabetico: ["Alfabético", (a, b) => a.corto.localeCompare(b.corto, "es", { numeric: true })],
+};
 let favs = store.get("nd-favs", []);
 
 function indexa() {
@@ -375,13 +393,14 @@ function vNormas(tema) {
   const ps = N(filtro.q).split(/[^a-z0-9/]+/).filter(Boolean);
   const L = D.filter(pasa).filter(n => !tema || n.temas.includes(tema))
     .filter(n => !ps.length || ps.every(p => (n._q ||= N(`${n.corto} ${n.titulo} ${n.resumen || ""} ${n.rango || ""} ${n.diario || ""} ${n.id}`)).includes(p)));
+  const cmp = (ORDENES[filtro.orden] || ORDENES.catalogo)[1]; if (cmp) L.sort(cmp);
   const t = tema && TEMAS[tema];
   const puntos = tema ? L.flatMap(n => n.puntos.filter(p => p.temas.includes(tema)).map(p => ({ n, p }))) : [];
   return `<p class="crumbs"><a href="#/">Inicio</a> › ${t ? `<a href="#/normas">Normas</a> › ${t[0]}` : "Normas"}</p>
   <h1>${t ? t[0] : "Todas las normas"}</h1><p class="lead">${t ? t[1] + "." : "Catálogo de normativa estatal y andaluza incluida en la herramienta."}</p>${filtrosHtml()}
-  <div class="filters"><input id="nq" class="field" type="search" placeholder="Buscar norma por nombre, número o tema (p. ej. 500/2024, evaluación, móviles)" value="${E(filtro.q)}" aria-label="Buscar en el catálogo de normas"><small class="nnum">${L.length} de ${D.filter(n => !tema || n.temas.includes(tema)).length} normas</small></div>
+  <div class="filters"><input id="nq" class="field" type="search" placeholder="Buscar norma por nombre, número o tema (p. ej. 500/2024, evaluación, móviles)" value="${E(filtro.q)}" aria-label="Buscar en el catálogo de normas"><select id="norden" class="field" aria-label="Ordenar normas">${Object.entries(ORDENES).map(([k, [l]]) => `<option value="${k}"${filtro.orden === k ? " selected" : ""}>Orden: ${l}</option>`).join("")}</select><small class="nnum">${L.length} de ${D.filter(n => !tema || n.temas.includes(tema)).length} normas</small></div>
   ${puntos.length ? `<details class="puntosd" open><summary>Lo esencial sobre ${t[0].toLowerCase()} (${puntos.length} puntos clave)</summary><div class="puntos">${puntos.map(({ n, p }) => `<div><b>${E(p.art)} · <a href="#/norma/${n.id}">${E(n.corto)}</a></b><p>${E(p.texto)}</p></div>`).join("")}</div></details><h2>Normas</h2>` : ""}
-  <ul class="list">${L.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.diario)}${n.texto ? ` · ${n.texto.articulos} artículos` : ""}</small><span class="tags">${tags(n)}</span></a></li>`).join("") || `<li class="empty">Ninguna norma con estos filtros.</li>`}</ul>`;
+  <ul class="list">${L.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.rango)} · ${E(n.diario)}${n.texto ? ` · ${n.texto.articulos} artículos` : ""}</small><span class="tags">${tags(n)}</span></a></li>`).join("") || `<li class="empty">Ninguna norma con estos filtros.</li>`}</ul>`;
 }
 
 async function vNorma(id, art) {
@@ -601,6 +620,7 @@ document.addEventListener("input", e => {
   }
   if (e.target.id === "fpq") { filtroFP.q = e.target.value; clearTimeout(vFP.t); vFP.t = setTimeout(async () => { const pos = e.target.selectionStart; $("#main").innerHTML = await vFP(); const q = $("#fpq"); q.focus(); q.setSelectionRange(pos, pos); }, 250); }
   if (e.target.id === "fpfam") { filtroFP.fam = e.target.value; ruta(); }
+  if (e.target.id === "norden") { filtro.orden = e.target.value; store.set("nd-orden", filtro.orden); ruta(); }
   if (e.target.id === "nq") { filtro.q = e.target.value; clearTimeout(vNormas.t); vNormas.t = setTimeout(async () => { const pos = e.target.selectionStart; await ruta(); const q = $("#nq"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 200); }
   if (e.target.dataset.nota !== undefined) { favs[+e.target.dataset.nota].nota = e.target.value; store.set("nd-favs", favs); }
 });

@@ -228,5 +228,6 @@ details.usados summary{font-size:14px;color:var(--soft);cursor:pointer}
 .mod ul.crit{margin:4px 0 10px;padding-left:22px}
 .mod ul.crit li{margin:2px 0}
 #fpfam,#fpq,#nq{min-width:0;flex:1 1 220px}
+#norden{flex:0 1 auto;min-width:0}
 .nnum{color:var(--soft);align-self:center}
 h2 small,h3 small{color:var(--soft);font-weight:400;font-size:.8em}
