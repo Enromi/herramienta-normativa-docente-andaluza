@@ -19,6 +19,7 @@ site/index.html       web estática: buscador en el navegador, sin servidor
 
 - **BOE**: se usa la [API de datos abiertos de legislación consolidada](https://www.boe.es/datosabiertos/), que da el texto vigente actualizado de cada artículo.
 - **BOJA**: no publica texto consolidado por API. Se descarga la disposición original (HTML o PDF) y se trocea por artículos. Las leyes andaluzas, como la LEA, se toman del BOE, que sí las consolida.
+- **Publicación**: la actualización semanal sube los datos a `main` y publica la web sola. Si la descarga pierde más del 15 % de los artículos, no publica y abre una pull request para revisarla.
 - **Novedades**: `scripts/check_novedades.mjs` revisa cada semana los sumarios del BOE y del BOJA y abre un aviso (issue) con las disposiciones que parecen educativas.
 - **Coste**: 0 €. GitHub Pages y GitHub Actions son gratuitos para repositorios públicos.
 
@@ -60,17 +61,16 @@ npx serve site      # o cualquier servidor estático
 
 ## Asistente IA (gratuito)
 
-El botón «Redactar respuesta con IA» envía la pregunta y los artículos que ha encontrado el buscador a un pequeño servicio en `worker/` (Cloudflare Workers, plan Free). El modelo (Gemma 4 en Workers AI) redacta la respuesta usando **solo** esos artículos y los cita con [1], [2]…
+Al buscar, la web envía la pregunta y los artículos encontrados a un pequeño servicio en `worker/` (Cloudflare Workers, plan Free). El modelo (Gemma 4 en Workers AI) redacta la respuesta usando **solo** esos artículos, los cita con [1], [2]… y tiene en cuenta su vigencia. Mientras no está activo, la web muestra una respuesta rápida sin IA con las frases literales más relevantes.
 
-- Coste 0 €: el plan gratuito incluye 10.000 neuronas al día (unas 500 preguntas). Si se agota, la web lo avisa y el buscador sigue funcionando. El cupo se renueva a las 00:00 UTC.
-- Límite de 6 preguntas por minuto y por persona, para repartir el cupo.
-- Puesta en marcha:
-  1. Crea una cuenta gratuita en Cloudflare.
-  2. En `worker/wrangler.toml`, ajusta `ORIGEN` a la dirección de la web.
-  3. Desde `worker/`: `npx wrangler login` y `npx wrangler deploy`.
-  4. Copia la URL que devuelve en `site/config.js` (`window.ASISTENTE_URL`).
-
-Mientras `ASISTENTE_URL` esté vacío, el botón no aparece.
+- Coste 0 €: el plan gratuito incluye 10.000 neuronas al día (unas 500 preguntas). Si se agota, la web lo avisa y el buscador sigue funcionando.
+- Límite de 6 preguntas por minuto y por persona, para repartir el cupo. Las respuestas se guardan en el navegador durante la sesión para no gastar cupo repitiendo preguntas.
+- Puesta en marcha (una sola vez):
+  1. Crea una cuenta gratuita en [Cloudflare](https://dash.cloudflare.com/sign-up). En **Workers & Pages**, acepta el subdominio `workers.dev` que te propone.
+  2. Copia el **Account ID** (aparece en la página de inicio de la cuenta, columna derecha, o en Workers & Pages).
+  3. En **My Profile > API Tokens > Create Token**, usa la plantilla **Edit Cloudflare Workers** y añade el permiso **Account > Workers AI > Read**. Copia el token.
+  4. En GitHub, en **Settings > Secrets and variables > Actions > New repository secret**, crea `CLOUDFLARE_API_TOKEN` (el token) y `CLOUDFLARE_ACCOUNT_ID` (el identificador).
+  5. En **Actions > Desplegar asistente IA > Run workflow**. El flujo despliega el asistente, lo prueba, escribe su dirección en `site/config.js` y vuelve a publicar la web.
 
 ## Próximas fases
 

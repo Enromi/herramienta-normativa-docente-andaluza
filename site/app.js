@@ -24,7 +24,7 @@ const PERFILES = [
   ["Profesorado de FP", ["Formación en empresa", "Evaluación de los módulos profesionales", "Convocatorias de los módulos", "Grado básico y título de ESO", "Cursos de especialización"]],
 ];
 const GUIAS = [
-  { id: "acoso", t: "Actuar ante un posible acoso escolar", para: "Profesorado, tutoría y equipo directivo", normas: ["o-convivencia", "lopivi"],
+  { id: "acoso", t: "Actuar ante un posible acoso escolar", para: "Profesorado, tutoría y equipo directivo", normas: ["o-convivencia", "lopivi"], claves: ["acoso", "bullying", "ciberacoso", "agresion"],
     pasos: [
       ["Comunicar los hechos", "Quien conozca o sospeche una situación de acoso lo pone en conocimiento del equipo directivo. La LOPIVI establece además un deber de comunicación para el personal de los centros.", "comunicación acoso escolar equipo directivo"],
       ["Reunión inicial y medidas de urgencia", "Dirección, tutoría y orientación analizan la información y adoptan medidas para proteger a la víctima y evitar nuevas agresiones.", "medidas urgencia acoso protección víctima"],
@@ -33,7 +33,7 @@ const GUIAS = [
       ["Aplicar correcciones y comunicar", "Si se confirma, se aplican las correcciones o medidas disciplinarias y se informa a la comisión de convivencia y a la Inspección educativa.", "conductas gravemente perjudiciales medidas disciplinarias"],
       ["Plan de actuación y seguimiento", "Se definen medidas con la víctima, el alumnado agresor y los observadores, y se hace seguimiento. Interviene el coordinador o coordinadora de bienestar y protección.", "coordinador bienestar protección"],
     ] },
-  { id: "conducta", t: "Corregir una conducta contraria a la convivencia", para: "Profesorado y jefatura de estudios", normas: ["d327", "o-convivencia"],
+  { id: "conducta", t: "Corregir una conducta contraria a la convivencia", para: "Profesorado y jefatura de estudios", normas: ["d327", "o-convivencia"], claves: ["conducta", "conductas", "expulsion", "sancion", "correccion", "parte", "convivencia", "prescripcion"],
     pasos: [
       ["Calificar la conducta", "Distingue si es una conducta contraria a las normas de convivencia o gravemente perjudicial: cambian las correcciones posibles y quién las impone.", "conductas contrarias normas convivencia"],
       ["Comprobar la prescripción", "Las conductas contrarias prescriben a los 30 días naturales y las gravemente perjudiciales a los 60, sin contar los periodos vacacionales.", "prescripción conductas días naturales"],
@@ -42,7 +42,7 @@ const GUIAS = [
       ["Comunicar y registrar", "Se comunica por escrito a la familia y se registra en el sistema de gestión del centro.", "comunicación familias correcciones"],
       ["Atender reclamaciones", "La familia o el alumno pueden presentar reclamación contra la corrección en el plazo que fija el decreto.", "reclamaciones correcciones medidas disciplinarias"],
     ] },
-  { id: "reclamacion", t: "Reclamación de calificaciones en ESO y Bachillerato", para: "Tutoría, departamentos y jefatura de estudios", normas: ["o-eso", "o-bach", "ley39"],
+  { id: "reclamacion", t: "Reclamación de calificaciones en ESO y Bachillerato", para: "Tutoría, departamentos y jefatura de estudios", normas: ["o-eso", "o-bach", "ley39"], claves: ["reclamacion", "reclamar", "revision", "nota", "notas", "calificacion", "calificaciones"],
     pasos: [
       ["Aclaraciones", "El alumnado y sus familias pueden pedir aclaraciones al profesorado sobre las calificaciones y la decisión de promoción o titulación.", "aclaraciones calificaciones evaluación"],
       ["Solicitud de revisión en el centro", "Si persiste el desacuerdo, se presenta una solicitud de revisión ante la jefatura de estudios, que la traslada al departamento o al equipo docente.", "solicitud revisión calificación final"],
@@ -50,10 +50,84 @@ const GUIAS = [
       ["Reclamación ante la Delegación Territorial", "Si se mantiene el desacuerdo, se puede elevar reclamación a la Delegación Territorial, que resuelve con informe de la Inspección.", "reclamación delegación territorial inspección"],
       ["Recurso de alzada", "Contra la resolución de la Delegación cabe recurso de alzada. El plazo es de un mes si el acto es expreso.", "recurso de alzada plazo"],
     ] },
+  { id: "evaluacion-eso", t: "Sesión de evaluación final y promoción en ESO", para: "Tutoría y equipos docentes", normas: ["loe", "rd217", "d102", "o-eso"], claves: ["evaluacion", "promocion", "promocionar", "repetir", "permanecer", "suspensas", "sesion"],
+    pasos: [
+      ["Evaluar con los criterios", "La evaluación en ESO es continua, formativa e integradora, y se hace con los criterios de evaluación de cada materia. Cada docente aporta su valoración.", "evaluación continua formativa integradora criterios"],
+      ["Celebrar la sesión de evaluación", "El equipo docente, coordinado por la tutoría, se reúne en la sesión de evaluación. Las decisiones se toman de forma colegiada.", "sesión de evaluación equipo docente tutor"],
+      ["Decidir la promoción", "Promociona quien supera todas las materias o tiene evaluación negativa en una o dos. Con más materias no superadas, el equipo docente puede decidir la promoción si considera que no impide seguir con éxito el curso siguiente.", "promoción equipo docente materias no superadas"],
+      ["Valorar la permanencia", "Repetir es una medida excepcional: una sola vez en el mismo curso y dos veces como máximo en la enseñanza obligatoria, después de agotar las medidas de refuerzo.", "permanecer mismo curso una sola vez dos veces máximo"],
+      ["Planes de refuerzo", "Quien promociona sin superar todas las materias sigue un plan de refuerzo, y quien repite un plan específico personalizado.", "plan de refuerzo materias no superadas plan específico personalizado"],
+      ["Consejo orientador e información a las familias", "Al final de cada curso se entrega a las familias un consejo orientador con la propuesta de itinerario. Las familias pueden pedir aclaraciones y revisión.", "consejo orientador familias final de curso"],
+    ] },
+  { id: "titulo-eso", t: "Obtener el título de Graduado en ESO", para: "Tutoría, equipos docentes y orientación", normas: ["loe", "rd217", "o-eso"], claves: ["titulo", "graduado", "titular", "titulacion", "eso"],
+    pasos: [
+      ["Criterio para titular", "Obtiene el título quien, a juicio del equipo docente, ha adquirido las competencias establecidas y alcanzado los objetivos de la etapa. La decisión es colegiada.", "título graduado educación secundaria obligatoria competencias objetivos equipo docente"],
+      ["Diversificación curricular", "El alumnado de los programas de diversificación curricular obtiene el título si supera todos los ámbitos y materias del programa o si el equipo docente así lo decide.", "diversificación curricular título"],
+      ["Grado básico", "Quien supera un ciclo formativo de grado básico obtiene también el título de Graduado en ESO.", "grado básico título graduado educación secundaria"],
+      ["Sin título al terminar", "Quien acaba la etapa sin título recibe una certificación oficial con los años cursados y el nivel de competencias. Puede obtenerlo después mediante pruebas o actividades personalizadas.", "certificación oficial años cursados pruebas actividades personalizadas"],
+      ["Personas adultas", "Las personas mayores de 18 años pueden obtener el título en educación de adultos o mediante pruebas libres.", "personas adultas pruebas título graduado"],
+    ] },
+  { id: "bachillerato", t: "Promoción y título de Bachillerato", para: "Tutoría de Bachillerato y jefatura de estudios", normas: ["rd243", "d103", "o-bach"], claves: ["bachillerato", "bachiller", "titulo", "promocion"],
+    pasos: [
+      ["Promocionar a segundo", "Se pasa de primero a segundo con todas las materias superadas o con evaluación negativa en dos como máximo. Las materias pendientes se recuperan con actividades de recuperación.", "promoción primero segundo bachillerato dos materias"],
+      ["Prueba extraordinaria", "Quien no supera alguna materia en la evaluación ordinaria puede presentarse a las pruebas extraordinarias en las fechas que fije el calendario.", "pruebas extraordinarias bachillerato"],
+      ["Título con todas superadas", "Obtiene el título de Bachiller quien supera todas las materias de los dos cursos.", "título de bachiller evaluación positiva todas las materias"],
+      ["Título con una materia suspensa", "Excepcionalmente, el equipo docente puede decidir el título con una materia no superada si se cumplen todas las condiciones: que el equipo docente considere alcanzados los objetivos, que no haya inasistencia continuada y no justificada, que se haya presentado a las pruebas y que la media de todas las materias sea igual o superior a cinco.", "título bachiller una materia excepcionalmente condiciones media cinco"],
+      ["Permanencia", "Se puede permanecer cursando Bachillerato en régimen ordinario cuatro años como máximo.", "permanencia bachillerato cuatro años"],
+    ] },
+  { id: "neae", t: "Atender a un alumno o alumna con necesidades específicas (NEAE)", para: "Tutoría, orientación y equipo docente", normas: ["inst-neae", "d102", "o-eso", "loe"], claves: ["neae", "nee", "diversidad", "adaptacion", "adaptaciones", "altas", "dislexia", "tdah", "orientacion"],
+    pasos: [
+      ["Detectar indicios", "La tutoría, el equipo docente o la familia pueden detectar indicios de necesidades específicas. Se analizan en una reunión del equipo docente con orientación.", "detección necesidades específicas apoyo educativo indicios"],
+      ["Aplicar primero medidas generales", "Antes de derivar se aplican medidas generales de atención a la diversidad (refuerzo, organización flexible, metodologías) y se valora su efecto.", "medidas generales atención a la diversidad"],
+      ["Evaluación psicopedagógica", "Si las medidas no bastan, se solicita la evaluación psicopedagógica al departamento o equipo de orientación, con información a la familia.", "evaluación psicopedagógica orientación"],
+      ["Medidas específicas", "Según el informe, se aplican medidas específicas: adaptaciones curriculares, programas específicos, flexibilización para altas capacidades o apoyo de profesorado especialista.", "adaptación curricular medidas específicas altas capacidades"],
+      ["Evaluar con las adaptaciones", "El alumnado con adaptaciones se evalúa según lo previsto en ellas. Las adaptaciones curriculares significativas toman como referencia los criterios fijados en la propia adaptación.", "evaluación alumnado necesidades educativas especiales adaptaciones"],
+      ["Registrar y revisar", "Las medidas y el informe se registran en el sistema de gestión del centro y se revisan periódicamente con la familia.", "seguimiento medidas atención diversidad familias"],
+    ] },
+  { id: "proteccion", t: "Comunicar una situación de riesgo o violencia hacia un menor", para: "Todo el personal del centro", normas: ["lopivi"], claves: ["proteccion", "maltrato", "violencia", "riesgo", "menor", "bienestar", "abuso"],
+    pasos: [
+      ["Deber de comunicar", "Toda persona que trabaje en un centro educativo y tenga indicios de violencia sobre un niño, niña o adolescente debe comunicarlo de inmediato.", "deber de comunicación cualificado violencia menores"],
+      ["Avisar al coordinador o coordinadora de bienestar", "Cada centro tiene un coordinador o coordinadora de bienestar y protección, que recibe la comunicación y activa los protocolos.", "coordinador bienestar protección funciones"],
+      ["Activar el protocolo", "Los centros aplican protocolos de actuación frente al acoso, el abuso, la violencia de género, el suicidio o la autolesión, entre otros.", "protocolos de actuación centros educativos"],
+      ["Comunicar a otras instituciones", "Según la gravedad, se comunica a los servicios sociales, a las fuerzas y cuerpos de seguridad, a la Fiscalía o a la autoridad judicial.", "comunicación servicios sociales fiscalía violencia"],
+      ["Proteger y acompañar", "Se adoptan medidas para proteger al menor y evitar la revictimización, con reserva y respeto a su intimidad.", "protección menor intimidad medidas"],
+    ] },
+  { id: "moviles", t: "Uso del teléfono móvil en el centro", para: "Equipo directivo y profesorado", normas: ["inst-moviles", "d327", "o-convivencia"], claves: ["movil", "moviles", "telefono", "telefonos", "dispositivos"],
+    pasos: [
+      ["Qué establece la instrucción", "La Instrucción de 4 de diciembre de 2023 regula el uso de los teléfonos móviles en los centros docentes andaluces durante la jornada escolar, incluido el recreo, con excepciones para usos pedagógicos autorizados y necesidades justificadas del alumnado.", "teléfonos móviles centros jornada escolar"],
+      ["Recogerlo en las normas del centro", "El centro concreta las normas de uso y las medidas ante su incumplimiento en su Plan de Convivencia y en el Reglamento de Organización y Funcionamiento.", "normas de convivencia plan de convivencia reglamento organización funcionamiento"],
+      ["Actuar ante un incumplimiento", "El uso indebido puede tratarse como conducta contraria a las normas de convivencia, con las correcciones y el procedimiento previstos en el decreto.", "conductas contrarias normas convivencia correcciones"],
+      ["Informar a las familias", "Conviene informar a las familias al inicio del curso de las normas y de cómo se devuelve el dispositivo si se retira.", "información familias normas convivencia"],
+    ] },
+  { id: "admision", t: "Proceso de admisión del alumnado", para: "Equipo directivo y secretaría", normas: ["d21-2020", "o-admision"], claves: ["admision", "escolarizacion", "matricula", "plazas", "baremo", "ratio", "ratios"],
+    pasos: [
+      ["Oferta de plazas", "El centro informa de las plazas vacantes, que se calculan con el número de unidades y el máximo de alumnos por unidad que fija cada año la Dirección General.", "oferta plazas escolares vacantes unidades"],
+      ["Solicitudes", "Las familias presentan una única solicitud en el plazo ordinario, con el centro elegido en primer lugar y otros por orden de preferencia.", "solicitud admisión plazo"],
+      ["Baremo", "Si hay más solicitudes que plazas, se aplican los criterios de prioridad: hermanos en el centro, proximidad del domicilio o del trabajo, renta, discapacidad, familia numerosa o monoparental, entre otros.", "criterios de admisión baremo hermanos domicilio"],
+      ["Listas y alegaciones", "Se publica la relación provisional baremada, se abre plazo de alegaciones y se resuelve, con sorteo para deshacer empates.", "relación provisional alegaciones sorteo"],
+      ["Adjudicación y matrícula", "Se publica la resolución y el alumnado admitido formaliza la matrícula. Quien no obtiene plaza es reubicado por la comisión de garantías.", "adjudicación matrícula comisión garantías"],
+      ["Recursos", "Contra la resolución cabe recurso de alzada o reclamación ante la persona titular de la Delegación Territorial, según el tipo de centro.", "recurso alzada admisión delegación territorial"],
+    ] },
+  { id: "plazos", t: "Contar plazos y recurrir una decisión administrativa", para: "Equipo directivo, profesorado y familias", normas: ["ley39"], claves: ["plazo", "plazos", "recurso", "alzada", "habiles", "reposicion", "silencio"],
+    pasos: [
+      ["Días hábiles", "Cuando un plazo se fija en días, son hábiles salvo que se diga otra cosa: se excluyen los sábados, los domingos y los festivos.", "plazos días hábiles sábados domingos festivos"],
+      ["Plazos en meses", "Los plazos en meses se cuentan de fecha a fecha desde el día siguiente a la notificación. Si el último día es inhábil, se pasa al primer día hábil siguiente.", "plazos meses fecha a fecha notificación"],
+      ["Recurso de alzada", "Contra las resoluciones que no ponen fin a la vía administrativa cabe recurso de alzada ante el órgano superior. El plazo es de un mes si el acto es expreso.", "recurso de alzada plazo un mes"],
+      ["Recurso potestativo de reposición", "Contra los actos que ponen fin a la vía administrativa se puede interponer recurso de reposición en el plazo de un mes, o acudir directamente a los tribunales.", "recurso potestativo reposición"],
+      ["Silencio administrativo", "Si la Administración no resuelve en plazo, la ley establece cuándo se entiende estimada o desestimada la solicitud.", "silencio administrativo plazo resolver"],
+    ] },
+  { id: "fp-empresa", t: "Organizar la formación en empresa en FP", para: "Profesorado de FP y jefatura de departamento", normas: ["lo3-2022", "rd659", "d147", "o-fp-eval"], claves: ["empresa", "dual", "practicas", "fct", "fp", "formacion"],
+    pasos: [
+      ["Carácter dual", "Toda la FP es dual: una parte de la formación se hace en la empresa u organismo equiparado, en régimen general o intensivo según su duración.", "formación profesional dual general intensiva"],
+      ["Plan de formación", "Para cada estudiante se elabora un plan de formación con los resultados de aprendizaje que se trabajarán en la empresa.", "plan de formación resultados de aprendizaje empresa"],
+      ["Acuerdo con la empresa", "El centro formaliza un acuerdo o convenio con la empresa, y se designan un tutor o tutora dual en el centro y otro en la empresa.", "tutor dual empresa centro acuerdo"],
+      ["Seguimiento", "La tutoría del centro y la de la empresa coordinan el seguimiento periódico de la estancia.", "seguimiento formación empresa tutoría"],
+      ["Evaluación", "La evaluación de los módulos tiene en cuenta la valoración de la empresa, y la decisión corresponde al profesorado del centro.", "evaluación módulos profesionales empresa valoración"],
+    ] },
 ];
-const EJEMPLOS = ["¿Con cuántas suspensas se promociona en ESO?", "Título de Bachiller con una materia suspensa", "¿Cuándo prescribe una conducta contraria?", "Coordinador de bienestar y protección"];
-const SIN = { repetir: "permanecer", repite: "permanecer", repeticion: "permanecer", suspensa: "negativa", suspensas: "negativa", suspenso: "negativa", suspensos: "negativa", suspender: "negativa", aprobar: "superar", aprobado: "superar", expulsion: "suspension asistencia", expulsar: "suspension asistencia", sancion: "correcciones disciplinarias", sanciones: "correcciones disciplinarias", falta: "conductas", faltas: "conductas", nota: "calificaciones", notas: "calificaciones", bullying: "acoso", jornada: "horario jornada", reclamar: "reclamacion recurso", dual: "empresa dual", practicas: "empresa", fct: "empresa", nee: "necesidades diversidad", pmar: "diversificacion", ratio: "alumnos unidad", ratios: "alumnos unidad", director: "direccion", directora: "direccion" };
-const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos como cuando donde es son hay mi su sus lo le les si no mas ya muy esta este esto sera seran sobre entre".split(" "));
+const EJEMPLOS = ["¿Con cuántas suspensas se promociona en ESO?", "Título de Bachiller con una materia suspensa", "¿Cuándo prescribe una conducta contraria?", "¿Cuántas veces se puede repetir?", "Uso del móvil en el instituto", "Plazo del recurso de alzada"];
+const SIN = { repetir: "permanecer permanencia", repite: "permanecer", repeticion: "permanencia permanecer", veces: "vez", suspensa: "negativa superada", suspensas: "negativa superadas", suspenso: "negativa superada", suspensos: "negativa superadas", suspender: "negativa superar", suspenas: "negativa superadas", aprobar: "superar", aprobado: "superar", expulsion: "suspension asistencia", expulsar: "suspension asistencia", sancion: "correcciones disciplinarias", sanciones: "correcciones disciplinarias", falta: "conductas", faltas: "conductas", nota: "calificaciones", notas: "calificaciones", bullying: "acoso", jornada: "horario jornada", reclamar: "reclamacion recurso", dual: "empresa dual", practicas: "empresa", fct: "empresa", nee: "necesidades diversidad", pmar: "diversificacion", ratio: "alumnos unidad", ratios: "alumnos unidad", director: "direccion", directora: "direccion", repetidor: "permanecer", pendiente: "pendientes refuerzo", pendientes: "refuerzo", movil: "moviles telefonos", moviles: "telefonos", acosar: "acoso", ciberacoso: "acoso", expediente: "procedimiento", graduado: "titulo graduado", titular: "titulo", titulacion: "titulo", examen: "pruebas evaluacion", examenes: "pruebas evaluacion", recuperacion: "extraordinaria recuperacion", septiembre: "extraordinaria", junio: "ordinaria final", horario: "horario lectivo", guardia: "guardias horario", guardias: "horario", baja: "licencias permisos", permiso: "permisos licencias", vacaciones: "permisos", matricula: "admision matricula", plazas: "admision plazas", colegio: "centro", instituto: "institutos centro", padres: "familias", madres: "familias", tutor: "tutoria tutores", tutora: "tutoria tutores", orientador: "orientacion", adaptacion: "adaptaciones curriculares", adaptaciones: "curriculares", altas: "altas capacidades", dislexia: "dificultades aprendizaje", tdah: "necesidades especificas", empresa: "empresa formacion", erasmus: "movilidad", optativa: "optativas materias", optativas: "materias", ambitos: "ambito diversificacion", programacion: "programaciones didacticas", programaciones: "didacticas", recurso: "recurso alzada", plazo: "plazos", plazos: "plazo", clase: "unidad aula", clases: "unidades aula", aula: "unidad", profesor: "profesorado", profesores: "profesorado", profesora: "profesorado", alumnos: "alumnado", alumno: "alumnado" };
+const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos cuanto cuanta como cuando donde es son hay mi mis su sus lo le les si no mas ya muy esta este esto estos estas ese esa sera seran sobre entre puede pueden puedo podria tengo tiene tienen debo debe deben hacer hago hace quiero saber dice dicen algun alguna algunos todo toda todos ser estar pasa ocurre tambien segun norma normativa ley".split(" "));
 
 // ---------- Utilidades ----------
 const $ = s => document.querySelector(s);
@@ -83,7 +157,7 @@ function indexa() {
     const tf = new Map(); ts.forEach(t => tf.set(t, (tf.get(t) || 0) + 1));
     tf.forEach((c, t) => { if (!IDX.has(t)) IDX.set(t, []); IDX.get(t).push([i, c]); });
   });
-  KEYS = [...IDX.keys()]; AVG = LEN.reduce((a, b) => a + b, 0) / (LEN.length || 1);
+  CLAVES_CACHE.clear(); KEYS = [...IDX.keys()]; AVG = LEN.reduce((a, b) => a + b, 0) / (LEN.length || 1);
 }
 function articulos() {
   if (!cargaA) cargaA = fetch("data/articulos.json").then(r => r.ok ? r.json() : []).catch(() => []).then(a => { A = a; indexa(); });
@@ -92,25 +166,76 @@ function articulos() {
 const terms = q => { const o = []; toks(q).forEach(w => { o.push(w); if (SIN[w]) o.push(...SIN[w].split(" ")); }); return [...new Set(o)]; };
 const pasa = n => n && (filtro.amb === "Todos" || n.ambito === filtro.amb) && (filtro.eta === "Todas" || n.etapas.includes(filtro.eta));
 
-function buscaArticulos(ts) {
-  const sc = new Map(), hit = new Map(), Nn = A.length;
-  ts.map(raiz).forEach(t => {
-    const vis = new Set();
-    (t.length >= 5 ? KEYS.filter(k => k.startsWith(t)) : [t]).forEach(k => {
-      const post = IDX.get(k); if (!post) return;
-      const idf = Math.log(1 + (Nn - post.length + .5) / (post.length + .5));
-      post.forEach(([i, c]) => { if (vis.has(i)) return; vis.add(i); sc.set(i, (sc.get(i) || 0) + idf * c * 2.2 / (c + 1.2 * (.25 + .75 * LEN[i] / AVG))); hit.set(i, (hit.get(i) || 0) + 1); });
+// Claves del índice para una raíz: por prefijo y, si no hay ninguna, las parecidas (erratas: «promocon», «suspenas»).
+const CLAVES_CACHE = new Map();
+function claves(t) {
+  if (CLAVES_CACHE.has(t)) return CLAVES_CACHE.get(t);
+  let ks = t.length >= 5 ? KEYS.filter(k => k.startsWith(t)) : IDX.has(t) ? [t] : [];
+  if (!ks.length && t.length >= 4) {
+    const max = t.length >= 7 ? 2 : 1;
+    const cand = KEYS.filter(k => Math.abs(k.length - t.length) <= max && k[0] === t[0]).map(k => [k, dist(k, t, max)]).filter(([, d]) => d <= max);
+    const dmin = Math.min(...cand.map(([, d]) => d));
+    ks = cand.filter(([, d]) => d === dmin).map(([k]) => k);
+  }
+  CLAVES_CACHE.set(t, ks);
+  return ks;
+}
+function dist(a, b, max) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let min = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < min) min = cur[j]; }
+    if (min > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// Cada palabra de la pregunta forma un grupo con sus sinónimos: un artículo «cubre» la palabra si contiene
+// cualquiera de ellos. Así «suspensa» cuenta igual si el artículo dice «evaluación negativa» o «no superada».
+const grupos = q => toks(q).map(w => [...new Set([w, ...(SIN[w] ? SIN[w].split(" ") : [])].map(raiz))]);
+function cercania(a, gs) {
+  if (gs.length < 2) return 0;
+  const tk = toks(a.x).map(raiz), pos = [];
+  tk.forEach((t, j) => gs.forEach((g, gi) => { if (g.some(r => t.startsWith(r))) pos.push([j, gi]); }));
+  const need = new Set(pos.map(p => p[1])).size; if (need < 2) return 0;
+  let best = Infinity, cnt = new Map(), l = 0;
+  for (let r = 0; r < pos.length; r++) {
+    cnt.set(pos[r][1], (cnt.get(pos[r][1]) || 0) + 1);
+    while (cnt.size === need) { best = Math.min(best, pos[r][0] - pos[l][0]); const g = pos[l][1]; cnt.set(g, cnt.get(g) - 1); if (!cnt.get(g)) cnt.delete(g); l++; }
+  }
+  return need / gs.length * 1.2 / (1 + best / 12);
+}
+function buscaArticulos(ts, q = ULTQ) {
+  const gs = grupos(q).filter(g => g.some(t => claves(t).length));
+  if (!gs.length) return [];
+  const sc = new Map(), cubre = new Map(), Nn = A.length, peso = [];
+  gs.forEach((g, gi) => {
+    const mejor = new Map();
+    // Peso del grupo: lo raras que son sus palabras. «alumno» aparece en casi todo y pesa poco.
+    peso[gi] = Math.max(...g.flatMap(t => claves(t).map(k => Math.log(1 + Nn / (IDX.get(k).length + 1)))), .1);
+    g.forEach((t, ti) => {
+      const vis = new Set();
+      claves(t).forEach(k => {
+        const post = IDX.get(k); if (!post) return;
+        const idf = Math.log(1 + (Nn - post.length + .5) / (post.length + .5)) * (ti ? .8 : 1);
+        post.forEach(([i, c]) => { if (vis.has(i)) return; vis.add(i); const v = idf * c * 2.2 / (c + 1.2 * (.25 + .75 * LEN[i] / AVG)); mejor.set(i, (mejor.get(i) || 0) + v); });
+      });
     });
+    mejor.forEach((v, i) => { sc.set(i, (sc.get(i) || 0) + v); cubre.set(i, (cubre.get(i) || 0) + peso[gi]); });
   });
-  const rs = [...new Set(ts.map(raiz))], k = rs.length;
+  const k = peso.reduce((a, b) => a + b, 0);
   // Etapa mencionada en la pregunta: da prioridad a las normas de esa etapa.
   const et = ts.includes("eso") || ts.includes("secundaria") ? "ESO" : ts.some(t => t.startsWith("bachiller")) ? "Bachillerato" : ts.includes("fp") || ts.includes("ciclo") || ts.includes("ciclos") ? "FP" : null;
   return [...sc].filter(([i]) => pasa(porId(A[i].n))).map(([i, s]) => {
     const a = A[i], n = porId(a.n), tt = N(a.t);
-    const enTitulo = rs.filter(r => tt.includes(r)).length;
+    const enTitulo = gs.filter(g => g.some(r => tt.includes(r))).length;
     const fEt = et ? (n.etapas.includes(et) ? (n.etapas.length === 1 ? 1.5 : 1.1) : .6) : 1;
-    return { a, s: (s + 1.5 * enTitulo) * (hit.get(i) / k) ** 1.5 * (n.estado === "tramitacion" ? .6 : 1) * (a.d ? .3 : 1) * fEt };
-  }).sort((x, y) => y.s - x.s).slice(0, 8);
+    // Título del artículo: más peso cuanto más de él coincide con la pregunta («Título de Bachiller» frente a «Obtención del título de Bachiller desde otras enseñanzas»).
+    const tTok = toks(a.t).length || 1;
+    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : 1) * (a.d ? .3 : 1) * fEt };
+  }).sort((x, y) => y.s - x.s).slice(0, 40)
+    // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
+    .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
 }
 function buscaPuntos(ts) {
   const rs = ts.map(raiz), out = [];
@@ -189,20 +314,44 @@ function filtrosHtml() {
   return `<div class="filters">${seg("amb", ["Todos", "Estatal", "Andalucía"], "Ámbito")}${seg("eta", ["Todas", "ESO", "Bachillerato", "FP"], "Etapa")}</div>`;
 }
 
-let ULT = null;
+let ULT = null, ULTQ = "";
+// Respuesta rápida sin IA: las frases literales de los mejores artículos que más términos de la pregunta contienen.
+function respuestaRapida(ar, ts) {
+  const rs = [...new Set(ts.map(raiz))];
+  const frases = [];
+  ar.slice(0, 4).forEach((h, k) => {
+    const nuevo = pendientes(h.a).find(m => m.nuevo);
+    const base = nuevo ? nuevo.nuevo : h.a.x;
+    base.split(/\n|(?<=[.;])\s+(?=[A-ZÁÉÍÓÚÑ0-9])/).map(f => f.trim()).filter(f => f.length > 40).forEach((f, i) => {
+      const nf = N(f); const c = rs.filter(r => nf.includes(r)).length;
+      if (/p[áa]gina \d+|ANEXO|^\d+ - /.test(f)) return;
+      if (c >= Math.min(2, rs.length) || c / rs.length >= .6) frases.push({ f: f.length > 420 ? f.slice(0, 420) + "…" : f, s: c / rs.length + (/\d/.test(f) ? .15 : 0) - k * .12 - i * .01, k, h });
+    });
+  });
+  const out = [], porArt = {};
+  for (const x of frases.sort((a, b) => b.s - a.s)) { if (out.length >= 3) break; if ((porArt[x.k] = (porArt[x.k] || 0) + 1) > 2) continue; out.push(x); }
+  return out;
+}
 async function vBuscar(q) {
   $("#q").value = q;
   if (!A.length) { $("#main").innerHTML = `<p class="empty">Buscando en el texto de las normas…</p>`; await articulos(); }
-  const ts = terms(q), ar = ts.length ? buscaArticulos(ts) : [], pu = ts.length ? buscaPuntos(ts) : [];
-  ULT = { q, ar, pu };
+  ULTQ = q;
+  const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts) : [];
+  ULT = { q, ar, pu, ts };
   const normasRel = [...new Set([...ar.map(h => h.a.n), ...pu.map(h => h.n.id)])].slice(0, 6).map(porId);
+  const rr = respuestaRapida(ar, ts);
+  const caja = window.ASISTENTE_URL && (ar.length || pu.length)
+    ? `<div class="ia" id="ia" aria-live="polite"><h3>Respuesta del asistente</h3><p class="nota">Redactando una respuesta con los artículos encontrados…</p></div>`
+    : rr.length ? `<div class="ia rapida"><h3>Lo que dice la norma</h3><ul>${rr.map(x => `<li><p>«${hl(x.f, ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a>${marcaArt(x.h.a)}</li>`).join("")}</ul><p class="nota">Frases literales elegidas automáticamente. Lee el artículo completo antes de aplicarlo.</p></div>` : "";
+  const vacio = `<div class="empty"><p>No encuentro artículos para «${E(q)}».</p><p>Prueba con palabras de la norma (por ejemplo «promoción», «titulación», «conductas contrarias», «reclamación») o con una de estas preguntas:</p><div class="chips">${EJEMPLOS.map(e => `<a class="chip" href="${buscarHref(e)}">${E(e)}</a>`).join("")}</div>${A.length ? "" : `<p class="warn">El texto de los artículos aún no está cargado en esta versión de la web. Vuelve a intentarlo en unos minutos.</p>`}</div>`;
   return `<p class="crumbs"><a href="#/">Inicio</a> › Búsqueda</p><h1>${E(q)}</h1>${filtrosHtml()}
   <div class="layout"><section>
-    ${ar.length ? ar.map(h => { const n = porId(h.a.n); return `<article class="hit"><div class="head"><span class="ref">${E(h.a.r)}${h.a.t ? ". " + E(h.a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${h.a.s}">${E(n.corto)}</a></span></div><div class="tags">${tags(n)}${marcaArt(h.a)}</div>${estadoArt(h.a, ts)}<p class="txt">${hl(extracto(h.a.x, ts), ts)}</p>${accionesArt(n, h.a)}</article>`; }).join("") : `<p class="empty">No hay artículos que coincidan. Prueba con otras palabras o quita filtros.</p>`}
+    ${caja}
+    ${ar.length ? `<h2 class="sub">Artículos aplicables</h2>` + ar.map(h => { const n = porId(h.a.n); return `<article class="hit"><div class="head"><span class="ref">${E(h.a.r)}${h.a.t ? ". " + E(h.a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${h.a.s}">${E(n.corto)}</a></span></div><div class="tags">${tags(n)}${marcaArt(h.a)}</div>${estadoArt(h.a, ts)}<p class="txt">${hl(extracto(h.a.x, ts), ts)}</p>${accionesArt(n, h.a)}</article>`; }).join("") : vacio}
   </section><aside class="side">
-    ${window.ASISTENTE_URL && (ar.length || pu.length) ? `<div class="ia" id="ia"><h3>Respuesta redactada con IA</h3><p class="nota">Redacta una respuesta con los artículos encontrados y los cita.</p><button class="btn pri" id="iabtn" type="button">Redactar respuesta</button></div>` : ""}
     ${pu.length ? `<h3>Puntos clave relacionados</h3>${pu.map(h => `<div class="pk"><b>${E(h.p.art)}</b> · <a href="#/norma/${h.n.id}">${E(h.n.corto)}</a><p>${hl(h.p.texto, ts)}</p></div>`).join("")}<p class="nota">Los puntos clave son resúmenes orientativos.</p>` : ""}
     ${normasRel.length ? `<h3 style="margin-top:18px">Normas relacionadas</h3><ul class="list">${normasRel.map(n => `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(n.diario)}</small></a></li>`).join("")}</ul>` : ""}
+    ${GUIAS.filter(g => g.claves.some(c => ts.map(raiz).some(t => raiz(c) === t))).slice(0, 2).map(g => `<a class="tema" style="margin-top:14px" href="#/guia/${g.id}"><span class="ic">${ico("M5 4h14v16H5zM9 9h6M9 13h6M9 17h3")}</span><span><b>Guía: ${E(g.t)}</b><small>${E(g.para)}</small></span></a>`).join("")}
   </aside></div>`;
 }
 
@@ -281,6 +430,7 @@ async function ruta() {
   else if (p[0] === "favoritos") { html = await vFavoritos(); nav = "favoritos"; }
   else html = vInicio();
   $("#main").innerHTML = html;
+  if (p[0] === "buscar" && $("#ia") && window.ASISTENTE_URL) pregunta();
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (p[0] !== "buscar") $("#q").value = "";
   const tit = { normas: "Normas", guias: "Guías", favoritos: "Guardados" }[nav];
@@ -308,7 +458,7 @@ document.addEventListener("click", e => {
     }
     return;
   }
-  if (e.target.id === "iabtn") pregunta();
+  if (e.target.id === "iareintentar") pregunta(true);
   const t = e.target.closest(".toc a");
   if (t && location.hash.endsWith("/" + t.dataset.s)) { e.preventDefault(); ruta(); }
 });
@@ -335,19 +485,33 @@ function textoParaIA(a) {
   const nuevos = pendientes(a).filter(m => m.nuevo);
   return nuevos.length ? nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n") + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${a.x}` : a.x;
 }
-async function pregunta() {
+async function pregunta(forzar) {
   const box = $("#ia"); if (!box || !ULT) return;
-  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
-  box.innerHTML = `<h3>Respuesta redactada con IA</h3><p class="nota">Redactando con los artículos encontrados…</p>`;
+  const q = ULT.q;
+  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
+  const pinta = txt => {
+    const html = E(txt).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => { const f = fr[+k - 1]; return f ? `<a class="cita" href="${E(f.url)}" title="${E(f.norma + " · " + f.ref)}">[${k}]</a>` : m; }).replace(/\n+/g, "<br>");
+    box.innerHTML = `<h3>Respuesta del asistente</h3><p>${html}</p><details><summary>Artículos usados (${fr.length})</summary><ol>${fr.map(f => `<li><a href="${E(f.url)}">${E(f.norma)} · ${E(f.ref)}</a> · <a href="${E(f.oficial)}" target="_blank" rel="noopener">diario oficial</a></li>`).join("")}</ol></details><p class="nota">Redactada por IA solo con los artículos de abajo. Puede contener errores: comprueba siempre los artículos citados.</p>`;
+  };
+  const clave = "nd-ia:" + N(q);
+  let guardada = null; try { guardada = sessionStorage.getItem(clave); } catch {}
+  if (guardada && !forzar) return pinta(guardada);
+  box.innerHTML = `<h3>Respuesta del asistente</h3><p class="nota">Redactando una respuesta con los artículos encontrados…</p>`;
   try {
-    const r = await fetch(window.ASISTENTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta: ULT.q, fragmentos: fr }) });
-    const j = await r.json(); if (!r.ok || !j.respuesta) throw new Error(j.error || "El asistente no está disponible ahora mismo.");
-    const html = E(j.respuesta).replace(/\[(\d+)\]/g, (m, k) => { const f = fr[+k - 1]; return f ? `<a class="cita" href="${E(f.url)}" target="_blank" rel="noopener" title="${E(f.norma + " · " + f.ref)}">[${k}]</a>` : m; }).replace(/\n+/g, "<br>");
-    box.innerHTML = `<h3>Respuesta redactada con IA</h3><p>${html}</p><ol>${fr.map(f => `<li><a href="${E(f.url)}" target="_blank" rel="noopener">${E(f.norma)} · ${E(f.ref)}</a></li>`).join("")}</ol><p class="nota">Puede contener errores: comprueba siempre los artículos citados.</p>`;
-  } catch (e) { box.innerHTML = `<h3>Respuesta redactada con IA</h3><p class="warn">${E(e.message)}</p>`; }
+    const r = await fetch(window.ASISTENTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta: q, fragmentos: fr.map(({ oficial, ...f }) => f) }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.respuesta) throw new Error(j.error || "El asistente no está disponible ahora mismo.");
+    if (!ULT || ULT.q !== q) return;
+    try { sessionStorage.setItem(clave, j.respuesta); } catch {}
+    pinta(j.respuesta);
+  } catch (e) {
+    if (!ULT || ULT.q !== q) return;
+    const rr = respuestaRapida(ULT.ar, ULT.ts);
+    box.innerHTML = `<h3>Lo que dice la norma</h3><p class="warn">${E(e.message)} <button class="btn" id="iareintentar" type="button">Reintentar</button></p>${rr.length ? `<ul>${rr.map(x => `<li><p>«${hl(x.f, ULT.ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a></li>`).join("")}</ul>` : ""}`;
+  }
 }
 
 // ---------- Arranque ----------
+if (/[?&]debug\b/.test(location.search)) window.__nd = { buscaArticulos, grupos, claves, cercania, articulos };
 Promise.all([fetch("data/corpus.json").then(r => r.json()), fetch("data/version.json").then(r => r.json()).catch(() => null)])
   .then(([d, v]) => {
     D = d; ruta(); articulos();

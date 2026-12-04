@@ -49,23 +49,27 @@ export default {
       `[${i + 1}] ${String(f.norma || '').slice(0, 200)} · ${String(f.ref || '').slice(0, 120)}${f.vigente === false ? ' (EN TRAMITACIÓN, NO VIGENTE)' : ''}${f.estado ? `\nVigencia: ${String(f.estado).slice(0, 600)}` : ''}\n${String(f.texto || '').slice(0, MAX_CHARS)}`
     ).join('\n\n');
 
-    try {
-      const r = await env.AI.run(env.MODELO, {
-        messages: [
-          { role: 'system', content: SISTEMA },
-          { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\nPregunta del docente: ${pregunta}` },
-        ],
-        max_tokens: 550,
-        temperature: 0.2,
-      });
-      const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
-      return json({ respuesta: texto.trim() }, 200, h);
-    } catch (e) {
-      const msg = String(e && e.message || e);
-      if (/4006|neurons|quota|limit/i.test(msg)) {
-        return json({ error: 'Se ha agotado el cupo gratuito de hoy del asistente. El buscador sigue funcionando; el cupo se renueva cada noche a la 1:00 (2:00 en horario de verano).' }, 503, h);
+    const mensajes = [
+      { role: 'system', content: SISTEMA },
+      { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\nPregunta del docente: ${pregunta}` },
+    ];
+    let ultimoError = '';
+    // Modelo principal y, si falla por algo distinto del cupo, el de reserva.
+    for (const modelo of [env.MODELO, env.MODELO_RESERVA].filter(Boolean)) {
+      try {
+        const r = await env.AI.run(modelo, { messages: mensajes, max_tokens: 600, temperature: 0.2 });
+        const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
+        const limpio = String(texto).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (limpio) return json({ respuesta: limpio }, 200, h);
+        ultimoError = 'respuesta vacía';
+      } catch (e) {
+        ultimoError = String(e && e.message || e);
+        if (/4006|neurons|quota|daily/i.test(ultimoError)) {
+          return json({ error: 'Se ha agotado el cupo gratuito de hoy del asistente. El buscador sigue funcionando; el cupo se renueva cada noche a la 1:00 (2:00 en horario de verano).' }, 503, h);
+        }
       }
-      return json({ error: 'El asistente no está disponible ahora mismo.' }, 502, h);
     }
+    console.log('Error del asistente:', ultimoError);
+    return json({ error: 'El asistente no está disponible ahora mismo.' }, 502, h);
   },
 };

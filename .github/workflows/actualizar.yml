@@ -1,8 +1,9 @@
 name: Actualización semanal de normativa
 
-# Cada lunes descarga de nuevo el texto literal (BOE consolidado y BOJA),
-# regenera los datos de la web, revisa los sumarios del BOE y del BOJA
-# y propone los cambios en una pull request para revisarlos antes de publicarlos.
+# Cada lunes descarga de nuevo el texto literal (BOE consolidado y BOJA), regenera los datos de la web,
+# revisa los sumarios del BOE y del BOJA y publica la web actualizada.
+# Si la descarga sale claramente peor que la anterior (pierde muchos artículos), no publica:
+# deja los cambios en una pull request para revisarlos.
 on:
   schedule:
     - cron: "17 5 * * 1"
@@ -20,6 +21,8 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.subir.outputs.publicar }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -30,7 +33,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Descargar texto literal
-        id: textos
         continue-on-error: true
         run: npm run textos 2>&1 | tee textos.log
       - run: npm run build
@@ -43,16 +45,44 @@ jobs:
           if [ -s novedades.md ]; then
             gh issue create --title "Novedades normativas $(date +%d/%m/%Y)" --body-file novedades.md
           fi
-      - name: Proponer cambios
+      - name: Comprobar la calidad de la descarga
+        id: calidad
+        run: |
+          antes=$(git show HEAD:site/data/version.json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).articulos||0)}catch{console.log(0)}})')
+          ahora=$(node -p 'require("./site/data/version.json").articulos')
+          echo "Artículos: antes $antes, ahora $ahora"
+          if [ "$ahora" -ge $(( antes * 85 / 100 )) ] && [ "$ahora" -gt 0 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Publicar los datos en main
+        id: subir
+        if: steps.calidad.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/textos data/estado.json site/data
+          if git diff --cached --quiet; then echo "Sin cambios en los datos"; echo "publicar=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Actualización del texto de las normas ($(date +%d/%m/%Y))"
+          git push origin HEAD:main
+          echo "publicar=true" >> "$GITHUB_OUTPUT"
+      - name: Proponer cambios para revisar (descarga dudosa)
+        if: steps.calidad.outputs.ok != 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: actualizacion-semanal
           commit-message: "Actualización semanal del texto de las normas"
-          title: "Actualización semanal del texto de las normas"
+          title: "Revisar: la descarga semanal ha perdido artículos"
           body: |
-            Cambios detectados en la descarga semanal del BOE y del BOJA.
-            Revisa el diff de `data/textos/` antes de fusionar: al fusionar se publica en la web.
+            La descarga de esta semana tiene bastantes menos artículos que la publicada, así que no se ha publicado sola.
+            Revisa el registro del flujo y el diff de `data/textos/` antes de fusionar: al fusionar se publica en la web.
           add-paths: |
             data/textos/**
             data/estado.json
             site/data/**
+
+  publicar:
+    needs: actualizar
+    if: needs.actualizar.outputs.publicar == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
