@@ -59,7 +59,8 @@ const STOP = new Set("el la los las de del en un una unos unas y o a al que se c
 const $ = s => document.querySelector(s);
 const N = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const raiz = w => w.length < 5 ? w : (w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, "") || w);
+// Raíz aproximada: quita sufijos comunes y corta a 7 letras (prescripción ≈ prescribirán).
+const raiz = w => w.length < 5 ? w : ((w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, "") || w).slice(0, 7));
 const toks = s => N(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w));
 const slug = r => N(r).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const fecha8 = s => String(s || "").slice(0, 8).replace(/^(\d{4})(\d{2})(\d{2})$/, "$3/$2/$1");
@@ -157,7 +158,7 @@ function vInicio() {
     <div class="stats"><div class="stat"><b>${D.length}</b><span>normas</span></div><div class="stat"><b>${nArt.toLocaleString("es-ES")}</b><span>artículos literales</span></div><div class="stat"><b>${conTexto}</b><span>con texto oficial</span></div></div>
   </section>
   <h2>Explora por tema</h2>
-  <div class="grid">${Object.entries(TEMAS).filter(([t]) => cuenta(t)).map(([t, [nom, desc, d]]) => `<a class="tema" href="#/tema/${t}"><span class="ic">${ico(d)}</span><span><b>${nom}</b><small>${desc} · ${cuenta(t)} normas</small></span></a>`).join("")}</div>
+  <div class="grid">${Object.entries(TEMAS).filter(([t]) => cuenta(t)).map(([t, [nom, desc, d]]) => `<a class="tema" href="#/tema/${t}"><span class="ic">${ico(d)}</span><span><b>${nom}</b><small>${desc} · ${cuenta(t)} ${cuenta(t) === 1 ? "norma" : "normas"}</small></span></a>`).join("")}</div>
   <h2>Preguntas frecuentes por perfil</h2>
   <div class="perfiles">${PERFILES.map(([p, qs]) => `<div class="perfil"><h3>${p}</h3><ul>${qs.map(q => `<li><a href="${buscarHref(q)}">${E(q)}</a></li>`).join("")}</ul></div>`).join("")}</div>
   <h2>Guías paso a paso</h2>
