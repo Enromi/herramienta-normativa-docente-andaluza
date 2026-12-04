@@ -18,9 +18,18 @@ site/index.html       web estática: buscador en el navegador, sin servidor
 ```
 
 - **BOE**: se usa la [API de datos abiertos de legislación consolidada](https://www.boe.es/datosabiertos/), que da el texto vigente actualizado de cada artículo.
-- **BOJA**: no publica texto consolidado por API. Se descarga la disposición original (HTML o PDF) y se trocea por artículos. Si una norma andaluza se ha modificado después, hay que revisarlo a mano.
+- **BOJA**: no publica texto consolidado por API. Se descarga la disposición original (HTML o PDF) y se trocea por artículos. Las leyes andaluzas, como la LEA, se toman del BOE, que sí las consolida.
 - **Novedades**: `scripts/check_novedades.mjs` revisa cada semana los sumarios del BOE y del BOJA y abre un aviso (issue) con las disposiciones que parecen educativas.
 - **Coste**: 0 €. GitHub Pages y GitHub Actions son gratuitos para repositorios públicos.
+
+## Modificaciones y vigencia
+
+La web indica en cada artículo si su texto es el vigente y qué norma lo cambió:
+
+- **Normas del BOE (y leyes andaluzas consolidadas por el BOE)**: el texto ya es el vigente. De la API se lee qué norma dio la redacción actual de cada artículo y desde cuándo (`mod` en `data/textos/<id>.json`), qué artículos están derogados y el historial de modificaciones de la norma (`historial`). La web muestra «Redacción vigente dada por…» y la cita copiada lo incluye.
+- **Decretos, órdenes e instrucciones andaluzas**: el texto descargado es el original. Los cambios se registran en `data/modificaciones.json` (norma, artículos, norma modificadora, enlace, fecha). La descarga semanal intenta extraer de la norma modificadora la nueva redacción (el texto entre «» tras «queda redactado…») y la web la muestra encima del texto original, con un aviso. Si no se puede extraer, avisa y enlaza a la modificación.
+- **Detección**: la revisión semanal destaca en su aviso las disposiciones que citan una norma del catálogo. Para lo publicado antes, el flujo *Barrido de modificaciones en el BOJA* (pestaña Actions, lanzamiento manual) recorre los boletines de los años que se indiquen y abre un aviso con lo encontrado.
+- **Asistente IA**: recibe junto a cada artículo su estado de vigencia, responde con la redacción vigente y termina con una línea «Actualizaciones:» cuando la respuesta depende de un artículo modificado.
 
 ## Añadir una norma
 

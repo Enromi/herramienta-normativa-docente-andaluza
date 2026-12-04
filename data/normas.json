@@ -20,7 +20,7 @@
    "profesorado"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-7899",
   "resumen": "Ley básica del sistema educativo. Fija principios, etapas, evaluación, atención a la diversidad, gobierno de los centros y funciones del profesorado. Todas las demás normas la desarrollan.",
   "puntos": [
@@ -139,7 +139,7 @@
     ]
    },
    {
-    "art": "Art. 9 y Anexo I",
+    "art": "Art. 11 y Anexo I",
     "texto": "Competencias clave y Perfil de salida del alumnado al término de la enseñanza básica.",
     "temas": [
      "curriculo"
@@ -193,8 +193,8 @@
     ]
    },
    {
-    "art": "Art. 7",
-    "texto": "Modalidades: Artes, Ciencias y Tecnología, General, y Humanidades y Ciencias Sociales.",
+    "art": "Arts. 10 a 13",
+    "texto": "Modalidades y materias específicas: Artes (vías de Artes Plásticas, Imagen y Diseño, y de Música y Artes Escénicas), Ciencias y Tecnología, General, y Humanidades y Ciencias Sociales.",
     "temas": [
      "curriculo"
     ]
@@ -219,7 +219,7 @@
    "fp"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5139",
   "resumen": "Crea un sistema único de FP organizado en grados (A a E), con carácter dual de toda la oferta y formación en empresa obligatoria.",
   "puntos": [
@@ -231,7 +231,7 @@
     ]
    },
    {
-    "art": "Art. 66",
+    "art": "Arts. 66 y 67",
     "texto": "Toda la FP tiene carácter dual, en régimen general o intensivo, según la duración de la formación en empresa y los resultados de aprendizaje que se adquieren en ella.",
     "temas": [
      "fp"
@@ -299,7 +299,7 @@
    "proteccion"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347",
   "resumen": "Obliga a los centros a tener protocolos frente a la violencia y una persona coordinadora de bienestar y protección. Refuerza el deber de comunicar indicios de violencia.",
   "puntos": [
@@ -348,7 +348,7 @@
    "procedimiento"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
   "resumen": "Marco general de plazos, notificaciones y recursos. Se aplica de forma supletoria a reclamaciones de calificaciones y procedimientos disciplinarios.",
   "puntos": [
@@ -413,7 +413,7 @@
   "titulo": "Ley 17/2007, de 10 de diciembre, de Educación de Andalucía",
   "ambito": "Andalucía",
   "rango": "Ley",
-  "diario": "BOJA núm. 252, de 26/12/2007",
+  "diario": "BOJA núm. 252, de 26/12/2007; texto consolidado en el BOE",
   "etapas": [
    "ESO",
    "Bachillerato",
@@ -427,7 +427,7 @@
   ],
   "estado": "vigente",
   "verificado": false,
-  "enlace": "https://www.juntadeandalucia.es/boja/2007/252/",
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-1184",
   "resumen": "Ley marco del sistema educativo andaluz: derechos y deberes de la comunidad educativa, profesorado, autonomía de los centros, planes de centro y atención a la diversidad.",
   "puntos": [
    {
@@ -447,8 +447,10 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "tipo": "boe",
+   "id": "BOE-A-2008-1184",
+   "nota": "El BOE publica la ley y mantiene su texto consolidado con todas las modificaciones",
+   "debe_contener": "Ley 17/2007"
   }
  },
  {
@@ -822,7 +824,7 @@
    "profesorado"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.juntadeandalucia.es/boja/2010/139/",
   "resumen": "Reglamento de los institutos andaluces: derechos y deberes, normas de convivencia y correcciones, Plan de Centro, órganos de gobierno y de coordinación docente. Prescripción y correcciones (arts. 34, 35, 37 y 38) y Plan de Centro (art. 22.1) contrastados con el BOJA el 3/12/2026.",
   "puntos": [
@@ -1046,7 +1048,7 @@
   ],
   "estado": "vigente",
   "verificado": true,
-  "enlace": "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf",
+  "enlace": "https://www.juntadeandalucia.es/boja/2020/503/",
   "resumen": "Criterios y procedimiento de admisión del alumnado en centros públicos y concertados, y número máximo de alumnos por unidad.",
   "puntos": [
    {
@@ -1067,11 +1069,8 @@
    }
   ],
   "fuente": {
-   "tipo": "boja_pdf",
-   "candidatos": [
-    "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf"
-   ],
-   "debe_contener": "Decreto 21/2020"
+   "tipo": "pendiente",
+   "nota": "Falta la URL del PDF del decreto en el BOJA extraordinario de 18/02/2020"
   }
  },
  {
@@ -1080,7 +1079,7 @@
   "titulo": "Orden de 20 de febrero de 2020, por la que se desarrolla el procedimiento de admisión del alumnado en los centros docentes públicos y privados concertados (modificada por la Orden de 11 de enero de 2026)",
   "ambito": "Andalucía",
   "rango": "Orden",
-  "diario": "BOJA de febrero de 2020; modificación en BOJA de 15/01/2026",
+  "diario": "BOJA extraordinario núm. 3 de 2020; art. 4.2 modificado por Orden de 11/01/2026 (BOJA de 15/01/2026)",
   "etapas": [
    "ESO",
    "Bachillerato"
@@ -1090,8 +1089,8 @@
   ],
   "estado": "vigente",
   "verificado": true,
-  "enlace": "https://laadministracionaldia.inap.es/noticia.asp?id=1262278",
-  "resumen": "Desarrolla el procedimiento de admisión: solicitudes, baremación, plazos y adjudicación. La Orden de 11/01/2026 cambió cómo se fija cada año la ratio por unidad.",
+  "enlace": "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf",
+  "resumen": "Desarrolla el procedimiento de admisión: solicitudes, baremación, plazos y adjudicación. La Orden de 11/01/2026 cambió cómo se fija cada año la ratio por unidad. El texto descargado es el original de 2020: la redacción vigente del art. 4.2 es la de 2026.",
   "puntos": [
    {
     "art": "Art. 4.2 (redacción de 2026)",
@@ -1102,8 +1101,11 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL de la disposición en el BOJA"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://juntadeandalucia.es/boja/2020/503/BOJA20-503-00046.pdf"
+   ],
+   "debe_contener": "Orden de 20 de febrero de 2020"
   }
  },
  {
@@ -1122,7 +1124,7 @@
    "profesorado"
   ],
   "estado": "vigente",
-  "verificado": false,
+  "verificado": true,
   "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719",
   "resumen": "Marco básico de derechos y deberes del personal funcionario, incluido el docente: permisos, vacaciones, situaciones administrativas y régimen disciplinario.",
   "puntos": [

@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import * as cheerio from 'cheerio';
 
 const UA = 'normativa-docente/1.0 (herramienta educativa sin animo de lucro)';
 
@@ -91,3 +92,92 @@ export function troceaArticulos(texto) {
 }
 
 export const normaliza = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// Nombre legible de la norma que dio la redacción vigente, sacado de la nota del BOE
+// («Se modifica por el art. único.10 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264»).
+export function normaDeNota(nota) {
+  const m = nota.match(/\b((?:Sentencia del (?:TC|Tribunal Constitucional)|Ley Orgánica|Ley|Real Decreto-ley|Real Decreto Legislativo|Real Decreto|Decreto-ley|Decreto Legislativo|Decreto|Orden [A-Z]{2,4}\/\d+\/\d{4}|Orden)\s+(?:\d+\/\d{4}|de \d{1,2} de [a-záéíóú]+ de \d{4})(?:,\s*de \d{1,2} de [a-záéíóú]+(?: de \d{4})?)?)/);
+  return m ? m[1] : null;
+}
+
+// Extrae la nueva redacción que una norma modificadora da a un artículo: busca «artículo N … queda redactado …»
+// y toma el texto entre comillas angulares que sigue.
+export function extraeRedaccion(texto, ref) {
+  const num = (ref.match(/(\d+|único)/i) || [])[1];
+  if (!num) return null;
+  const t = limpia(texto);
+  const re = new RegExp(`art[íi]culo\\s+${num}\\b[^«]{0,400}?(queda(?:n)?\\s+redactad|tendr[áa]n?\\s+la\\s+siguiente\\s+redacci|se\\s+sustituye|se\\s+modifica|se\\s+a[ñn]ade)`, 'gi');
+  const out = [];
+  let m;
+  while ((m = re.exec(t)) && out.length < 4) {
+    const ini = t.indexOf('«', m.index + m[0].length);
+    if (ini < 0 || ini - (m.index + m[0].length) > 300) continue;
+    let prof = 0, fin = -1;
+    for (let i = ini; i < Math.min(t.length, ini + 8000); i++) {
+      if (t[i] === '«') prof++;
+      else if (t[i] === '»' && --prof === 0) { fin = i; break; }
+    }
+    if (fin > ini) { out.push(uneLineas(t.slice(ini + 1, fin)).trim()); re.lastIndex = fin; }
+  }
+  return out.length ? out.join('\n[…]\n') : null;
+}
+
+// Nombre corto de cada norma del catálogo tal como la citan otras disposiciones
+// («Decreto 327/2010», «Orden de 20 de agosto de 2010», «Ley 17/2007»…), normalizado para buscarlo en títulos.
+export function patronesCatalogo(normas) {
+  const out = [];
+  for (const n of normas) {
+    if (n.estado === 'tramitacion') continue;
+    const t = n.titulo;
+    const m = t.match(/^((?:Ley Orgánica|Ley|Real Decreto Legislativo|Real Decreto|Decreto)\s+\d+\/\d{4})/) || t.match(/^((?:Orden|Instrucci[óo]n(?:es)?|Resolución)\s+de\s+\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})/i);
+    if (m) out.push({ id: n.id, nombre: m[1], clave: normaliza(m[1]) });
+  }
+  return out;
+}
+
+// Qué normas del catálogo cita un título («por el que se modifica el Decreto 327/2010…»).
+// Para las órdenes, que se citan por su fecha, se exige además que el título no sea el de la propia norma.
+// Solo cuenta si antes de la cita aparece un verbo de cambio («modifica», «deroga», «corrección de errores»…):
+// así se descartan las resoluciones que solo aplican la norma («según lo dispuesto en el Decreto…»).
+const VERBO = /(modific|deroga|correccion de errores|sustitu|anade|suprim|desarrolla\b|actualiza|da nueva redaccion)/;
+export function citaCatalogo(titulo, patrones) {
+  const t = normaliza(titulo).replace(/\s+/g, ' ');
+  return patrones.filter(p => {
+    const i = t.indexOf(p.clave);
+    if (i <= 0) return false; // en la posición 0 es el título de la propia norma
+    if (/\d/.test(t.charAt(i + p.clave.length))) return false; // «Decreto 32/2010» no casa con «Decreto 32/20101»
+    return VERBO.test(t.slice(0, i));
+  });
+}
+
+// Disposiciones de un boletín ordinario del BOJA (secciones 1, 2.1, 2.2 y 3; se omiten los anuncios).
+// Devuelve [{ titulo, url }] o null si el boletín no existe.
+export async function disposicionesBoja(anio, n) {
+  const url = `https://www.juntadeandalucia.es/boja/${anio}/${n}/`;
+  const r = await get(url, { accept: 'text/html' });
+  if (!r) return null;
+  // El índice puede listar las disposiciones o solo las secciones (s51.html…): en ese caso se abren.
+  const paginas = [cheerio.load(await r.text())];
+  const secciones = new Set();
+  paginas[0]('a').each((_, a) => { const h = new URL(paginas[0](a).attr('href') || '', url).href; if (/\/boja\/\d{4}\/\d+\/s\d+(\.html)?$/.test(h)) secciones.add(h); });
+  for (const s of secciones) {
+    if (!/\/s5[1-4](\.html)?$/.test(s)) continue;
+    const rs = await get(s, { accept: 'text/html' });
+    if (rs) paginas.push(cheerio.load(await rs.text()));
+  }
+  // El título de cada disposición es texto plano; los enlaces dicen «Descargar PDF» u «Otros formatos».
+  const out = [], vistos = new Set();
+  for (const $ of paginas) $('a').each((_, a) => {
+    const href = new URL($(a).attr('href') || '', url).href;
+    if (!/\/boja\/\d{4}\/\d+\/\d+(\.html)?$/.test(href) || vistos.has(href)) return;
+    let el = $(a).parent(), titulo = '';
+    for (let k = 0; k < 4 && el.length; k++, el = el.parent()) {
+      titulo = el.clone().find('a').remove().end().text().replace(/\s+/g, ' ').trim();
+      if (titulo.length > 60) break;
+    }
+    if (titulo.length < 40 || titulo.length > 1200) return;
+    vistos.add(href);
+    out.push({ titulo, url: href });
+  });
+  return out;
+}

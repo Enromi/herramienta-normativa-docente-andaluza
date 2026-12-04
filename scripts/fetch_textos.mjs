@@ -5,18 +5,39 @@
 // Uso: node scripts/fetch_textos.mjs [id ...]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import * as cheerio from 'cheerio';
-import { get, limpia, pdfATexto, quitaRuidoBoja, troceaArticulos, normaliza, depura } from './lib.mjs';
+import { get, limpia, pdfATexto, quitaRuidoBoja, troceaArticulos, normaliza, depura, normaDeNota, extraeRedaccion } from './lib.mjs';
 
 const API = 'https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/';
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
+const CAMBIOS = existsSync('data/modificaciones.json') ? JSON.parse(readFileSync('data/modificaciones.json', 'utf8')).cambios : [];
 const solo = process.argv.slice(2);
 mkdirSync('data/textos', { recursive: true });
+
+const iso = f => f && /^\d{8}$/.test(f) ? `${f.slice(0, 4)}-${f.slice(4, 6)}-${f.slice(6)}` : null;
+
+// Historial de la norma según el análisis del BOE: qué normas posteriores la modifican, derogan o añaden artículos.
+async function historialBoe(id) {
+  const r = await get(`${API}${id}/analisis`, { accept: 'application/xml' });
+  if (!r) return [];
+  const $ = cheerio.load(await r.text(), { xmlMode: true });
+  const out = [];
+  $('posteriores posterior').each((_, e) => {
+    const $e = $(e);
+    const rel = limpia($e.find('relacion').first().text());
+    const texto = limpia($e.find('texto').first().text());
+    if (!/modifica|deroga|añade|suprime|redacci|anula|declara|prorroga|suspende|desarrolla/i.test(rel)) return;
+    out.push({ relacion: rel, texto, id: limpia($e.find('id_norma').first().text()) || null });
+  });
+  return out;
+}
 
 async function boe(n) {
   const id = n.fuente.id;
   const meta = await (await get(`${API}${id}/metadatos`, { accept: 'application/xml' })).text();
   const $m = cheerio.load(meta, { xmlMode: true });
   const actualizado = $m('fecha_actualizacion').first().text() || null;
+  const tituloBoe = limpia($m('titulo').first().text());
+  if (n.fuente.debe_contener && !normaliza(tituloBoe).includes(normaliza(n.fuente.debe_contener))) throw new Error(`el BOE ${id} es «${tituloBoe.slice(0, 120)}»`);
   const xml = await (await get(`${API}${id}/texto`, { accept: 'application/xml' })).text();
   const $ = cheerio.load(xml, { xmlMode: true });
   const articulos = [];
@@ -24,27 +45,62 @@ async function boe(n) {
     const $b = $(b);
     const tipo = $b.attr('tipo');
     if (tipo !== 'precepto') return;
-    const v = $b.children('version').last();
-    const ps = v.find('p').toArray().map(p => ({ c: $(p).attr('class') || '', t: limpia($(p).text()) })).filter(p => p.t);
-    if (!ps.length) return;
+    const versiones = $b.children('version').toArray().map(x => $(x));
+    // Versión en vigor hoy: la última cuya fecha de vigencia ya ha llegado. Las posteriores (reformas con
+    // efectos futuros) se guardan aparte para avisar de que el texto va a cambiar.
+    const hoy8 = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    let iv = versiones.length - 1;
+    while (iv > 0 && (versiones[iv].attr('fecha_vigencia') || '') > hoy8) iv--;
+    const lee = v => {
+      const ps = v.find('p').toArray().map(p => ({ c: $(p).attr('class') || '', t: limpia($(p).text()) })).filter(p => p.t);
+      const cab = ps.length && ps[0].c.includes('articulo') ? ps.shift().t : null;
+      return { cab, texto: ps.filter(p => !/nota_pie/.test(p.c)).map(p => p.t).join('\n'), notas: ps.filter(p => /nota_pie/.test(p.c)).map(p => p.t) };
+    };
+    const quien = (v, notas) => {
+      const por = v.attr('id_norma');
+      if (!por || por === id) return null;
+      const nota = notas.find(t => t.includes(por)) || notas.find(t => /modifica|redacci|añade|suprime|deroga|inconstitucional|nul/i.test(t)) || '';
+      return { id: por, norma: normaDeNota(nota), desde: iso(v.attr('fecha_vigencia')), nota: nota.slice(0, 400) };
+    };
+    const v = versiones[iv];
+    const act = lee(v);
+    const fin = versiones[versiones.length - 1];
     const titulo = $b.attr('titulo') || '';
-    const cab = ps[0].c.includes('articulo') ? ps.shift().t : titulo;
-    const texto = ps.filter(p => !/nota_pie/.test(p.c)).map(p => p.t).join('\n');
+    const cab = act.cab || lee(fin).cab || titulo;
+    if (!act.texto && !cab) return;
+    const texto = act.texto, notas = act.notas;
     const m = cab.match(/^(Artículo\s+(?:\d+|único)(?:\s*(?:bis|ter|quater|quinquies|sexies))?|Disposición\s+(?:adicional|transitoria|derogatoria|final)\s+[^.]{1,40}?)\.\s*(.*)$/i);
-    articulos.push({
+    const a = {
       ref: m ? m[1].replace(/\.$/, '') : titulo,
       titulo: m ? m[2].replace(/\.$/, '') : '',
       texto,
       url: `https://www.boe.es/buscar/act.php?id=${id}#${$b.attr('id')}`,
       vigencia: v.attr('fecha_vigencia') || null,
-    });
+    };
+    // Si la versión vigente la introdujo otra norma, el artículo está modificado: se guarda quién y desde cuándo.
+    const q = quien(v, notas);
+    if (q) a.mod = { ...q, versiones: versiones.length };
+    if (iv < versiones.length - 1) {
+      const f = lee(fin);
+      a.futuro = { ...(quien(fin, f.notas) || { desde: iso(fin.attr('fecha_vigencia')) }), texto: f.texto };
+    }
+    if (/^\(?\s*(derogad|suprimid|sin contenido|anulad)/i.test(texto)) a.derogado = true;
+    articulos.push(a);
   });
-  return { actualizado, consolidado: true, articulos: depura(articulos) };
+  let historial = [];
+  try { historial = await historialBoe(id); } catch (e) { console.error(`  ${n.id}: sin análisis (${e.message})`); }
+  return { actualizado, consolidado: true, historial, articulos: depura(articulos) };
 }
 
+// Comprueba que el documento es la norma buscada mirando su TÍTULO (la primera línea que empieza
+// por Decreto, Orden, Ley…), no cualquier mención: una orden de desarrollo cita su decreto en el preámbulo.
 function compruebaTitulo(texto, n) {
   const debe = n.fuente.debe_contener;
-  return !debe || normaliza(texto).includes(normaliza(debe));
+  if (!debe) return true;
+  const lineas = texto.split('\n').map(l => l.trim()).filter(Boolean);
+  const i = lineas.findIndex(l => /^(DECRETO|Decreto|ORDEN|Orden|LEY|Ley|RESOLUCIÓN|Resolución|INSTRUCCI|Instrucci)/.test(l));
+  if (i < 0) return false;
+  return normaliza(lineas.slice(i, i + 4).join(' ')).includes(normaliza(debe));
 }
 
 async function bojaPdf(n) {
@@ -52,7 +108,7 @@ async function bojaPdf(n) {
     const r = await get(url, { accept: 'application/pdf' });
     if (!r) continue;
     const texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer())));
-    if (!compruebaTitulo(texto.slice(0, 4000), n)) continue;
+    if (!compruebaTitulo(texto, n)) continue;
     const articulos = troceaArticulos(texto).map(a => ({ ...a, url }));
     return { actualizado: null, consolidado: false, fuente_url: url, articulos };
   }
@@ -73,6 +129,48 @@ async function bojaHtml(n) {
   return { actualizado: null, consolidado: false, fuente_url: n.fuente.url, articulos };
 }
 
+// Descarga el texto de una disposición del BOJA a partir de su página o PDF. Si la página es un índice
+// (sección del boletín), busca el enlace cuyo bloque contiene el título indicado.
+async function textoDisposicion(url, debe) {
+  const r = await get(url, { accept: '*/*' });
+  if (!r) throw new Error(`no se pudo abrir ${url}`);
+  const tipo = r.headers.get('content-type') || '';
+  if (/pdf/.test(tipo) || /\.pdf$/i.test(url)) return { texto: quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()))), url };
+  const $ = cheerio.load(await r.text());
+  const nd = normaliza(debe);
+  let destino = null;
+  $('a').each((_, a) => {
+    if (destino) return;
+    const href = new URL($(a).attr('href') || '', url).href;
+    if (!/\.pdf$|\/boja\/\d{4}\/\d+\/\d+(\.html)?$/i.test(href) || href === url) return;
+    let el = $(a).parent();
+    for (let k = 0; k < 4 && el.length; k++, el = el.parent()) {
+      const t = normaliza(el.text().replace(/\s+/g, ' '));
+      if (t.length > 2000) break;
+      if (t.includes(nd)) { destino = href; return; }
+    }
+  });
+  if (destino) return textoDisposicion(destino, debe);
+  $('script,style,nav,header,footer,noscript').remove();
+  $('br').replaceWith('\n'); $('p,div,h1,h2,h3,h4,li').each((_, e) => { $(e).append('\n'); });
+  return { texto: $('body').text(), url };
+}
+
+async function redacciones(n) {
+  const out = [];
+  for (const c of CAMBIOS.filter(c => c.norma === n.id && c.enlace && c.debe_contener && c.arts?.length && c.tipo !== 'correccion')) {
+    try {
+      const { texto, url } = await textoDisposicion(c.enlace, c.debe_contener);
+      for (const ref of c.arts) {
+        const nuevo = extraeRedaccion(texto, ref);
+        out.push({ por: c.por, ref, texto: nuevo, url });
+        console.log(`  ${n.id}: ${ref} según ${c.por}: ${nuevo ? `${nuevo.length} caracteres de nueva redacción` : 'no se encontró la nueva redacción'}`);
+      }
+    } catch (e) { console.error(`  ${n.id}: ${c.por}: ${e.message}`); }
+  }
+  return out;
+}
+
 const hoy = new Date().toISOString().slice(0, 10);
 let fallos = 0;
 for (const n of normas) {
@@ -82,10 +180,11 @@ for (const n of normas) {
   if (!fn) { console.log(`· ${n.id}: sin fuente descargable (${f.tipo})`); continue; }
   try {
     const r = await fn(n);
+    if (!r.consolidado) r.redacciones = await redacciones(n);
     if (r.articulos.length < 3) throw new Error(`solo ${r.articulos.length} artículos detectados`);
     const destino = `data/textos/${n.id}.json`;
     const previo = existsSync(destino) ? JSON.parse(readFileSync(destino, 'utf8')) : null;
-    const cambiado = !previo || JSON.stringify(previo.articulos) !== JSON.stringify(r.articulos);
+    const cambiado = !previo || JSON.stringify([previo.articulos, previo.historial, previo.redacciones]) !== JSON.stringify([r.articulos, r.historial, r.redacciones]);
     writeFileSync(destino, JSON.stringify({ id: n.id, obtenido: cambiado ? hoy : previo.obtenido, ...r }, null, 1));
     console.log(`✓ ${n.id}: ${r.articulos.length} artículos${cambiado ? ' (cambios)' : ''}`);
   } catch (e) {
