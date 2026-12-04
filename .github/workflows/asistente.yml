@@ -1,0 +1,83 @@
+name: Desplegar asistente IA
+
+# Despliega el asistente (worker/) en Cloudflare Workers, plan gratuito, y conecta la web con él.
+# Necesita dos secretos del repositorio (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN  token con la plantilla «Edit Cloudflare Workers» y permiso «Workers AI: Read»
+#   CLOUDFLARE_ACCOUNT_ID identificador de la cuenta de Cloudflare
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asistente
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.conectar.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Comprobar que están los secretos
+        id: secretos
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CUENTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CUENTA" ]; then
+            echo "::warning::Faltan los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID. El asistente no se despliega; la web sigue funcionando con el buscador."
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v5
+        if: steps.secretos.outputs.hay == 'true'
+        with:
+          node-version: 22
+      - name: Desplegar en Cloudflare
+        id: deploy
+        if: steps.secretos.outputs.hay == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          if [ -z "$url" ]; then echo "::error::No se encontró la dirección del asistente en la salida de wrangler. Si es la primera vez, abre Workers & Pages en Cloudflare y elige un subdominio workers.dev."; exit 1; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Probar el asistente
+        if: steps.secretos.outputs.hay == 'true'
+        run: |
+          sleep 10
+          curl -sS -X POST "${{ steps.deploy.outputs.url }}" -H 'Content-Type: application/json' -H 'Origin: https://enromi.github.io' \
+            -d '{"pregunta":"¿Cuántas veces se puede repetir en la enseñanza obligatoria?","fragmentos":[{"norma":"LOE","ref":"Artículo 28","texto":"5. La permanencia en el mismo curso se considerará una medida de carácter excepcional. El alumno o alumna podrá permanecer en el mismo curso una sola vez y dos veces como máximo a lo largo de la enseñanza obligatoria.","vigente":true}]}' | tee prueba.json
+          echo
+          grep -q '"respuesta"' prueba.json || echo "::warning::El asistente se ha desplegado pero la prueba no devolvió respuesta. Revisa que el token tenga permiso de Workers AI."
+      - name: Conectar la web con el asistente
+        id: conectar
+        if: steps.secretos.outputs.hay == 'true'
+        run: |
+          printf '%s\n%s\n' '// Dirección del asistente IA (Cloudflare Worker). La escribe el flujo «Desplegar asistente IA».' "window.ASISTENTE_URL = \"${{ steps.deploy.outputs.url }}\";" > site/config.js
+          if git diff --quiet site/config.js; then echo "publicar=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/config.js
+          git commit -m "Conectar la web con el asistente IA"
+          git push origin HEAD:main
+          echo "publicar=true" >> "$GITHUB_OUTPUT"
+
+  publicar:
+    needs: desplegar
+    if: needs.desplegar.outputs.publicar == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

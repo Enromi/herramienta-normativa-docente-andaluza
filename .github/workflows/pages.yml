@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_dispatch:
+  # La actualización semanal y el despliegue del asistente la llaman al terminar.
+  workflow_call:
 
 permissions:
   contents: read
@@ -22,7 +24,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # Siempre la última versión de main (incluye los datos que acaba de subir la actualización).
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

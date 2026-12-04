@@ -31,4 +31,5 @@ jobs:
       - name: Abrir aviso con los hallazgos
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Barrido del BOJA ${{ inputs.desde }}-${{ inputs.hasta }}: posibles modificaciones" --body-file barrido.md
+        run: |
+          gh issue create --title "Barrido del BOJA ${{ inputs.desde }}-${{ inputs.hasta }}, posibles modificaciones" --body-file barrido.md

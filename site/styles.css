@@ -173,3 +173,14 @@ details.puntosd summary{cursor:pointer;font-weight:600;padding:6px 0}
 .toc a.tder{text-decoration:line-through;opacity:.7}
 .tag.fut{color:var(--ink);background:var(--card);border:1px dashed var(--soft)}
 .aviso details{margin-top:4px}.aviso summary{cursor:pointer;font-weight:600}
+
+/* Respuesta en la búsqueda */
+.ia h3{font:700 16px/1.3 "Public Sans",sans-serif;color:var(--green);margin:0 0 6px}
+.ia ul{list-style:none;padding:0;margin:6px 0}
+.ia li{border-top:1px solid var(--line);padding:8px 0}
+.ia li:first-child{border-top:0}
+.ia li a{font-size:14px;font-weight:600;margin-right:6px}
+.ia details{font-size:14px;margin:8px 0}
+.ia summary{cursor:pointer;color:var(--soft)}
+h2.sub{font-size:18px;margin:18px 0 10px}
+.empty .chips{margin-top:8px}
