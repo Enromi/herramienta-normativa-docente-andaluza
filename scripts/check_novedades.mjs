@@ -2,7 +2,7 @@
 // y anota en novedades.md las disposiciones que parecen educativas.
 // El estado (último día/número revisado) se guarda en data/estado.json.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { get, normaliza, patronesCatalogo, citaCatalogo, disposicionesBoja } from './lib.mjs';
+import { get, normaliza, patronesCatalogo, citaCatalogo, disposicionesBoja, afectadas } from './lib.mjs';
 
 const CLAVES = /(educa|ensenanza|docente|profesorado|formacion profesional|bachillerato|secundaria|alumnado|escolar|centros? (docentes|educativos)|curricul|titulos? de tecnico|cursos? de especializacion)/;
 const DESCARTA = /(universidad|universitari|nombramiento|cese |convenio|emplaza|recurso contencioso|guardia civil|militar|fuerzas armadas|anuncio|licitacion|contratos?|antidopaje|correccion de errores|centro de referencia nacional|patronato municipal)/;
@@ -11,9 +11,11 @@ const hallazgos = [];
 const PATRONES = patronesCatalogo(JSON.parse(readFileSync('data/normas.json', 'utf8')));
 // Una disposición que cita una norma del catálogo se recoge siempre (aunque sea una corrección de errores),
 // porque puede modificarla, derogarla o desarrollarla.
-const evalua = titulo => {
-  const afecta = citaCatalogo(titulo, PATRONES);
-  const t = normaliza(titulo);
+// Los decretos de simplificación o que modifican «diversos decretos» se leen enteros, porque suelen cambiar
+// normas del catálogo sin nombrarlas en el título.
+const evalua = async d => {
+  const afecta = await afectadas(d, PATRONES);
+  const t = normaliza(d.titulo);
   return afecta.length ? afecta : (CLAVES.test(t) && !DESCARTA.test(t) ? [] : null);
 };
 const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, '');
@@ -65,7 +67,7 @@ async function revisaBoja() {
     fallosSeguidos = 0;
     ultimo = n;
     for (const { titulo, url } of disp) {
-      const afecta = evalua(titulo);
+      const afecta = await evalua({ titulo, url });
       if (afecta) hallazgos.push({ diario: 'BOJA', fecha: `${anio} núm. ${n}`, afecta, titulo: titulo.slice(0, 400), url });
     }
   }
@@ -81,7 +83,7 @@ writeFileSync('data/estado.json', JSON.stringify(estado, null, 1) + '\n');
 const vistos = new Set();
 const unicos = hallazgos.filter(h => !vistos.has(h.url) && vistos.add(h.url));
 let md = '';
-const linea = h => `- **${h.diario} ${h.fecha}** · [${h.titulo}](${h.url})${h.depto ? ` · _${h.depto}_` : ''}${h.afecta?.length ? ` · cita: ${h.afecta.map(a => `\`${a.id}\` (${a.nombre})`).join(', ')}` : ''}\n`;
+const linea = h => `- **${h.diario} ${h.fecha}** · [${h.titulo}](${h.url})${h.depto ? ` · _${h.depto}_` : ''}${h.afecta?.length ? ` · cita: ${h.afecta.map(a => `\`${a.id}\` (${a.nombre}${a.cuerpo ? ', en el articulado' : ''})`).join(', ')}` : ''}\n`;
 const afectan = unicos.filter(h => h.afecta?.length), resto = unicos.filter(h => !h.afecta?.length);
 if (afectan.length) {
   md += `### Afectan a normas del catálogo (${afectan.length})\n\n`;
