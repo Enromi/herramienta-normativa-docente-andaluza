@@ -413,7 +413,7 @@
   "titulo": "Ley 17/2007, de 10 de diciembre, de Educación de Andalucía",
   "ambito": "Andalucía",
   "rango": "Ley",
-  "diario": "BOJA núm. 252, de 26/12/2007",
+  "diario": "BOJA núm. 252, de 26/12/2007; texto consolidado en el BOE",
   "etapas": [
    "ESO",
    "Bachillerato",
@@ -427,7 +427,7 @@
   ],
   "estado": "vigente",
   "verificado": false,
-  "enlace": "https://www.juntadeandalucia.es/boja/2007/252/",
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-1184",
   "resumen": "Ley marco del sistema educativo andaluz: derechos y deberes de la comunidad educativa, profesorado, autonomía de los centros, planes de centro y atención a la diversidad.",
   "puntos": [
    {
@@ -447,8 +447,10 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "tipo": "boe",
+   "id": "BOE-A-2008-1184",
+   "nota": "El BOE publica la ley y mantiene su texto consolidado con todas las modificaciones",
+   "debe_contener": "Ley 17/2007"
   }
  },
  {

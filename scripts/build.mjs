@@ -1,23 +1,51 @@
 // Genera los datos de la web a partir del catálogo y de los textos descargados.
-//   site/data/corpus.json    fichas de normas con sus puntos clave
-//   site/data/articulos.json texto literal troceado por artículos (para el buscador y el asistente)
+//   site/data/corpus.json    fichas de normas con sus puntos clave y su historial de cambios
+//   site/data/articulos.json texto literal troceado por artículos (para el buscador y el asistente),
+//                            con la indicación de qué norma dio la redacción vigente o lo modificó después
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
+const CAMBIOS = existsSync('data/modificaciones.json') ? JSON.parse(readFileSync('data/modificaciones.json', 'utf8')).cambios : [];
+const porId = Object.fromEntries(normas.map(n => [n.id, n]));
 const articulos = [];
+const fechaBoe = f => /^\d{8}$/.test(f || '') ? `${f.slice(0, 4)}-${f.slice(4, 6)}-${f.slice(6)}` : f || null;
+// «Artículo 4» casa con «Artículo 4» y no con «Artículo 40».
+const mismoArt = (a, b) => a.toLowerCase().replace(/\s+/g, ' ').trim() === b.toLowerCase().replace(/\s+/g, ' ').trim();
+
 const corpus = normas.map(n => {
   const f = `data/textos/${n.id}.json`;
   const out = { ...n };
   delete out.fuente;
+  const propios = CAMBIOS.filter(c => c.norma === n.id);
+  out.historial = propios.map(c => ({ tipo: c.tipo, texto: [c.arts?.length ? c.arts.join(', ') : '', c.detalle].filter(Boolean).join(': '), por: c.por, por_id: c.por_id || null, diario: c.diario || null, enlace: c.enlace || null, desde: c.desde || null, verificado: !!c.verificado, origen: 'registro' }));
+  // Normas del catálogo que esta norma modifica (para mostrar «Esta norma modifica…»).
+  out.modifica = CAMBIOS.filter(c => c.por_id === n.id).map(c => ({ norma: c.norma, arts: c.arts || [], detalle: c.detalle || '' }));
   if (existsSync(f)) {
     const t = JSON.parse(readFileSync(f, 'utf8'));
-    out.texto = { articulos: t.articulos.length, consolidado: t.consolidado, actualizado: t.actualizado, obtenido: t.obtenido };
-    t.articulos.forEach(a => articulos.push({ n: n.id, r: a.ref, t: a.titulo, x: a.texto, u: a.url }));
+    for (const h of t.historial || []) out.historial.push({ tipo: h.relacion.toLowerCase(), texto: h.texto, por: null, enlace: h.id ? `https://www.boe.es/buscar/doc.php?id=${h.id}` : null, desde: null, verificado: true, origen: 'BOE' });
+    const mods = t.articulos.filter(a => a.mod).length;
+    out.texto = { articulos: t.articulos.length, consolidado: t.consolidado, actualizado: t.actualizado, obtenido: t.obtenido, modificados: mods };
+    for (const a of t.articulos) {
+      const art = { n: n.id, r: a.ref, t: a.titulo, x: a.texto, u: a.url };
+      const m = [];
+      // Texto consolidado del BOE: el texto ya es el vigente; se indica qué norma le dio esta redacción.
+      if (a.mod) m.push({ tipo: 'redaccion', por: a.mod.norma || a.mod.id, desde: a.mod.desde || fechaBoe(a.vigencia), nota: a.mod.nota || '', enlace: `https://www.boe.es/buscar/doc.php?id=${a.mod.id}`, vigente: true });
+      // Normas no consolidadas: el texto es el original y el cambio se avisa, con la nueva redacción si se pudo extraer.
+      for (const c of propios.filter(c => c.arts?.some(r => mismoArt(r, a.ref)))) {
+        const red = (t.redacciones || []).find(x => x.por === c.por && mismoArt(x.ref, a.ref));
+        m.push({ tipo: c.tipo, por: c.por, por_id: c.por_id || null, desde: c.desde || null, nota: c.detalle || '', diario: c.diario || null, enlace: red?.url || c.enlace || null, nuevo: red?.texto || null, vigente: false, verificado: !!c.verificado });
+      }
+      if (m.length) art.m = m;
+      if (a.derogado || propios.some(c => c.tipo === 'deroga' && c.arts?.some(r => mismoArt(r, a.ref)))) art.d = 1;
+      articulos.push(art);
+    }
   }
   return out;
 });
+for (const c of CAMBIOS) if (!porId[c.norma]) console.warn(`Aviso: data/modificaciones.json cita una norma que no está en el catálogo: ${c.norma}`);
 mkdirSync('site/data', { recursive: true });
 writeFileSync('site/data/corpus.json', JSON.stringify(corpus));
 writeFileSync('site/data/articulos.json', '[\n' + articulos.map(a => JSON.stringify(a)).join(',\n') + '\n]\n');
-writeFileSync('site/data/version.json', JSON.stringify({ generado: new Date().toISOString(), normas: corpus.length, articulos: articulos.length }));
-console.log(`${corpus.length} normas, ${articulos.length} artículos`);
+const conCambios = articulos.filter(a => a.m).length;
+writeFileSync('site/data/version.json', JSON.stringify({ generado: new Date().toISOString(), normas: corpus.length, articulos: articulos.length, modificados: conCambios }));
+console.log(`${corpus.length} normas, ${articulos.length} artículos, ${conCambios} con cambios posteriores señalados`);

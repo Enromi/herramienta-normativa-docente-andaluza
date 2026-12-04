@@ -60,7 +60,7 @@ const $ = s => document.querySelector(s);
 const N = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // Raíz aproximada: quita sufijos comunes y corta a 7 letras (prescripción ≈ prescribirán).
-const raiz = w => w.length < 5 ? w : ((w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, "") || w).slice(0, 7));
+const raiz = w => { if (w.length < 5) return w; const c = w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, ""); return (c.length >= 4 ? c : w).slice(0, 7); };
 const toks = s => N(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w));
 const slug = r => N(r).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const fecha8 = s => String(s || "").slice(0, 8).replace(/^(\d{4})(\d{2})(\d{2})$/, "$3/$2/$1");
@@ -79,7 +79,7 @@ let favs = store.get("nd-favs", []);
 function indexa() {
   A.forEach((a, i) => {
     a.s = slug(a.r);
-    const ts = toks(`${a.r} ${a.t} ${a.t} ${a.x}`).map(raiz); LEN[i] = ts.length;
+    const ts = toks(`${a.r} ${a.t} ${a.t} ${a.x} ${(a.m || []).map(m => m.nuevo || "").join(" ")}`).map(raiz); LEN[i] = ts.length;
     const tf = new Map(); ts.forEach(t => tf.set(t, (tf.get(t) || 0) + 1));
     tf.forEach((c, t) => { if (!IDX.has(t)) IDX.set(t, []); IDX.get(t).push([i, c]); });
   });
@@ -109,7 +109,7 @@ function buscaArticulos(ts) {
     const a = A[i], n = porId(a.n), tt = N(a.t);
     const enTitulo = rs.filter(r => tt.includes(r)).length;
     const fEt = et ? (n.etapas.includes(et) ? (n.etapas.length === 1 ? 1.5 : 1.1) : .6) : 1;
-    return { a, s: (s + 1.5 * enTitulo) * (hit.get(i) / k) ** 1.5 * (n.estado === "tramitacion" ? .6 : 1) * fEt };
+    return { a, s: (s + 1.5 * enTitulo) * (hit.get(i) / k) ** 1.5 * (n.estado === "tramitacion" ? .6 : 1) * (a.d ? .3 : 1) * fEt };
   }).sort((x, y) => y.s - x.s).slice(0, 8);
 }
 function buscaPuntos(ts) {
@@ -133,7 +133,24 @@ function extracto(x, ts, max = 600) {
 }
 const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">${n.ambito === "Estatal" ? "BOE · Estatal" : "BOJA · Andalucía"}</span>` + (n.estado === "tramitacion" ? `<span class="tag tram">En tramitación, no vigente</span>` : "") + (n.texto ? "" : `<span class="tag pend">Sin texto literal aún</span>`);
 const nombreCorto = n => (n.titulo.match(/^(.*?\d{4}(?:, de \d+ de [a-z]+(?: de \d{4})?)?)/i) || [, n.corto])[1];
-const cita = (n, a) => `${a.r}${a.t ? ` («${a.t}»)` : ""} del ${nombreCorto(n)} (${n.diario}). ${a.u}`;
+const fechaES = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
+const vigenteDe = a => (a.m || []).find(m => m.vigente);
+const pendientes = a => (a.m || []).filter(m => !m.vigente && m.tipo !== "correccion");
+const cita = (n, a) => { const v = vigenteDe(a), p = pendientes(a); return `${a.r}${a.t ? ` («${a.t}»)` : ""} del ${nombreCorto(n)} (${n.diario})${v ? `, en la redacción dada por ${v.por}` : ""}${p.length ? `, modificado por ${p.map(m => m.por).join(" y ")}` : ""}. ${a.u}`; };
+// Avisos de vigencia de un artículo: qué norma le dio la redacción actual, o qué norma lo modificó después
+// cuando el texto mostrado es el original (normas que el BOE no consolida).
+function estadoArt(a, ts = []) {
+  let h = "";
+  if (a.d) h += `<p class="aviso der"><b>Derogado o sin contenido.</b> Este artículo ya no está en vigor; se muestra por referencia.</p>`;
+  for (const m of a.m || []) {
+    const lk = m.enlace ? ` <a href="${E(m.enlace)}" target="_blank" rel="noopener">Ver ${m.vigente ? "la norma modificadora" : "la modificación"}</a>` : "";
+    if (m.vigente) h += `<p class="aviso ok"><b>Redacción vigente</b> dada por ${E(m.por)}${m.desde ? `, en vigor desde el ${fechaES(m.desde)}` : ""}.${lk}</p>`;
+    else if (m.tipo === "correccion") h += `<p class="aviso inf"><b>Corrección de errores</b> publicada en ${E(m.diario || "el diario oficial")}.${lk}</p>`;
+    else h += `<div class="aviso mod"><p><b>${m.tipo === "deroga" ? "Derogado" : m.tipo === "añade" ? "Añadido" : "Modificado"} por ${E(m.por)}</b>${m.diario ? ` (${E(m.diario)})` : ""}${m.desde ? `, desde el ${fechaES(m.desde)}` : ""}. ${E(m.nota)}${lk}</p>${m.nuevo ? `<p class="nuevo-t">Redacción vigente según ${E(m.por)}:</p><p class="txt nuevo">${hl(m.nuevo, ts)}</p><p class="orig-t">Texto original publicado (ya no vigente en lo modificado):</p>` : `<p class="orig-t">El texto de abajo es el original publicado: comprueba la redacción vigente en la norma modificadora.</p>`}</div>`;
+  }
+  return h;
+}
+const marcaArt = a => a.d ? `<span class="tag der">Derogado</span>` : pendientes(a).length ? `<span class="tag mod">Modificado después</span>` : vigenteDe(a) ? `<span class="tag ok" title="Redacción dada por ${E(vigenteDe(a).por)}">Redacción de ${E((vigenteDe(a).desde || "").slice(0, 4) || "reforma")}</span>` : "";
 const enlace = (n, a) => `${location.origin}${location.pathname}#/norma/${n.id}/${a.s || slug(a.r)}`;
 const esFav = (n, r) => favs.some(f => f.n === n && f.r === r);
 
@@ -179,7 +196,7 @@ async function vBuscar(q) {
   const normasRel = [...new Set([...ar.map(h => h.a.n), ...pu.map(h => h.n.id)])].slice(0, 6).map(porId);
   return `<p class="crumbs"><a href="#/">Inicio</a> › Búsqueda</p><h1>${E(q)}</h1>${filtrosHtml()}
   <div class="layout"><section>
-    ${ar.length ? ar.map(h => { const n = porId(h.a.n); return `<article class="hit"><div class="head"><span class="ref">${E(h.a.r)}${h.a.t ? ". " + E(h.a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${h.a.s}">${E(n.corto)}</a></span></div><div class="tags">${tags(n)}</div><p class="txt">${hl(extracto(h.a.x, ts), ts)}</p>${accionesArt(n, h.a)}</article>`; }).join("") : `<p class="empty">No hay artículos que coincidan. Prueba con otras palabras o quita filtros.</p>`}
+    ${ar.length ? ar.map(h => { const n = porId(h.a.n); return `<article class="hit"><div class="head"><span class="ref">${E(h.a.r)}${h.a.t ? ". " + E(h.a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${h.a.s}">${E(n.corto)}</a></span></div><div class="tags">${tags(n)}${marcaArt(h.a)}</div>${estadoArt(h.a, ts)}<p class="txt">${hl(extracto(h.a.x, ts), ts)}</p>${accionesArt(n, h.a)}</article>`; }).join("") : `<p class="empty">No hay artículos que coincidan. Prueba con otras palabras o quita filtros.</p>`}
   </section><aside class="side">
     ${window.ASISTENTE_URL && (ar.length || pu.length) ? `<div class="ia" id="ia"><h3>Respuesta redactada con IA</h3><p class="nota">Redacta una respuesta con los artículos encontrados y los cita.</p><button class="btn pri" id="iabtn" type="button">Redactar respuesta</button></div>` : ""}
     ${pu.length ? `<h3>Puntos clave relacionados</h3>${pu.map(h => `<div class="pk"><b>${E(h.p.art)}</b> · <a href="#/norma/${h.n.id}">${E(h.n.corto)}</a><p>${hl(h.p.texto, ts)}</p></div>`).join("")}<p class="nota">Los puntos clave son resúmenes orientativos.</p>` : ""}
@@ -204,11 +221,27 @@ async function vNorma(id, art) {
   return `<p class="crumbs"><a href="#/">Inicio</a> › <a href="#/normas">Normas</a> › ${E(n.corto)}</p>
   <div class="tags">${tags(n)}</div><h1>${E(n.corto)}</h1><p class="lead">${E(n.titulo)}</p>
   ${n.estado === "tramitacion" ? `<p class="warn">Esta norma no está en vigor. Se incluye para seguir su tramitación.</p>` : ""}
-  <div class="meta"><div><b>Publicación</b>${E(n.diario)}</div><div><b>Etapas</b>${n.etapas.map(E).join(", ")}</div><div><b>Texto</b>${n.texto ? `${n.texto.articulos} artículos · ${n.texto.consolidado ? `consolidado${n.texto.actualizado ? " a " + fecha8(n.texto.actualizado) : ""}` : "versión publicada"}` : "Solo resumen por ahora"}</div><div><b>Fuente oficial</b><a href="${E(n.enlace)}" target="_blank" rel="noopener">Abrir en el diario oficial</a></div></div>
+  <div class="meta"><div><b>Publicación</b>${E(n.diario)}</div><div><b>Etapas</b>${n.etapas.map(E).join(", ")}</div><div><b>Texto</b>${n.texto ? `${n.texto.articulos} artículos · ${n.texto.consolidado ? `consolidado${n.texto.actualizado ? " a " + fecha8(n.texto.actualizado) : ""}, con todas sus modificaciones` : "versión original publicada"}` : "Solo resumen por ahora"}</div><div><b>Fuente oficial</b><a href="${E(n.enlace)}" target="_blank" rel="noopener">Abrir en el diario oficial</a></div></div>
   <p>${E(n.resumen)}</p>
+  ${historialHtml(n, arts)}
   <details class="puntosd" ${arts.length ? "" : "open"}><summary>Puntos clave (${n.puntos.length})</summary><div class="puntos">${n.puntos.map(p => `<div><b>${E(p.art)}</b><p>${E(p.texto)}</p></div>`).join("")}</div></details>
-  ${arts.length ? `<div class="reader"><nav class="toc" aria-label="Índice de la norma"><input id="filt" class="field" type="search" placeholder="Buscar en esta norma" aria-label="Buscar en esta norma"><ol id="tocl">${arts.map(a => `<li><a href="#/norma/${id}/${a.s}" data-s="${a.s}">${E(a.r)}${a.t ? ` <small>${E(a.t)}</small>` : ""}</a></li>`).join("")}</ol></nav>
-  <div id="arts">${arts.map(a => `<section class="art" id="a-${a.s}" data-s="${a.s}"><h3>${E(a.r)}${a.t ? ` <small>${E(a.t)}</small>` : ""}</h3><p class="txt">${E(a.x)}</p>${accionesArt(n, a)}</section>`).join("")}</div></div>` : ""}`;
+  ${arts.length ? `<div class="reader"><nav class="toc" aria-label="Índice de la norma"><input id="filt" class="field" type="search" placeholder="Buscar en esta norma" aria-label="Buscar en esta norma"><ol id="tocl">${arts.map(a => `<li><a href="#/norma/${id}/${a.s}" data-s="${a.s}"${a.d ? ' class="tder"' : pendientes(a).length ? ' class="tmod"' : ""}>${E(a.r)}${a.t ? ` <small>${E(a.t)}</small>` : ""}</a></li>`).join("")}</ol></nav>
+  <div id="arts">${arts.map(a => `<section class="art" id="a-${a.s}" data-s="${a.s}"><h3>${E(a.r)}${a.t ? ` <small>${E(a.t)}</small>` : ""} ${marcaArt(a)}</h3>${estadoArt(a)}<p class="txt">${E(a.x)}</p>${accionesArt(n, a)}</section>`).join("")}</div></div>` : ""}`;
+}
+
+// Cambios de la norma: en las del BOE vienen del análisis oficial; en las andaluzas, del registro de la herramienta.
+function historialHtml(n, arts) {
+  const h = n.historial || [], mods = n.modifica || [];
+  const conRed = arts.filter(a => vigenteDe(a)).length, pend = arts.filter(a => pendientes(a).length).length, der = arts.filter(a => a.d).length;
+  let resumen = "";
+  if (n.texto?.consolidado) resumen = `El texto que ves es el <b>vigente</b>: el BOE lo actualiza con cada reforma.${conRed ? ` ${conRed} artículos tienen una redacción posterior a la original, y en cada uno se indica qué norma se la dio.` : ""}${der ? ` ${der} están derogados o sin contenido.` : ""}`;
+  else if (h.some(c => c.tipo !== "correccion")) resumen = `<b>Atención:</b> esta norma ha sido modificada y el diario oficial no publica un texto consolidado. Se muestra el texto original${pend ? ` y se avisa en ${pend === 1 ? "el artículo afectado" : `los ${pend} artículos afectados`}${arts.some(a => (a.m || []).some(m => m.nuevo)) ? ", con la nueva redacción cuando se ha podido extraer" : ""}` : ""}.`;
+  else if (n.texto && n.ambito !== "Estatal") resumen = `No consta en la herramienta ninguna modificación de esta norma. El texto es el original publicado en el BOJA.`;
+  if (!resumen && !h.length && !mods.length) return "";
+  const fila = c => `<li><b>${E(c.tipo.charAt(0).toUpperCase() + c.tipo.slice(1))}</b>${c.por ? ` por ${c.por_id && porId(c.por_id) ? `<a href="#/norma/${c.por_id}">${E(c.por)}</a>` : E(c.por)}` : ""}${c.texto ? `: ${E(c.texto)}` : ""}${c.diario ? ` <small>${E(c.diario)}</small>` : ""}${c.desde ? ` <small>· desde el ${fechaES(c.desde)}</small>` : ""}${c.enlace ? ` <a href="${E(c.enlace)}" target="_blank" rel="noopener">Ver</a>` : ""}${c.verificado === false ? ` <small class="sinv">(pendiente de contrastar con el diario oficial)</small>` : ""}</li>`;
+  return `<section class="hist"><h2>Vigencia y modificaciones</h2><p>${resumen}</p>
+  ${h.length ? `<details ${h.length <= 6 ? "open" : ""}><summary>Cambios posteriores a la publicación (${h.length})</summary><ul>${h.map(fila).join("")}</ul></details>` : ""}
+  ${mods.length ? `<p><b>Esta norma modifica:</b> ${mods.map(m => `<a href="#/norma/${m.norma}">${E(porId(m.norma)?.corto || m.norma)}</a>${m.arts.length ? ` (${E(m.arts.join(", "))})` : ""}`).join("; ")}</p>` : ""}</section>`;
 }
 
 function vGuias() {
@@ -226,7 +259,7 @@ function vGuia(id) {
 async function vFavoritos() {
   if (favs.length && !A.length) await articulos();
   return `<p class="crumbs"><a href="#/">Inicio</a> › Guardados</p><h1>Artículos guardados</h1><p class="lead">Se guardan solo en este navegador. Puedes añadir una nota a cada uno.</p>
-  ${favs.length ? favs.map((f, i) => { const n = porId(f.n), a = A.find(x => x.n === f.n && x.r === f.r); if (!n) return ""; return `<article class="hit fav"><div class="head"><span class="ref">${E(f.r)}${a?.t ? ". " + E(a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${slug(f.r)}">${E(n.corto)}</a></span></div>${a ? `<p class="txt">${E(extracto(a.x, [], 400))}</p>` : ""}<label class="nota" for="nota${i}">Tu nota</label><textarea id="nota${i}" data-nota="${i}" placeholder="Por ejemplo: aplicar en la sesión de evaluación de junio">${E(f.nota || "")}</textarea>${a ? accionesArt(n, a) : ""}</article>`; }).join("") : `<p class="empty">Aún no has guardado ningún artículo. Pulsa «Guardar» en cualquier artículo para tenerlo aquí.</p>`}`;
+  ${favs.length ? favs.map((f, i) => { const n = porId(f.n), a = A.find(x => x.n === f.n && x.r === f.r); if (!n) return ""; return `<article class="hit fav"><div class="head"><span class="ref">${E(f.r)}${a?.t ? ". " + E(a.t) : ""}</span><span class="norma"><a href="#/norma/${n.id}/${slug(f.r)}">${E(n.corto)}</a></span></div>${a ? `<div class="tags">${marcaArt(a)}</div>${estadoArt(a)}` : ""}${a ? `<p class="txt">${E(extracto(a.x, [], 400))}</p>` : ""}<label class="nota" for="nota${i}">Tu nota</label><textarea id="nota${i}" data-nota="${i}" placeholder="Por ejemplo: aplicar en la sesión de evaluación de junio">${E(f.nota || "")}</textarea>${a ? accionesArt(n, a) : ""}</article>`; }).join("") : `<p class="empty">Aún no has guardado ningún artículo. Pulsa «Guardar» en cualquier artículo para tenerlo aquí.</p>`}`;
 }
 
 // ---------- Router ----------
@@ -287,9 +320,21 @@ document.addEventListener("input", e => {
 window.addEventListener("hashchange", ruta);
 
 // Asistente IA: envía la pregunta y los fragmentos encontrados; la respuesta cita [n].
+// Cada fragmento lleva su estado de vigencia para que la respuesta use la redacción vigente y avise de los cambios.
+function estadoParaIA(a) {
+  const out = [];
+  if (a.d) out.push("DEROGADO: este artículo ya no está en vigor.");
+  const v = vigenteDe(a); if (v) out.push(`Texto vigente en la redacción dada por ${v.por}${v.desde ? ` (en vigor desde ${v.desde})` : ""}.`);
+  for (const m of pendientes(a)) out.push(`MODIFICADO por ${m.por}${m.diario ? `, ${m.diario}` : ""}${m.desde ? `, desde ${m.desde}` : ""}${m.nota ? `: ${m.nota}` : ""}. ${m.nuevo ? "Se incluye la redacción vigente y después el texto original." : "El texto incluido es el ORIGINAL y puede no estar vigente en lo modificado."}`);
+  return out.join(" ");
+}
+function textoParaIA(a) {
+  const nuevos = pendientes(a).filter(m => m.nuevo);
+  return nuevos.length ? nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n") + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${a.x}` : a.x;
+}
 async function pregunta() {
   const box = $("#ia"); if (!box || !ULT) return;
-  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: h.a.x, url: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
+  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
   box.innerHTML = `<h3>Respuesta redactada con IA</h3><p class="nota">Redactando con los artículos encontrados…</p>`;
   try {
     const r = await fetch(window.ASISTENTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta: ULT.q, fragmentos: fr }) });

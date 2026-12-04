@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { troceaArticulos, quitaRuidoBoja } from './lib.mjs';
+import { troceaArticulos, quitaRuidoBoja, normaDeNota, extraeRedaccion } from './lib.mjs';
 
 test('trocea artículos y disposiciones, y se detiene en el anexo', () => {
   const t = `Preámbulo del decreto.\nArtículo 1. Objeto.\nEl presente decreto tiene por objeto\nestablecer la ordenación.\nArtículo 2. Ámbito de aplicación.\nSe aplica a los centros.\nArtículo 3 bis. Otra cosa.\nTexto.\nDisposición final primera. Entrada en vigor.\nAl día siguiente.\nANEXO I\nArtículo 99. No debe salir.`;
@@ -21,4 +21,28 @@ test('ordinales compuestos, bis, citas en minúscula e índice inicial', () => {
   assert.deepEqual(a.map(x => x.ref), ['Artículo 1', 'Artículo 2', 'Artículo 2 bis', 'Disposición final vigésima primera']);
   assert.equal(a[0].texto, 'Esta orden regula la evaluación en su Proyecto educativo.');
   assert.match(a[1].texto, /artículo 149/);
+});
+
+test('nombre de la norma modificadora a partir de la nota del BOE', () => {
+  assert.equal(normaDeNota('Se modifica por el art. único.10 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264'), 'Ley Orgánica 3/2020, de 29 de diciembre');
+  assert.equal(normaDeNota('Se modifica el apartado 2 por el Real Decreto 984/2021, de 16 de noviembre. Ref. BOE-A-2021-18812'), 'Real Decreto 984/2021, de 16 de noviembre');
+  assert.equal(normaDeNota('Sin referencia'), null);
+});
+
+test('extrae la nueva redacción de un artículo modificado', () => {
+  const t = 'Artículo único. Modificación de la Orden de 20 de febrero de 2020.\nEl apartado 2 del artículo 4 queda redactado del siguiente modo:\n«2. El número máximo de alumnos por unidad será el que\nse establezca cada curso.»\nDisposición final única.';
+  assert.equal(extraeRedaccion(t, 'Artículo 4'), '2. El número máximo de alumnos por unidad será el que se establezca cada curso.');
+  assert.equal(extraeRedaccion(t, 'Artículo 5'), null);
+});
+
+test('reconoce normas del catálogo citadas en el título de otra disposición', async () => {
+  const { patronesCatalogo, citaCatalogo } = await import('./lib.mjs');
+  const p = patronesCatalogo([
+    { id: 'd327', titulo: 'Decreto 327/2010, de 13 de julio, por el que se aprueba el Reglamento Orgánico', estado: 'vigente' },
+    { id: 'o-conv', titulo: 'Orden de 20 de junio de 2011, por la que se adoptan medidas', estado: 'vigente' },
+  ]);
+  assert.deepEqual(p.map(x => x.nombre), ['Decreto 327/2010', 'Orden de 20 de junio de 2011']);
+  assert.deepEqual(citaCatalogo('Decreto 5/2027, por el que se modifica el Decreto 327/2010, de 13 de julio', p).map(x => x.id), ['d327']);
+  assert.deepEqual(citaCatalogo('Orden de 3 de mayo de 2027, por la que se modifica la Orden de 20 de junio de 2011', p).map(x => x.id), ['o-conv']);
+  assert.deepEqual(citaCatalogo('Decreto 32/2010, sobre otra materia', p), []);
 });

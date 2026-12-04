@@ -2,13 +2,20 @@
 // y anota en novedades.md las disposiciones que parecen educativas.
 // El estado (último día/número revisado) se guarda en data/estado.json.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import * as cheerio from 'cheerio';
-import { get, normaliza } from './lib.mjs';
+import { get, normaliza, patronesCatalogo, citaCatalogo, disposicionesBoja } from './lib.mjs';
 
 const CLAVES = /(educa|ensenanza|docente|profesorado|formacion profesional|bachillerato|secundaria|alumnado|escolar|centros? (docentes|educativos)|curricul|titulos? de tecnico|cursos? de especializacion)/;
 const DESCARTA = /(universidad|universitari|nombramiento|cese |convenio|emplaza|recurso contencioso|guardia civil|militar|fuerzas armadas|anuncio|licitacion|contratos?|antidopaje|correccion de errores|centro de referencia nacional|patronato municipal)/;
 const estado = existsSync('data/estado.json') ? JSON.parse(readFileSync('data/estado.json', 'utf8')) : {};
 const hallazgos = [];
+const PATRONES = patronesCatalogo(JSON.parse(readFileSync('data/normas.json', 'utf8')));
+// Una disposición que cita una norma del catálogo se recoge siempre (aunque sea una corrección de errores),
+// porque puede modificarla, derogarla o desarrollarla.
+const evalua = titulo => {
+  const afecta = citaCatalogo(titulo, PATRONES);
+  const t = normaliza(titulo);
+  return afecta.length ? afecta : (CLAVES.test(t) && !DESCARTA.test(t) ? [] : null);
+};
 const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, '');
 
 // BOE: recorre el sumario JSON de cada día y recoge las entradas con identificador y título.
@@ -33,8 +40,10 @@ async function revisaBoe() {
       const items = [];
       recoge((await r.json()).data, '', items);
       for (const it of items) {
+        if (!it.id.startsWith('BOE-A')) continue;
+        const afecta = citaCatalogo(it.titulo, PATRONES);
         const t = normaliza(`${it.depto} ${it.titulo}`);
-        if (it.id.startsWith('BOE-A') && CLAVES.test(t) && !DESCARTA.test(normaliza(it.titulo))) hallazgos.push({ diario: 'BOE', fecha: fmt(d), ...it });
+        if (afecta.length || (CLAVES.test(t) && !DESCARTA.test(normaliza(it.titulo)))) hallazgos.push({ diario: 'BOE', fecha: fmt(d), afecta, ...it });
       }
     }
     estado.boe_ultimo = fmt(d);
@@ -47,37 +56,18 @@ async function revisaBoja() {
   let { anio = anioActual, ultimo = 0 } = estado.boja || {};
   let fallosSeguidos = 0;
   for (let n = ultimo + 1, revisados = 0; revisados < 15 && fallosSeguidos < 2; n++, revisados++) {
-    const url = `https://www.juntadeandalucia.es/boja/${anio}/${n}/`;
-    const r = await get(url, { accept: 'text/html' });
-    if (!r) {
+    const disp = await disposicionesBoja(anio, n);
+    if (!disp) {
       fallosSeguidos++;
       if (fallosSeguidos === 2 && anio < anioActual) { anio = anioActual; n = 0; ultimo = 0; fallosSeguidos = 0; }
       continue;
     }
     fallosSeguidos = 0;
     ultimo = n;
-    // El índice puede listar las disposiciones o solo las secciones (s51.html…): en ese caso se abren.
-    const paginas = [cheerio.load(await r.text())];
-    const secciones = new Set();
-    paginas[0]('a').each((_, a) => { const h = new URL(paginas[0](a).attr('href') || '', url).href; if (/\/boja\/\d{4}\/\d+\/s\d+(\.html)?$/.test(h)) secciones.add(h); });
-    for (const s of secciones) {
-      if (!/\/s5[1-4](\.html)?$/.test(s)) continue; // 1, 2.1, 2.2 y 3; se omiten los anuncios (4.x)
-      const rs = await get(s, { accept: 'text/html' });
-      if (rs) paginas.push(cheerio.load(await rs.text()));
+    for (const { titulo, url } of disp) {
+      const afecta = evalua(titulo);
+      if (afecta) hallazgos.push({ diario: 'BOJA', fecha: `${anio} núm. ${n}`, afecta, titulo: titulo.slice(0, 400), url });
     }
-    // En el BOJA el título de cada disposición es texto plano; los enlaces dicen «Descargar PDF» u «Otros formatos».
-    for (const $ of paginas) $('a').each((_, a) => {
-      const href = new URL($(a).attr('href') || '', url).href;
-      if (!/\/boja\/\d{4}\/\d+\/\d+(\.html)?$/.test(href)) return;
-      let el = $(a).parent(), titulo = '';
-      for (let k = 0; k < 4 && el.length; k++, el = el.parent()) {
-        titulo = el.clone().find('a').remove().end().text().replace(/\s+/g, ' ').trim();
-        if (titulo.length > 60) break;
-      }
-      if (titulo.length < 40 || titulo.length > 1200) return;
-      const t = normaliza(titulo);
-      if (CLAVES.test(t) && !DESCARTA.test(t)) hallazgos.push({ diario: 'BOJA', fecha: `${anio} núm. ${n}`, titulo: titulo.slice(0, 400), url: href });
-    });
   }
   estado.boja = { anio, ultimo };
 }
@@ -91,10 +81,20 @@ writeFileSync('data/estado.json', JSON.stringify(estado, null, 1) + '\n');
 const vistos = new Set();
 const unicos = hallazgos.filter(h => !vistos.has(h.url) && vistos.add(h.url));
 let md = '';
-if (unicos.length) {
-  md += `Disposiciones posiblemente educativas publicadas desde la última revisión (${unicos.length}).\n\n`;
+const linea = h => `- **${h.diario} ${h.fecha}** · [${h.titulo}](${h.url})${h.depto ? ` · _${h.depto}_` : ''}${h.afecta?.length ? ` · cita: ${h.afecta.map(a => `\`${a.id}\` (${a.nombre})`).join(', ')}` : ''}\n`;
+const afectan = unicos.filter(h => h.afecta?.length), resto = unicos.filter(h => !h.afecta?.length);
+if (afectan.length) {
+  md += `### Afectan a normas del catálogo (${afectan.length})\n\n`;
+  md += 'Pueden modificar, derogar o desarrollar normas que ya están en la herramienta. ';
+  md += 'Si la norma afectada se publica en el BOE con texto consolidado, la actualización semanal recoge el cambio sola. ';
+  md += 'Si es del BOJA, añade el cambio a `data/modificaciones.json` (norma, artículos, norma modificadora, enlace y fecha) para que la web avise en los artículos afectados.\n\n';
+  for (const h of afectan) md += linea(h);
+  md += '\n';
+}
+if (resto.length) {
+  md += `### Otras disposiciones posiblemente educativas (${resto.length})\n\n`;
   md += 'Revisa cada una y, si afecta a ESO, Bachillerato o FP, añádela a `data/normas.json`.\n\n';
-  for (const h of unicos) md += `- **${h.diario} ${h.fecha}** · [${h.titulo}](${h.url})${h.depto ? ` · _${h.depto}_` : ''}\n`;
+  for (const h of resto) md += linea(h);
 }
 if (errores.length) md += `\n**Errores en la revisión:**\n${errores.map(e => `- ${e}`).join('\n')}\n`;
 writeFileSync('novedades.md', md);

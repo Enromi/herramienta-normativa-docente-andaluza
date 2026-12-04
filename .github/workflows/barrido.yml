@@ -1,0 +1,34 @@
+name: Barrido de modificaciones en el BOJA
+
+# Se lanza a mano (pestaña Actions) para buscar en boletines antiguos modificaciones de las normas andaluzas del catálogo.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: Primer año a revisar
+        default: "2007"
+      hasta:
+        description: Último año a revisar (vacío = año actual)
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  barrido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Recorrer los boletines
+        run: node scripts/barrido_boja.mjs "${{ inputs.desde }}" "${{ inputs.hasta }}"
+      - name: Abrir aviso con los hallazgos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Barrido del BOJA ${{ inputs.desde }}-${{ inputs.hasta }}: posibles modificaciones" --body-file barrido.md

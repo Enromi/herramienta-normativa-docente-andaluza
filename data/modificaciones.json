@@ -1,0 +1,50 @@
+{
+ "_ayuda": "Cambios en normas que el BOE no consolida (decretos, órdenes e instrucciones andaluzas). Para las normas del BOE el historial se lee solo de la API de legislación consolidada. Campos: norma (id del catálogo), tipo (modifica | añade | deroga | correccion), arts (referencias exactas de los artículos afectados, como aparecen en el texto; vacío si afecta a anexos o a toda la norma), detalle, por (norma modificadora), diario, enlace (página o PDF del BOJA), desde (fecha de entrada en vigor, AAAA-MM-DD), por_id (id del catálogo si la modificadora está en él), debe_contener (texto del título de la modificadora, para localizarla y extraer la nueva redacción), verificado (true si se ha contrastado con el diario oficial).",
+ "cambios": [
+  {
+   "norma": "o-admision",
+   "tipo": "modifica",
+   "arts": ["Artículo 4"],
+   "detalle": "Nueva redacción del apartado 2: cómo se fija cada curso el número de alumnos por unidad.",
+   "por": "Orden de 11 de enero de 2026",
+   "diario": "BOJA núm. 9, de 15/01/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/9/1",
+   "desde": "2026-01-16",
+   "debe_contener": "Orden de 11 de enero de 2026",
+   "verificado": true
+  },
+  {
+   "norma": "o-admision",
+   "tipo": "modifica",
+   "arts": [],
+   "detalle": "Modifica los anexos (modelos de solicitud y documentación).",
+   "por": "Resolución de 9 de febrero de 2024",
+   "diario": "BOJA de febrero de 2024",
+   "enlace": null,
+   "desde": "2024-02-15",
+   "verificado": false
+  },
+  {
+   "norma": "d103",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores del texto publicado.",
+   "por": "Corrección de errores del Decreto 103/2023",
+   "diario": "BOJA de 14/06/2023",
+   "enlace": null,
+   "desde": "2023-06-14",
+   "verificado": false
+  },
+  {
+   "norma": "d327",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores del texto publicado.",
+   "por": "Corrección de errores del Decreto 327/2010",
+   "diario": "BOJA núm. 216, de 05/11/2010",
+   "enlace": "https://www.juntadeandalucia.es/boja/2010/216/1",
+   "desde": "2010-11-05",
+   "verificado": true
+  }
+ ]
+}

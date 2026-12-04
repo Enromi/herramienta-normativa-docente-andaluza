@@ -149,3 +149,25 @@ details.puntosd summary{cursor:pointer;font-weight:600;padding:6px 0}
 @media(max-width:900px){.hero,.layout{grid-template-columns:minmax(0,1fr)}.reader{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:280px;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}}
 @media(max-width:600px){.top{position:static}.nav a{padding:7px 9px;font-size:14px}.search button{padding:0 14px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:22px}.list a{grid-template-columns:minmax(0,1fr)}.list .tags{grid-column:1;grid-row:auto;justify-content:flex-start}.txt{font-size:16px}html{scroll-padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Vigencia y modificaciones */
+.tag.ok{color:var(--green);background:var(--card2)}
+.tag.mod{color:var(--amber);background:var(--amberbg)}
+.tag.der{color:var(--red);border:1px solid currentColor}
+.hit .tags,.art h3 .tag{margin-left:0}
+.art h3 .tag{vertical-align:middle;font-family:"Public Sans",system-ui,sans-serif}
+.aviso{font-size:14px;border-radius:8px;padding:8px 12px;margin:8px 0;border-left:4px solid}
+.aviso p{margin:0 0 6px}.aviso p:last-child{margin:0}
+.aviso.ok{background:var(--card2);border-color:var(--green)}
+.aviso.inf{background:var(--card);border-color:var(--line)}
+.aviso.mod{background:var(--amberbg);border-color:var(--amber)}
+.aviso.der{background:var(--card);border-color:var(--red)}
+.aviso .nuevo{background:var(--bg);border-radius:6px;padding:8px 10px;font-size:15px;margin:4px 0 8px}
+.nuevo-t,.orig-t{font-weight:700;font-size:13px}
+.orig-t{color:var(--soft)}
+.hist{border:1px solid var(--line);border-radius:var(--r);padding:4px 16px 12px;margin:16px 0}
+.hist h2{margin-top:12px;font-size:20px}
+.hist ul{padding-left:18px;margin:8px 0}.hist li{margin:6px 0;font-size:14px}
+.hist small{color:var(--soft)}.sinv{color:var(--amber)!important}
+.toc a.tmod::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:middle}
+.toc a.tder{text-decoration:line-through;opacity:.7}

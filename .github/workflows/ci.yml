@@ -27,3 +27,7 @@ jobs:
         run: npm run novedades
       - name: Resumen
         run: cat site/data/version.json
+      - name: Prueba del barrido del BOJA (año en curso)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: node scripts/barrido_boja.mjs 2026 2026 | tail -60

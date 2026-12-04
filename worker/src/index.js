@@ -2,13 +2,19 @@
 // Recibe una pregunta y los artículos que ha encontrado el buscador de la web,
 // y redacta una respuesta en lenguaje natural usando SOLO esos artículos, citándolos.
 const SISTEMA = `Eres un asistente para docentes de ESO, Bachillerato y FP en Andalucía.
-Responde en español, de forma clara y breve (máximo 180 palabras).
+Responde en español, de forma clara y breve (máximo 220 palabras).
 Usa EXCLUSIVAMENTE los fragmentos de normativa numerados que se te dan. No uses conocimientos propios.
 Cita cada afirmación con el número del fragmento entre corchetes, por ejemplo [1] o [2][3].
 Si los fragmentos no bastan para responder, dilo claramente y sugiere qué norma consultar. No inventes plazos, cifras ni artículos.
-Si un fragmento procede de una norma en tramitación, advierte de que no está en vigor.`;
+Si un fragmento procede de una norma en tramitación, advierte de que no está en vigor.
+Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
+- Si dice que el texto está en la redacción dada por otra norma, responde con ese texto y menciona la norma que le dio la redacción (por ejemplo: «según el art. 28 de la LOE, en la redacción de la LOMLOE»).
+- Si incluye una REDACCIÓN VIGENTE y un TEXTO ORIGINAL, usa solo la redacción vigente y di qué norma la modificó y desde cuándo.
+- Si dice que el texto es el ORIGINAL y que fue modificado sin incluir la nueva redacción, no presentes ese texto como vigente: avisa de la modificación, nombra la norma modificadora y recomienda consultarla.
+- Si un artículo está DEROGADO, no lo uses como norma vigente y dilo.
+Cuando la respuesta dependa de un artículo modificado, termina con una línea «Actualizaciones:» que resuma qué norma cambió qué.`;
 
-const MAX_FRAG = 8, MAX_CHARS = 1800;
+const MAX_FRAG = 8, MAX_CHARS = 2400;
 
 function cors(origen, permitido) {
   const ok = origen && (origen === permitido || origen.startsWith('http://localhost'));
@@ -40,7 +46,7 @@ export default {
     if (!pregunta || !frags.length) return json({ error: 'Faltan la pregunta o los fragmentos' }, 400, h);
 
     const contexto = frags.map((f, i) =>
-      `[${i + 1}] ${String(f.norma || '').slice(0, 200)} · ${String(f.ref || '').slice(0, 120)}${f.vigente === false ? ' (EN TRAMITACIÓN, NO VIGENTE)' : ''}\n${String(f.texto || '').slice(0, MAX_CHARS)}`
+      `[${i + 1}] ${String(f.norma || '').slice(0, 200)} · ${String(f.ref || '').slice(0, 120)}${f.vigente === false ? ' (EN TRAMITACIÓN, NO VIGENTE)' : ''}${f.estado ? `\nVigencia: ${String(f.estado).slice(0, 600)}` : ''}\n${String(f.texto || '').slice(0, MAX_CHARS)}`
     ).join('\n\n');
 
     try {
@@ -49,7 +55,7 @@ export default {
           { role: 'system', content: SISTEMA },
           { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\nPregunta del docente: ${pregunta}` },
         ],
-        max_tokens: 450,
+        max_tokens: 550,
         temperature: 0.2,
       });
       const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
