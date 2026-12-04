@@ -1,10 +1,12 @@
 {
- "_ayuda": "Cambios en normas que el BOE no consolida (decretos, órdenes e instrucciones andaluzas). Para las normas del BOE el historial se lee solo de la API de legislación consolidada. Campos: norma (id del catálogo), tipo (modifica | añade | deroga | correccion), arts (referencias exactas de los artículos afectados, como aparecen en el texto; vacío si afecta a anexos o a toda la norma), detalle, por (norma modificadora), diario, enlace (página o PDF del BOJA), desde (fecha de entrada en vigor, AAAA-MM-DD), por_id (id del catálogo si la modificadora está en él), debe_contener (texto del título de la modificadora, para localizarla y extraer la nueva redacción), verificado (true si se ha contrastado con el diario oficial).",
+ "_ayuda": "Cambios en normas que el BOE no consolida (decretos, órdenes e instrucciones andaluzas). Para las normas del BOE el historial se lee solo de la API de legislación consolidada. Campos: norma (id del catálogo), tipo (modifica | añade | deroga | correccion), arts (referencias exactas de los artículos afectados, como aparecen en el texto; vacío si afecta a anexos o a toda la norma), detalle, por (norma modificadora), diario, enlace (página o PDF del BOJA), desde (fecha de entrada en vigor, AAAA-MM-DD), por_id (id del catálogo si la modificadora está en él), debe_contener (texto del título de la modificadora, para localizarla y extraer la nueva redacción), verificado (true si se ha contrastado con el diario oficial). tramo (opcional): [epígrafe inicial, epígrafe siguiente] para acotar, en una disposición que modifica varias normas, la parte que afecta a esta.",
  "cambios": [
   {
    "norma": "o-admision",
    "tipo": "modifica",
-   "arts": ["Artículo 4"],
+   "arts": [
+    "Artículo 4"
+   ],
    "detalle": "Nueva redacción del apartado 2: cómo se fija cada curso el número de alumnos por unidad.",
    "por": "Orden de 11 de enero de 2026",
    "diario": "BOJA núm. 9, de 15/01/2026",
@@ -44,6 +46,237 @@
    "diario": "BOJA núm. 216, de 05/11/2010",
    "enlace": "https://www.juntadeandalucia.es/boja/2010/216/1",
    "desde": "2010-11-05",
+   "verificado": true
+  },
+  {
+   "norma": "d327",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 22",
+    "Artículo 23",
+    "Artículo 28",
+    "Artículo 29",
+    "Artículo 56",
+    "Artículo 58",
+    "Artículo 59",
+    "Artículo 68",
+    "Artículo 72",
+    "Artículo 82",
+    "Artículo 84",
+    "Artículo 88",
+    "Artículo 89",
+    "Artículo 91",
+    "Artículo 94"
+   ],
+   "detalle": "Simplificación: Plan de Centro (22.3), proyecto educativo (23.3), autoevaluación (28.4), programaciones didácticas (29.1 y 2), Junta Electoral (56.h), elección del profesorado y de las familias al Consejo Escolar (58 y 59), competencias del Claustro (68.2) y de la dirección (72), órganos de coordinación docente (82), áreas de competencia (84), ETCP (88 y 89), tutoría (91) y jefaturas de departamento (94.f).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 5. Modificación del Decreto 327/2010",
+    "Artículo 6. Modificación"
+   ]
+  },
+  {
+   "norma": "d327",
+   "tipo": "añade",
+   "arts": [
+    "Artículo 38"
+   ],
+   "detalle": "Añade un apartado 4 al artículo 38 (medidas disciplinarias por conductas gravemente perjudiciales para la convivencia).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 5. Modificación del Decreto 327/2010",
+    "Artículo 6. Modificación"
+   ]
+  },
+  {
+   "norma": "d327",
+   "tipo": "deroga",
+   "arts": [
+    "Artículo 87"
+   ],
+   "detalle": "Deroga el artículo 87 (departamento de formación, evaluación e innovación educativa).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 5. Modificación del Decreto 327/2010",
+    "Artículo 6. Modificación"
+   ]
+  },
+  {
+   "norma": "d152-2020",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 15",
+    "Artículo 16"
+   ],
+   "detalle": "Evaluación continua del ejercicio de la dirección (15.1, 3 y 5) y valoración a la finalización del mandato (16.1).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 15. Modificación del Decreto 152/2020",
+    "Artículo 16. Modificación"
+   ]
+  },
+  {
+   "norma": "d301",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 8",
+    "Artículo 9"
+   ],
+   "detalle": "Calendario y jornada de las enseñanzas especializadas de idiomas (art. 8) y de las enseñanzas artísticas (art. 9).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 16. Modificación del Decreto 301/2009",
+    "Artículo 17. Modificación"
+   ]
+  },
+  {
+   "norma": "d21-2020",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 43"
+   ],
+   "detalle": "Apartado 6: en el procedimiento ordinario solo se tienen en cuenta las solicitudes presentadas en plazo y, si hay varias, se tramita la última.",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 17. Modificación del Decreto 21/2020",
+    "Artículo 18. Modificación"
+   ]
+  },
+  {
+   "norma": "d93",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo 26",
+    "Artículo 45"
+   ],
+   "detalle": "Proyecto de formación del centro (26.2) y composición del Consejo de Centro del CEP para la innovación en FP (añade el 45.7).",
+   "por": "Decreto 483/2026, de 31 de agosto",
+   "por_id": "d483-2026",
+   "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
+   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/BOJA26-216803-00047-11413-01_00342643.pdf",
+   "desde": "2026-08-31",
+   "debe_contener": "Decreto 483/2026",
+   "verificado": true,
+   "tramo": [
+    "Artículo 18. Modificación del Decreto 93/2013",
+    "Artículo 19. Modificación"
+   ]
+  },
+  {
+   "norma": "rd497-2024",
+   "tipo": "modifica",
+   "arts": [
+    "Disposición adicional quinta"
+   ],
+   "detalle": "Nueva redacción de la disposición adicional quinta (disposición final primera del RD 565/2024).",
+   "por": "Real Decreto 565/2024, de 18 de junio",
+   "diario": "BOE núm. 149, de 20/06/2024",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-12502",
+   "desde": "2024-07-10",
+   "debe_contener": "Real Decreto 565/2024",
+   "verificado": true,
+   "tramo": [
+    "Disposición final primera. Modificación",
+    "Disposición final segunda. Modificación"
+   ]
+  },
+  {
+   "norma": "rd499-2024",
+   "tipo": "modifica",
+   "arts": [
+    "Artículo séptimo"
+   ],
+   "detalle": "Modifica el artículo séptimo y añade una disposición adicional quinta (disposición final segunda del RD 565/2024).",
+   "por": "Real Decreto 565/2024, de 18 de junio",
+   "diario": "BOE núm. 149, de 20/06/2024",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-12502",
+   "desde": "2024-07-10",
+   "debe_contener": "Real Decreto 565/2024",
+   "verificado": true,
+   "tramo": [
+    "Disposición final segunda. Modificación",
+    "Disposición final tercera. Modificación"
+   ]
+  },
+  {
+   "norma": "rd500-2024",
+   "tipo": "añade",
+   "arts": [],
+   "detalle": "Añade una disposición adicional octava (disposición final tercera del RD 565/2024).",
+   "por": "Real Decreto 565/2024, de 18 de junio",
+   "diario": "BOE núm. 149, de 20/06/2024",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-12502",
+   "desde": "2024-07-10",
+   "debe_contener": "Real Decreto 565/2024",
+   "verificado": true
+  },
+  {
+   "norma": "rd497-2024",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores, con variación de preceptos modificadores.",
+   "por": "Corrección de errores del Real Decreto 497/2024",
+   "diario": "BOE núm. 124, de 23/05/2025",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-10204",
+   "desde": "2025-05-23",
+   "verificado": true
+  },
+  {
+   "norma": "rd500-2024",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores.",
+   "por": "Corrección de errores del Real Decreto 500/2024",
+   "diario": "BOE núm. 124, de 23/05/2025",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-10205",
+   "desde": "2025-05-23",
+   "verificado": true
+  },
+  {
+   "norma": "o-fp-empresa",
+   "tipo": "correccion",
+   "arts": [],
+   "detalle": "Corrección de errores.",
+   "por": "Corrección de errores de la Orden de 26 de septiembre de 2025",
+   "diario": "BOJA núm. 217, de 11/11/2025",
+   "enlace": "https://www.juntadeandalucia.es/boja/2025/217/28",
+   "desde": null,
    "verificado": true
   }
  ]
