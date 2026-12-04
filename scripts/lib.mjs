@@ -27,12 +27,14 @@ export const limpia = s => s.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').replace
 
 // Convierte un PDF del BOJA en texto plano con pdftotext (poppler-utils).
 // -layout es necesario: sin él, pdftotext desordena párrafos de la misma página.
-export function pdfATexto(buffer) {
+// Los BOJA antiguos (hasta 2012, aprox.) van a dos columnas: ahí -layout pone las columnas lado a lado y mezcla
+// las líneas, así que se usa el modo normal, que lee columna a columna (columnas: true en la fuente).
+export function pdfATexto(buffer, { columnas = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'boja-'));
   try {
     const f = join(dir, 'd.pdf');
     writeFileSync(f, buffer);
-    return execFileSync('pdftotext', ['-enc', 'UTF-8', '-layout', f, '-'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8');
+    return execFileSync('pdftotext', ['-enc', 'UTF-8', ...(columnas ? [] : ['-layout']), f, '-'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -71,19 +73,29 @@ export function depura(arts) {
 }
 
 // Trocea un texto normativo en artículos y disposiciones. Se detiene en el primer ANEXO.
-export function troceaArticulos(texto) {
+export function troceaArticulos(texto, { anexos = false } = {}) {
   const lineas = limpia(texto).split('\n');
   const out = [];
-  let actual = null;
+  let actual = null, enAnexo = false;
   for (const l of lineas) {
-    if (/^ANEXO\b/.test(l) && out.length + (actual ? 1 : 0) >= 2) break;
-    const m = l.match(CABECERA);
+    const an = l.match(/^ANEXO\s*([IVXL]+|ÚNICO|\d+)?\b\.?\s*(.*)$/);
+    if (an && out.length + (actual ? 1 : 0) >= 2) {
+      // Por defecto se para en el primer anexo (modelos y tablas). Con anexos: true (protocolos), cada anexo es una sección.
+      if (!anexos) break;
+      if (actual) out.push(actual);
+      actual = { ref: `Anexo ${an[1] || ''}`.trim(), titulo: an[2].replace(/\.$/, ''), texto: '' };
+      enAnexo = true;
+      continue;
+    }
+    const m = enAnexo ? null : l.match(CABECERA);
     if (m) {
       if (actual) out.push(actual);
       const ref = m[1].replace(/\.$/, '').replace(/\s+/g, ' ');
       const resto = l.slice(m[0].length).trim();
       actual = { ref, titulo: resto.replace(/\.$/, ''), texto: '' };
     } else if (actual) {
+      // En un anexo sin título en la misma línea, la primera línea es el título.
+      if (enAnexo && !actual.titulo && !actual.texto && l.length < 160) { actual.titulo = l.replace(/\.$/, ''); continue; }
       actual.texto += (actual.texto ? '\n' : '') + l;
     }
   }

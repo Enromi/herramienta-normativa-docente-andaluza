@@ -5,6 +5,7 @@ const SISTEMA = `Eres un asistente para docentes de ESO, Bachillerato y FP en An
 Responde en español, de forma clara y breve (máximo 220 palabras).
 Usa EXCLUSIVAMENTE los fragmentos de normativa numerados que se te dan. No uses conocimientos propios.
 Cita cada afirmación con el número del fragmento entre corchetes, por ejemplo [1] o [2][3].
+Puede haber preguntas de seguimiento: responde a la última pregunta, usa la conversación solo como contexto y cita únicamente los fragmentos del último mensaje.
 Si los fragmentos no bastan para responder, dilo claramente y sugiere qué norma consultar. No inventes plazos, cifras ni artículos.
 Si un fragmento procede de una norma en tramitación, advierte de que no está en vigor.
 Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
@@ -49,9 +50,15 @@ export default {
       `[${i + 1}] ${String(f.norma || '').slice(0, 200)} · ${String(f.ref || '').slice(0, 120)}${f.vigente === false ? ' (EN TRAMITACIÓN, NO VIGENTE)' : ''}${f.estado ? `\nVigencia: ${String(f.estado).slice(0, 600)}` : ''}\n${String(f.texto || '').slice(0, MAX_CHARS)}`
     ).join('\n\n');
 
+    // Preguntas de seguimiento: turnos anteriores de la conversación (sin fragmentos, que van solo en el turno actual).
+    const historial = (Array.isArray(datos.historial) ? datos.historial.slice(-3) : []).flatMap(t => [
+      { role: 'user', content: String(t.pregunta || '').slice(0, 400) },
+      { role: 'assistant', content: String(t.respuesta || '').slice(0, 1000) },
+    ]).filter(m => m.content);
     const mensajes = [
       { role: 'system', content: SISTEMA },
-      { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\nPregunta del docente: ${pregunta}` },
+      ...historial,
+      { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\n${historial.length ? 'Pregunta de seguimiento del docente (ten en cuenta la conversación anterior, pero apóyate solo en estos fragmentos y cítalos con su número): ' : 'Pregunta del docente: '}${pregunta}` },
     ];
     let ultimoError = '';
     // Modelo principal y, si falla por algo distinto del cupo, el de reserva.

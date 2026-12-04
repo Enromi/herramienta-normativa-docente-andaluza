@@ -237,10 +237,19 @@ function buscaArticulos(ts, q = ULTQ) {
     // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
     .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
 }
-function buscaPuntos(ts) {
-  const rs = ts.map(raiz), out = [];
-  D.filter(pasa).forEach(n => n.puntos.forEach((p, i) => { const b = N(p.texto + " " + p.art); let h = 0; rs.forEach(t => { if (b.includes(t)) h++; }); if (h) out.push({ n, p, i, s: h / rs.length }); }));
-  return out.sort((a, b) => b.s - a.s).slice(0, 4);
+// Puntos clave: cada palabra pesa según lo rara que es en el corpus («acoso» pesa mucho más que «procedimiento»),
+// y solo se muestran los que cubren al menos la mitad del peso de la pregunta.
+function buscaPuntos(ts, q = ULTQ) {
+  const gs = grupos(q).filter(g => g.some(t => claves(t).length)); if (!gs.length) return [];
+  const Nn = A.length || 1;
+  const peso = gs.map(g => Math.max(...g.flatMap(t => claves(t).map(k => Math.log(1 + Nn / (IDX.get(k).length + 1)))), .1));
+  const total = peso.reduce((x, y) => x + y, 0), out = [];
+  D.filter(pasa).forEach(n => n.puntos.forEach((p, i) => {
+    const b = N(p.texto + " " + p.art + " " + p.temas.join(" "));
+    const sc = gs.reduce((acc, g, gi) => acc + (g.some(t => b.includes(t)) ? peso[gi] : 0), 0) / total;
+    if (sc >= .5) out.push({ n, p, i, s: sc });
+  }));
+  return out.sort((x, y) => y.s - x.s).slice(0, 4);
 }
 function hl(text, ts) {
   if (!ts.length) return E(text);
@@ -314,7 +323,7 @@ function filtrosHtml() {
   return `<div class="filters">${seg("amb", ["Todos", "Estatal", "Andalucía"], "Ámbito")}${seg("eta", ["Todas", "ESO", "Bachillerato", "FP"], "Etapa")}</div>`;
 }
 
-let ULT = null, ULTQ = "";
+let ULT = null, ULTQ = "", CITAS = {};
 // Respuesta rápida sin IA: las frases literales de los mejores artículos que más términos de la pregunta contienen.
 function respuestaRapida(ar, ts) {
   const rs = [...new Set(ts.map(raiz))];
@@ -336,13 +345,15 @@ async function vBuscar(q) {
   $("#q").value = q;
   if (!A.length) { $("#main").innerHTML = `<p class="empty">Buscando en el texto de las normas…</p>`; await articulos(); }
   ULTQ = q;
-  const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts) : [];
+  const ts = terms(q), ar = ts.length ? buscaArticulos(ts, q) : [], pu = ts.length ? buscaPuntos(ts, q) : [];
   ULT = { q, ar, pu, ts };
   const normasRel = [...new Set([...ar.map(h => h.a.n), ...pu.map(h => h.n.id)])].slice(0, 6).map(porId);
   const rr = respuestaRapida(ar, ts);
+  CITAS = {}; CONV = null;
+  rr.forEach((x, i) => { CITAS["r-" + i] = { norma: porId(x.h.a.n).corto, ref: x.h.a.r + (x.h.a.t ? ". " + x.h.a.t : ""), url: `#/norma/${x.h.a.n}/${x.h.a.s}`, k: { tipo: "art", n: x.h.a.n, r: x.h.a.r } }; });
   const caja = window.ASISTENTE_URL && (ar.length || pu.length)
     ? `<div class="ia" id="ia" aria-live="polite"><h3>Respuesta del asistente</h3><p class="nota">Redactando una respuesta con los artículos encontrados…</p></div>`
-    : rr.length ? `<div class="ia rapida"><h3>Lo que dice la norma</h3><ul>${rr.map(x => `<li><p>«${hl(x.f, ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a>${marcaArt(x.h.a)}</li>`).join("")}</ul><p class="nota">Frases literales elegidas automáticamente. Lee el artículo completo antes de aplicarlo.</p></div>` : "";
+    : rr.length ? `<div class="ia rapida"><h3>Lo que dice la norma</h3><ul>${rr.map(x => `<li><p>«${hl(x.f, ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}" data-cita="r-${rr.indexOf(x)}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a>${marcaArt(x.h.a)}</li>`).join("")}</ul><p class="nota">Frases literales elegidas automáticamente. Lee el artículo completo antes de aplicarlo.</p></div>` : "";
   const vacio = `<div class="empty"><p>No encuentro artículos para «${E(q)}».</p><p>Prueba con palabras de la norma (por ejemplo «promoción», «titulación», «conductas contrarias», «reclamación») o con una de estas preguntas:</p><div class="chips">${EJEMPLOS.map(e => `<a class="chip" href="${buscarHref(e)}">${E(e)}</a>`).join("")}</div>${A.length ? "" : `<p class="warn">El texto de los artículos aún no está cargado en esta versión de la web. Vuelve a intentarlo en unos minutos.</p>`}</div>`;
   return `<p class="crumbs"><a href="#/">Inicio</a> › Búsqueda</p><h1>${E(q)}</h1>${filtrosHtml()}
   <div class="layout"><section>
@@ -442,8 +453,16 @@ async function ruta() {
 function pintaFavs() { const c = $("#nfav"); c.hidden = !favs.length; c.textContent = favs.length; }
 
 // ---------- Eventos ----------
+document.addEventListener("submit", e => {
+  if (e.target.id !== "seguir") return;
+  e.preventDefault(); const v = $("#q2").value; if (v.trim()) seguimiento(v);
+});
 $("#f").addEventListener("submit", e => { e.preventDefault(); const q = $("#q").value.trim(); if (q) location.hash = buscarHref(q); });
 document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cita]");
+  if (c && CITAS[c.dataset.cita] && !e.ctrlKey && !e.metaKey) { e.preventDefault(); abrePanel(CITAS[c.dataset.cita], +c.dataset.cita.split("-")[1] + 1, c); return; }
+  const re = e.target.closest("[data-reintentar]"); if (re && CONV) { pideTurno(+re.dataset.reintentar); return; }
+  if (e.target.closest("[data-cerrar]") || e.target.id === "velo") { cierraPanel(); return; }
   const f = e.target.closest("[data-filtro] button");
   if (f) { filtro[f.closest("[data-filtro]").dataset.filtro] = f.dataset.v; ruta(); return; }
   const b = e.target.closest("[data-act]");
@@ -458,7 +477,6 @@ document.addEventListener("click", e => {
     }
     return;
   }
-  if (e.target.id === "iareintentar") pregunta(true);
   const t = e.target.closest(".toc a");
   if (t && location.hash.endsWith("/" + t.dataset.s)) { e.preventDefault(); ruta(); }
 });
@@ -469,7 +487,32 @@ document.addEventListener("input", e => {
   }
   if (e.target.dataset.nota !== undefined) { favs[+e.target.dataset.nota].nota = e.target.value; store.set("nd-favs", favs); }
 });
-window.addEventListener("hashchange", ruta);
+window.addEventListener("hashchange", () => { cierraPanel(true); ruta(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cierraPanel(); });
+
+// Panel lateral con el artículo citado: se lee sin perder la respuesta y se cierra con la X, con Esc o tocando fuera.
+let PANEL_ORIGEN = null;
+function abrePanel(f, num, origen) {
+  PANEL_ORIGEN = origen;
+  const n = porId(f.k.n);
+  let cuerpo = "";
+  if (f.k.tipo === "art") {
+    const a = A.find(x => x.n === f.k.n && x.r === f.k.r);
+    cuerpo = a ? `<div class="tags">${tags(n)}${marcaArt(a)}</div>${estadoArt(a, ULT?.ts || [])}<p class="txt">${hl(a.x, ULT?.ts || [])}</p>${accionesArt(n, a)}<p><a class="btn" href="#/norma/${n.id}/${a.s}">Abrir en la norma completa</a></p>` : `<p>${E(f.texto)}</p>`;
+  } else {
+    const p = n.puntos[f.k.i];
+    cuerpo = `<p class="txt">${E(p.texto)}</p><p class="nota">Punto clave: resumen orientativo de la norma.</p><p><a class="btn" href="#/norma/${n.id}">Abrir la norma</a></p>`;
+  }
+  const el = $("#panel");
+  el.innerHTML = `<div class="phead"><span class="pnum">[${num}]</span><div><b>${E(f.ref)}</b><small>${E(n.corto)}</small></div><button class="btn" type="button" data-cerrar aria-label="Cerrar y volver a la respuesta">✕ Volver a la respuesta</button></div><div class="pbody">${cuerpo}</div>`;
+  el.hidden = false; $("#velo").hidden = false; document.body.classList.add("con-panel");
+  el.querySelector("[data-cerrar]").focus();
+}
+function cierraPanel(sinFoco) {
+  const el = $("#panel"); if (!el || el.hidden) return;
+  el.hidden = true; $("#velo").hidden = true; document.body.classList.remove("con-panel");
+  if (!sinFoco && PANEL_ORIGEN && document.contains(PANEL_ORIGEN)) PANEL_ORIGEN.focus();
+}
 
 // Asistente IA: envía la pregunta y los fragmentos encontrados; la respuesta cita [n].
 // Cada fragmento lleva su estado de vigencia para que la respuesta use la redacción vigente y avise de los cambios.
@@ -485,29 +528,70 @@ function textoParaIA(a) {
   const nuevos = pendientes(a).filter(m => m.nuevo);
   return nuevos.length ? nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n") + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${a.x}` : a.x;
 }
-async function pregunta(forzar) {
-  const box = $("#ia"); if (!box || !ULT) return;
-  const q = ULT.q;
-  const fr = [...ULT.ar.map(h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion" }; }), ...ULT.pu.map(h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion" }))].slice(0, 8);
-  const pinta = txt => {
-    const html = E(txt).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => { const f = fr[+k - 1]; return f ? `<a class="cita" href="${E(f.url)}" title="${E(f.norma + " · " + f.ref)}">[${k}]</a>` : m; }).replace(/\n+/g, "<br>");
-    box.innerHTML = `<h3>Respuesta del asistente</h3><p>${html}</p><details><summary>Artículos usados (${fr.length})</summary><ol>${fr.map(f => `<li><a href="${E(f.url)}">${E(f.norma)} · ${E(f.ref)}</a> · <a href="${E(f.oficial)}" target="_blank" rel="noopener">diario oficial</a></li>`).join("")}</ol></details><p class="nota">Redactada por IA solo con los artículos de abajo. Puede contener errores: comprueba siempre los artículos citados.</p>`;
-  };
-  const clave = "nd-ia:" + N(q);
-  let guardada = null; try { guardada = sessionStorage.getItem(clave); } catch {}
-  if (guardada && !forzar) return pinta(guardada);
-  box.innerHTML = `<h3>Respuesta del asistente</h3><p class="nota">Redactando una respuesta con los artículos encontrados…</p>`;
-  try {
-    const r = await fetch(window.ASISTENTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta: q, fragmentos: fr.map(({ oficial, ...f }) => f) }) });
-    const j = await r.json().catch(() => ({})); if (!r.ok || !j.respuesta) throw new Error(j.error || "El asistente no está disponible ahora mismo.");
-    if (!ULT || ULT.q !== q) return;
-    try { sessionStorage.setItem(clave, j.respuesta); } catch {}
-    pinta(j.respuesta);
-  } catch (e) {
-    if (!ULT || ULT.q !== q) return;
-    const rr = respuestaRapida(ULT.ar, ULT.ts);
-    box.innerHTML = `<h3>Lo que dice la norma</h3><p class="warn">${E(e.message)} <button class="btn" id="iareintentar" type="button">Reintentar</button></p>${rr.length ? `<ul>${rr.map(x => `<li><p>«${hl(x.f, ULT.ts)}»</p><a href="#/norma/${x.h.a.n}/${x.h.a.s}">${E(x.h.a.r)} · ${E(porId(x.h.a.n).corto)}</a></li>`).join("")}</ul>` : ""}`;
+// Conversación con el asistente: la primera pregunta usa los artículos de la búsqueda; las de seguimiento
+// buscan de nuevo (pregunta nueva + contexto de la anterior), conservan los artículos citados y envían el historial.
+let CONV = null;
+const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion", k: { tipo: "art", n: n.id, r: h.a.r } }; };
+const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion", k: { tipo: "punto", n: h.n.id, i: h.i } });
+const claveFrag = f => JSON.stringify(f.k);
+function formatea(txt, ti, fr) {
+  const linea = l => E(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => fr[+k - 1] ? `<a class="cita" href="${E(fr[+k - 1].url)}" data-cita="${ti}-${+k - 1}" title="${E(fr[+k - 1].norma + " · " + fr[+k - 1].ref)}">[${k}]</a>` : m);
+  let html = "", lista = false;
+  for (const l of txt.split(/\n+/).map(x => x.trim()).filter(Boolean)) {
+    const v = l.match(/^[*\-•]\s+(.*)$/);
+    if (v && !lista) { html += "<ul class=\"resp\">"; lista = true; }
+    if (!v && lista) { html += "</ul>"; lista = false; }
+    html += v ? `<li>${linea(v[1])}</li>` : `<p>${linea(l)}</p>`;
   }
+  return html + (lista ? "</ul>" : "");
+}
+function pintaConv() {
+  const box = $("#ia"); if (!box || !CONV) return;
+  CITAS = {};
+  const ult = CONV.turnos.length - 1;
+  box.innerHTML = `<h3>Respuesta del asistente</h3>` + CONV.turnos.map((t, ti) => {
+    t.fr.forEach((f, i) => { CITAS[`${ti}-${i}`] = f; });
+    const usados = `<ol>${t.fr.map((f, i) => `<li><a href="${E(f.url)}" data-cita="${ti}-${i}">${E(f.norma)} · ${E(f.ref)}</a></li>`).join("")}</ol>`;
+    return `<div class="turno">${ti ? `<p class="preg"><span>Tu pregunta</span>${E(t.q)}</p>` : ""}
+      ${t.cargando ? `<p class="nota">Redactando una respuesta con los artículos encontrados…</p>` : t.error ? `<p class="warn">${E(t.error)} <button class="btn" type="button" data-reintentar="${ti}">Reintentar</button></p>` : formatea(t.resp, ti, t.fr)}
+      ${t.cargando || t.error ? "" : ti === ult ? `<div class="usados"><h4>Artículos usados (${t.fr.length})</h4>${usados}</div>` : `<details class="usados"><summary>Artículos usados (${t.fr.length})</summary>${usados}</details>`}</div>`;
+  }).join("") + (CONV.turnos[ult].cargando ? "" : `<form class="seguir" id="seguir"><label for="q2">¿Quieres aclarar algo o preguntar más sobre esto?</label><div><input id="q2" class="field" type="text" autocomplete="off" placeholder="Por ejemplo: ¿y si el alumno tiene adaptaciones?" maxlength="300"><button class="btn pri" type="submit">Preguntar</button></div></form>`) + `<p class="nota">Redactada por IA solo con los artículos citados. Puede contener errores: pulsa cada cita para comprobarla.</p>`;
+  try { sessionStorage.setItem("nd-conv:" + N(CONV.q), JSON.stringify({ ...CONV, turnos: CONV.turnos.filter(t => t.resp) })); } catch {}
+}
+async function pideTurno(ti) {
+  const t = CONV.turnos[ti], conv = CONV;
+  t.cargando = true; t.error = null; pintaConv();
+  // Historial: preguntas y respuestas anteriores, sin las citas numeradas (los números cambian en cada turno).
+  const historial = conv.turnos.slice(0, ti).filter(x => x.resp).slice(-3).map(x => ({ pregunta: x.q, respuesta: x.resp.replace(/\s*\[\d+\]/g, "").slice(0, 900) }));
+  try {
+    const r = await fetch(window.ASISTENTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta: t.q, historial, fragmentos: t.fr.map(({ oficial, k, url, ...f }) => f) }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.respuesta) throw new Error(j.error || "El asistente no está disponible ahora mismo.");
+    t.resp = j.respuesta;
+  } catch (e) { t.error = e.message; }
+  t.cargando = false;
+  if (CONV === conv) { pintaConv(); if (ti) document.querySelectorAll("#ia .turno")[ti]?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+}
+function pregunta() {
+  if (!$("#ia") || !ULT) return;
+  let guardada = null; try { guardada = JSON.parse(sessionStorage.getItem("nd-conv:" + N(ULT.q))); } catch {}
+  if (guardada?.turnos?.length) { CONV = guardada; return pintaConv(); }
+  CONV = { q: ULT.q, turnos: [{ q: ULT.q, fr: [...ULT.ar.map(fragArt), ...ULT.pu.map(fragPunto)].slice(0, 8) }] };
+  pideTurno(0);
+}
+function seguimiento(q2) {
+  if (!CONV || !q2.trim()) return;
+  const previa = CONV.turnos[CONV.turnos.length - 1];
+  const ctx = `${q2} ${CONV.q}`;
+  // La etapa de la pregunta inicial (ESO, Bachillerato, FP) se mantiene en las de seguimiento.
+  const etapa = (N(CONV.q).match(/\b(eso|secundaria|bachillerato|fp|formacion profesional)\b/) || [""])[0];
+  const q2e = `${q2} ${etapa}`.trim();
+  const nuevos = buscaArticulos(terms(q2e), q2e).slice(0, 4), conCtx = buscaArticulos(terms(ctx), ctx).slice(0, 4);
+  // Se conservan los artículos que la respuesta anterior citó, para poder aclarar sobre ellos.
+  const citados = previa.resp ? [...new Set([...previa.resp.matchAll(/\[(\d+)\]/g)].map(m => +m[1] - 1))].map(i => previa.fr[i]).filter(Boolean) : previa.fr.slice(0, 3);
+  const vistos = new Set(), fr = [];
+  for (const f of [...citados.slice(0, 4), ...nuevos.map(fragArt), ...conCtx.map(fragArt)]) { const c = claveFrag(f); if (!vistos.has(c) && fr.length < 8) { vistos.add(c); fr.push(f); } }
+  CONV.turnos.push({ q: q2.trim(), fr });
+  pideTurno(CONV.turnos.length - 1);
 }
 
 // ---------- Arranque ----------

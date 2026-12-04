@@ -105,11 +105,14 @@ function compruebaTitulo(texto, n) {
 
 async function bojaPdf(n) {
   for (const url of n.fuente.candidatos) {
-    const r = await get(url, { accept: 'application/pdf' });
-    if (!r) continue;
-    const texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer())));
+    let texto;
+    try {
+      const r = await get(url, { accept: 'application/pdf', intentos: 2 });
+      if (!r) continue;
+      texto = quitaRuidoBoja(pdfATexto(Buffer.from(await r.arrayBuffer()), { columnas: !!n.fuente.columnas }));
+    } catch { continue; } // candidato inexistente o que no es un PDF
     if (!compruebaTitulo(texto, n)) continue;
-    const articulos = troceaArticulos(texto).map(a => ({ ...a, url }));
+    const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos }).map(a => ({ ...a, url }));
     return { actualizado: null, consolidado: false, fuente_url: url, articulos };
   }
   throw new Error(`Ningún PDF candidato contiene «${n.fuente.debe_contener}»`);
@@ -125,7 +128,7 @@ async function bojaHtml(n) {
   raiz.find('p,div,h1,h2,h3,h4,li').each((_, e) => { $(e).append('\n'); });
   const texto = raiz.text();
   if (!compruebaTitulo(texto, n)) throw new Error(`La página no contiene «${n.fuente.debe_contener}»`);
-  const articulos = troceaArticulos(texto).map(a => ({ ...a, url: n.fuente.url }));
+  const articulos = troceaArticulos(texto, { anexos: !!n.fuente.anexos }).map(a => ({ ...a, url: n.fuente.url }));
   return { actualizado: null, consolidado: false, fuente_url: n.fuente.url, articulos };
 }
 

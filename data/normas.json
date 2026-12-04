@@ -911,8 +911,17 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2010/169/d1.pdf",
+    "https://www.juntadeandalucia.es/boja/2010/169/d2.pdf",
+    "https://www.juntadeandalucia.es/boja/2010/169/d3.pdf",
+    "https://www.juntadeandalucia.es/boja/2010/169/d4.pdf",
+    "https://www.juntadeandalucia.es/boja/2010/169/d5.pdf",
+    "https://www.juntadeandalucia.es/boja/2010/169/d6.pdf"
+   ],
+   "debe_contener": "Orden de 20 de agosto de 2010",
+   "columnas": true
   }
  },
  {
@@ -961,8 +970,24 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2011/132/d1.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d2.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d3.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d4.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d5.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d6.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d7.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d8.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d9.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d10.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d11.pdf",
+    "https://www.juntadeandalucia.es/boja/2011/132/d12.pdf"
+   ],
+   "debe_contener": "Orden de 20 de junio de 2011",
+   "anexos": true,
+   "columnas": true
   }
  },
  {
@@ -994,8 +1019,23 @@
    }
   ],
   "fuente": {
-   "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "tipo": "boja_pdf",
+   "candidatos": [
+    "https://www.juntadeandalucia.es/boja/2009/139/d1.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d2.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d3.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d4.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d5.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d6.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d7.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d8.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d9.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d10.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d11.pdf",
+    "https://www.juntadeandalucia.es/boja/2009/139/d12.pdf"
+   ],
+   "debe_contener": "Decreto 301/2009",
+   "columnas": true
   }
  },
  {
@@ -1028,7 +1068,7 @@
   ],
   "fuente": {
    "tipo": "pendiente",
-   "nota": "Falta la URL exacta de la disposición en el BOJA"
+   "nota": "Falta la URL exacta del PDF en el BOJA núm. 170 de 2013"
   }
  },
  {

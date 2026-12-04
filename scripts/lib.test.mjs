@@ -48,3 +48,12 @@ test('reconoce normas del catálogo citadas en el título de otra disposición',
   assert.deepEqual(citaCatalogo('Decreto 32/2010, sobre otra materia', p), []);
   assert.deepEqual(citaCatalogo('Resolución de 9 de abril de 2026, sobre evaluación de asesores, según lo dispuesto en el Decreto 327/2010, por el que se regula el desarrollo', p), []);
 });
+
+test('con anexos: true, cada anexo es una sección (protocolos)', () => {
+  const t = `Artículo 1. Objeto.\nTexto uno.\nArtículo 2. Protocolos.\nSe aplican los protocolos.\nANEXO I\nProtocolo de actuación en supuestos de acoso escolar\nPaso 1. Identificación.\nArtículo 3 de otra norma citada.\nANEXO II\nProtocolo de maltrato infantil\nPaso 1.`;
+  assert.deepEqual(troceaArticulos(t).map(x => x.ref), ['Artículo 1', 'Artículo 2']);
+  const a = troceaArticulos(t, { anexos: true });
+  assert.deepEqual(a.map(x => x.ref), ['Artículo 1', 'Artículo 2', 'Anexo I', 'Anexo II']);
+  assert.equal(a[2].titulo, 'Protocolo de actuación en supuestos de acoso escolar');
+  assert.match(a[2].texto, /Paso 1/);
+});
