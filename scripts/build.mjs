@@ -66,7 +66,18 @@ if (existsSync('data/fp/titulos.json')) {
     conRd.add(r.id);
     writeFileSync(`site/data/fp/rd/${f}`, JSON.stringify({ id: r.id, titulo: r.titulo, url: r.url, modulos: r.modulos }));
   }
-  const fp = titulos.map(t => ({ ...t, rd_texto: conRd.has(t.rd_boe) }));
+  // Qué real decreto de 2024 (adaptación a la Ley 3/2022) modifica cada título: el artículo primero de cada uno
+  // enumera los reales decretos de título a los que se aplica.
+  const listas = ['rd497-2024', 'rd498-2024', 'rd499-2024', 'rd500-2024'].filter(id => existsSync(`data/textos/${id}.json`))
+    .map(id => [id, JSON.parse(readFileSync(`data/textos/${id}.json`, 'utf8')).articulos[0].texto]);
+  const delGrado = { 'ce-medio': 'rd497-2024', 'ce-superior': 'rd497-2024', basico: 'rd498-2024', medio: 'rd499-2024', superior: 'rd500-2024' };
+  const numeros = t => [...new Set(t.normativa.filter(n => n.tipo === 'rd').map(n => n.texto.match(/Real Decreto\s+(\d+\/\d{4})/i)?.[1]).filter(Boolean))];
+  const fp = titulos.map(t => {
+    const ns = numeros(t);
+    const modifica = listas.filter(([id]) => id === delGrado[t.grado]).filter(([, txt]) => ns.some(n => new RegExp(`Real Decreto ${n.replace('/', '\\/')}\\b`).test(txt))).map(([id]) => id);
+    return { ...t, rd_texto: conRd.has(t.rd_boe), rd_2024: modifica };
+  });
+  console.log(`Títulos de FP con su real decreto de adaptación de 2024 identificado: ${fp.filter(t => t.rd_2024.length).length} de ${fp.length}`);
   writeFileSync('site/data/fp.json', JSON.stringify(fp));
   console.log(`${fp.length} títulos de FP, ${conRd.size} reales decretos con currículo descargado`);
 }
