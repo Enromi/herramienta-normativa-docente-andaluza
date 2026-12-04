@@ -1,0 +1,65 @@
+// Asistente de normativa docente.
+// Recibe una pregunta y los artículos que ha encontrado el buscador de la web,
+// y redacta una respuesta en lenguaje natural usando SOLO esos artículos, citándolos.
+const SISTEMA = `Eres un asistente para docentes de ESO, Bachillerato y FP en Andalucía.
+Responde en español, de forma clara y breve (máximo 180 palabras).
+Usa EXCLUSIVAMENTE los fragmentos de normativa numerados que se te dan. No uses conocimientos propios.
+Cita cada afirmación con el número del fragmento entre corchetes, por ejemplo [1] o [2][3].
+Si los fragmentos no bastan para responder, dilo claramente y sugiere qué norma consultar. No inventes plazos, cifras ni artículos.
+Si un fragmento procede de una norma en tramitación, advierte de que no está en vigor.`;
+
+const MAX_FRAG = 8, MAX_CHARS = 1800;
+
+function cors(origen, permitido) {
+  const ok = origen && (origen === permitido || origen.startsWith('http://localhost'));
+  return {
+    'Access-Control-Allow-Origin': ok ? origen : permitido,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin',
+  };
+}
+const json = (obj, status, h) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...h } });
+
+export default {
+  async fetch(req, env) {
+    const h = cors(req.headers.get('Origin'), env.ORIGEN);
+    if (req.method === 'OPTIONS') return new Response(null, { headers: h });
+    if (req.method !== 'POST') return json({ error: 'Usa POST' }, 405, h);
+
+    const ip = req.headers.get('CF-Connecting-IP') || 'anon';
+    if (env.LIMITE) {
+      const { success } = await env.LIMITE.limit({ key: ip });
+      if (!success) return json({ error: 'Demasiadas preguntas seguidas. Espera un minuto.' }, 429, h);
+    }
+
+    let datos;
+    try { datos = await req.json(); } catch { return json({ error: 'Petición no válida' }, 400, h); }
+    const pregunta = String(datos.pregunta || '').slice(0, 400).trim();
+    const frags = Array.isArray(datos.fragmentos) ? datos.fragmentos.slice(0, MAX_FRAG) : [];
+    if (!pregunta || !frags.length) return json({ error: 'Faltan la pregunta o los fragmentos' }, 400, h);
+
+    const contexto = frags.map((f, i) =>
+      `[${i + 1}] ${String(f.norma || '').slice(0, 200)} · ${String(f.ref || '').slice(0, 120)}${f.vigente === false ? ' (EN TRAMITACIÓN, NO VIGENTE)' : ''}\n${String(f.texto || '').slice(0, MAX_CHARS)}`
+    ).join('\n\n');
+
+    try {
+      const r = await env.AI.run(env.MODELO, {
+        messages: [
+          { role: 'system', content: SISTEMA },
+          { role: 'user', content: `Fragmentos de normativa:\n\n${contexto}\n\nPregunta del docente: ${pregunta}` },
+        ],
+        max_tokens: 450,
+        temperature: 0.2,
+      });
+      const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
+      return json({ respuesta: texto.trim() }, 200, h);
+    } catch (e) {
+      const msg = String(e && e.message || e);
+      if (/4006|neurons|quota|limit/i.test(msg)) {
+        return json({ error: 'Se ha agotado el cupo gratuito de hoy del asistente. El buscador sigue funcionando; el cupo se renueva cada noche a la 1:00 (2:00 en horario de verano).' }, 503, h);
+      }
+      return json({ error: 'El asistente no está disponible ahora mismo.' }, 502, h);
+    }
+  },
+};

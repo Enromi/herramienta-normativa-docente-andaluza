@@ -1,0 +1,27 @@
+name: Comprobaciones
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, actualizacion-semanal]
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: npm ci
+      - run: npm test
+      - name: Descarga de prueba de todas las normas
+        run: npm run textos
+      - name: Informe de calidad de los textos
+        if: always()
+        run: node scripts/resumen.mjs
+      - run: npm run build
+      - name: Resumen
+        run: cat site/data/version.json
