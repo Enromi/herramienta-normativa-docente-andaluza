@@ -1,0 +1,128 @@
+
+> textos
+> node scripts/fetch_textos.mjs
+
+✓ loe: 249 artículos
+✓ rd217: 46 artículos
+✓ rd243: 47 artículos
+✓ lo3-2022: 142 artículos
+✓ rd659: 272 artículos
+✓ lopivi: 95 artículos
+✓ ley39: 155 artículos
+· proy-ratios: sin fuente descargable (ninguna)
+✓ lea: 205 artículos
+✓ d102: 40 artículos
+  o-eso: Artículo 7 según Orden de 31 de agosto de 2026: 293 caracteres de nueva redacción
+  o-eso: Artículo 14 según Orden de 31 de agosto de 2026: 756 caracteres de nueva redacción
+  o-eso: Artículo 18 según Orden de 31 de agosto de 2026: 630 caracteres de nueva redacción
+  o-eso: Artículo 19 según Orden de 31 de agosto de 2026: 838 caracteres de nueva redacción
+  o-eso: Artículo 26 según Orden de 31 de agosto de 2026: 710 caracteres de nueva redacción
+  o-eso: Artículo 33 según Orden de 31 de agosto de 2026: 840 caracteres de nueva redacción
+  o-eso: Artículo 47 según Orden de 31 de agosto de 2026: 651 caracteres de nueva redacción
+✓ o-eso: 72 artículos (cambios)
+✓ d103: 38 artículos
+  o-bach: Artículo 8 según Orden de 31 de agosto de 2026: 1630 caracteres de nueva redacción
+  o-bach: Artículo 16 según Orden de 31 de agosto de 2026: 985 caracteres de nueva redacción
+  o-bach: Artículo 20 según Orden de 31 de agosto de 2026: 253 caracteres de nueva redacción
+  o-bach: Artículo 34 según Orden de 31 de agosto de 2026: 239 caracteres de nueva redacción
+  o-bach: Artículo 39 según Orden de 31 de agosto de 2026: 650 caracteres de nueva redacción
+✓ o-bach: 62 artículos (cambios)
+✓ o-btoa: 38 artículos
+✓ d147: 53 artículos
+✓ o-fp-eval: 57 artículos
+  d327: Artículo 22 según Decreto 483/2026, de 31 de agosto: 373 caracteres de nueva redacción
+  d327: Artículo 23 según Decreto 483/2026, de 31 de agosto: 2390 caracteres de nueva redacción
+  d327: Artículo 28 según Decreto 483/2026, de 31 de agosto: 421 caracteres de nueva redacción
+  d327: Artículo 29 según Decreto 483/2026, de 31 de agosto: 3039 caracteres de nueva redacción
+  d327: Artículo 56 según Decreto 483/2026, de 31 de agosto: 292 caracteres de nueva redacción
+  d327: Artículo 58 según Decreto 483/2026, de 31 de agosto: 718 caracteres de nueva redacción
+  d327: Artículo 59 según Decreto 483/2026, de 31 de agosto: 1179 caracteres de nueva redacción
+  d327: Artículo 68 según Decreto 483/2026, de 31 de agosto: 176 caracteres de nueva redacción
+  d327: Artículo 72 según Decreto 483/2026, de 31 de agosto: 658 caracteres de nueva redacción
+  d327: Artículo 82 según Decreto 483/2026, de 31 de agosto: 1925 caracteres de nueva redacción
+  d327: Artículo 84 según Decreto 483/2026, de 31 de agosto: no se encontró la nueva redacción
+  d327: Artículo 88 según Decreto 483/2026, de 31 de agosto: 1496 caracteres de nueva redacción
+  d327: Artículo 89 según Decreto 483/2026, de 31 de agosto: 2746 caracteres de nueva redacción
+  d327: Artículo 91 según Decreto 483/2026, de 31 de agosto: 1835 caracteres de nueva redacción
+  d327: Artículo 94 según Decreto 483/2026, de 31 de agosto: 157 caracteres de nueva redacción
+  d327: Artículo 38 según Decreto 483/2026, de 31 de agosto: no se encontró la nueva redacción
+✓ d327: 116 artículos
+  o-funcionamiento: Artículo 6 según Orden de 31 de agosto de 2026: 1501 caracteres de nueva redacción
+  o-funcionamiento: Artículo 9 según Orden de 31 de agosto de 2026: 742 caracteres de nueva redacción
+  o-funcionamiento: Artículo 13 según Orden de 31 de agosto de 2026: 6542 caracteres de nueva redacción
+  o-funcionamiento: Artículo 15 según Orden de 31 de agosto de 2026: 8304 caracteres de nueva redacción
+✓ o-funcionamiento: 25 artículos (cambios)
+  o-convivencia: Artículo 14 según Orden de 28 de abril de 2015: 1052 caracteres de nueva redacción
+  o-convivencia: Anexo I según Orden de 31 de agosto de 2026: no se encontró la nueva redacción
+  o-convivencia: Anexo III según Orden de 31 de agosto de 2026: no se encontró la nueva redacción
+  o-convivencia: Anexo IV según Orden de 31 de agosto de 2026: no se encontró la nueva redacción
+✓ o-convivencia: 33 artículos (cambios)
+  d301: Artículo 8 según Decreto 483/2026, de 31 de agosto: 1862 caracteres de nueva redacción
+  d301: Artículo 9 según Decreto 483/2026, de 31 de agosto: 3496 caracteres de nueva redacción
+✓ d301: 24 artículos
+  d93: Artículo 26 según Decreto 483/2026, de 31 de agosto: 313 caracteres de nueva redacción
+  d93: Artículo 45 según Decreto 483/2026, de 31 de agosto: 929 caracteres de nueva redacción
+✓ d93: 83 artículos
+  d21-2020: Artículo 43 según Decreto 483/2026, de 31 de agosto: 219 caracteres de nueva redacción
+✓ d21-2020: 69 artículos
+  o-admision: Artículo 4 según Orden de 11 de enero de 2026: 1468 caracteres de nueva redacción
+  o-admision: Artículo 26 según Orden de 31 de agosto de 2026: no se encontró la nueva redacción
+  o-admision: Artículo 27 según Orden de 31 de agosto de 2026: 1092 caracteres de nueva redacción
+✓ o-admision: 45 artículos (cambios)
+✓ trebep: 135 artículos
+✓ ley53-1984: 43 artículos (cambios)
+✓ rd1364-2010: 33 artículos (cambios)
+✓ inst-moviles: 8 artículos
+✓ inst-neae: 61 artículos
+✓ o-simplificacion-2026: 45 artículos (cambios)
+  rd497-2024: Disposición adicional quinta según Real Decreto 565/2024, de 18 de junio: no se encontró la nueva redacción
+✓ rd497-2024: 18 artículos
+✓ rd498-2024: 20 artículos
+  rd499-2024: Artículo séptimo según Real Decreto 565/2024, de 18 de junio: no se encontró la nueva redacción
+✓ rd499-2024: 16 artículos
+✓ rd500-2024: 21 artículos
+✓ rd278-2023: 25 artículos
+✓ rd127-2014: 38 artículos
+✓ rd1085-2020: 24 artículos
+✓ rd1558-2005: 24 artículos
+✓ rd534-2024: 63 artículos
+✓ rd1834-2008: 28 artículos
+✓ rd286-2023: 19 artículos
+✓ rd276-2007: 79 artículos
+✓ rd800-2022: 19 artículos
+✓ rd132-2010: 40 artículos
+✓ lomloe: 25 artículos
+✓ lode: 78 artículos
+✓ lo1-1996: 81 artículos
+✓ lopdgdd: 144 artículos
+✓ ley40: 219 artículos
+✓ rd732-1995: 64 artículos
+✓ lo3-2007: 131 artículos
+✓ rdl1-2013: 137 artículos
+✓ ley4-2023: 109 artículos
+✓ ley3-2021-and: 13 artículos
+✓ ley4-2021-and: 170 artículos
+✓ ley5-2023-and: 244 artículos
+✓ ley12-2007-and: 103 artículos
+✓ d483-2026: 28 artículos
+  d152-2020: Artículo 15 según Decreto 483/2026, de 31 de agosto: 1665 caracteres de nueva redacción
+  d152-2020: Artículo 16 según Decreto 483/2026, de 31 de agosto: 925 caracteres de nueva redacción
+  d152-2020: Artículo 13 según Decreto 103/2026, de 17 de junio: 256 caracteres de nueva redacción
+✓ d152-2020: 30 artículos (cambios)
+✓ o-bilingue: 30 artículos
+✓ o-espa: 33 artículos
+✓ o-prueba-geso: 20 artículos
+✓ o-prueba-bach: 20 artículos
+✓ o-fp-admision: 89 artículos
+✓ o-fp-empresa: 38 artículos
+✓ o-fp-modular: 80 artículos
+✓ d147-2002: 42 artículos
+✓ o-evalpsico-2002: 8 artículos
+✓ d167-2003: 48 artículos
+✓ d103-2026: 29 artículos (cambios)
+  d227-2011: Artículo 4 según Decreto 483/2026, de 31 de agosto: 339 caracteres de nueva redacción
+  d227-2011: Artículo 8 según Decreto 483/2026, de 31 de agosto: 482 caracteres de nueva redacción
+  d227-2011: Artículo 9 según Decreto 483/2026, de 31 de agosto: 1016 caracteres de nueva redacción
+  d227-2011: Artículo 11 según Decreto 483/2026, de 31 de agosto: 207 caracteres de nueva redacción
+✓ d227-2011: 26 artículos
+✓ ley31-1995: 79 artículos
