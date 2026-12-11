@@ -1,0 +1,1080 @@
+{
+ "fecha": "2026-12-11 09:32",
+ "modo": "código del worker de esta rama + Workers AI (@cf/google/gemma-4-26b-a4b-it)",
+ "resultados": [
+  {
+   "id": "materias-tecnologia",
+   "tema": "Currículo",
+   "q": "¿Qué materias de ESO y Bachillerato están relacionadas con la Tecnología?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 6. Organización de cuarto curso de Educación Secundaria Obligatoria",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 5. Organización curricular de los tres primeros cursos de Educación",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 6. Organización curricular del primer curso de Bachillerato",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 7. Organización curricular del segundo curso de Bachillerato",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 10. Ordenación del cuarto curso",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 9. Ordenación de los tres primeros cursos",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 10. Ordenación del primer curso",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 11. Ordenación del segundo curso",
+    "RD 243/2022 (Bachillerato) · Artículo 11. Materias específicas de la modalidad de Ciencias y Tecnología",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Disposición adicional séptima. Asignación de materias optativas propias de la Comunidad"
+   ],
+   "busqueda": [],
+   "respuesta": "Las materias relacionadas con la Tecnología en ESO y Bachillerato son:\n\n**Educación Secundaria Obligatoria (ESO)**\n- Tecnología y Digitalización (1.º a 3.º curso, carácter común) [2][6].\n- Tecnología (4.º curso, carácter de materia a elegir entre tres) [1][5].\n\n**Bachillerato**\n- Tecnología e Ingeniería I (1.º curso, modalidad de Ciencias y Tecnología, carácter de materia de modalidad) [3][7][9].\n- Tecnología e Ingeniería II (2.º curso, modalidad de Ciencias y Tecnología, carácter de materia de modalidad) [4][8][9].\n- Tecnologías de la Información y la Comunicación I (1.º curso, carácter de materia optativa propia de la Comunidad) [3].\n- Tecnologías de la Información y la Comunicación II (2.º curso, carácter de materia optativa propia de la Comunidad) [4].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "comunes-2bach",
+   "tema": "Currículo",
+   "q": "¿Qué materias comunes hay en 2º de Bachillerato?",
+   "fragmentos": [
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 7. Organización curricular del segundo curso de Bachillerato",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 5. Ordenación del segundo curso de Bachillerato para personas adultas",
+    "RD 243/2022 (Bachillerato) · Artículo 9. Materias comunes",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 11. Ordenación del segundo curso",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Disposición adicional cuarta. Simultaneidad de estudios",
+    "Orden 21/01/2026 (prueba título Bachiller, mayores de 20) · Artículo 4. Estructura y contenidos de las pruebas",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 4. Ordenación del primer curso de Bachillerato para personas adultas",
+    "RD 534/2024 (acceso a la universidad, PAU) · Artículo 11. Características generales de la prueba",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 6. Organización curricular del primer curso de Bachillerato",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 17. Obtención del título de Bachiller desde otras enseñanzas"
+   ],
+   "busqueda": [],
+   "respuesta": "Las materias comunes a todas las modalidades de segundo curso de Bachillerato son las siguientes:\n\n- Historia de España [3][4]\n- Historia de la Filosofía [3][4]\n- Lengua Castellana y Literatura II [3][4]\n- Lengua Castellana y Literatura II y, si la hubiere, Lengua Cooficial y Literatura II [3]\n- Lengua Extranjera II [3][4]\n\nPara el caso específico del **Bachillerato para personas adultas**, las materias comunes dentro del bloque establecido en el Decreto 103/2023 son:\n- Historia de España [2]\n- Historia de la Filosofía [2]\n- Lengua Castellana y Literatura II [2]\n- Primera Lengua Extranjera II [2]",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "optativas-1eso",
+   "tema": "Currículo",
+   "q": "¿Qué materias optativas propias de Andalucía se pueden cursar en 1º de ESO?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 42. Distribución horaria semanal de los programas de diversificación",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 9. Ordenación de los tres primeros cursos",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 10. Ordenación del cuarto curso",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 5. Organización curricular de los tres primeros cursos de Educación",
+    "RD 217/2022 (ESO) · Artículo 8. Organización de los tres primeros cursos",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 6. Organización de cuarto curso de Educación Secundaria Obligatoria",
+    "Decreto 102/2023 (ESO Andalucía) · Disposición adicional tercera. Asignación de materias optativas propias de la",
+    "RD 217/2022 (ESO) · Artículo 9. Organización del cuarto curso",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 4. Ordenación del primer curso de Bachillerato para personas adultas",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 6. Organización curricular del primer curso de Bachillerato"
+   ],
+   "busqueda": [],
+   "respuesta": "En el primer curso de la etapa de Educación Secundaria Obligatoria (ESO), la oferta de materias optativas propias de la Comunidad Andaluza depende de si el alumnado cursa el programa ordinario o el de diversificación curricular:\n\n**En el programa ordinario:**\n- El alumnado cursará una materia optativa propia de la Comunidad Andaluza o un proyecto interdisciplinar [2][4][5].\n- Las materias posibles son las que establezca por orden la Consejería competente en materia de educación [2][5].\n- Se podrán ofertar otras materias autorizadas por la Administración educativa [4].\n\n**En el programa de diversificación curricular (1.º curso):**\nEl alumnado elegirá dos materias entre las siguientes [1]:\n- Cultura Clásica\n- Computación y Robótica\n- Cultura del Flamenco\n- Oratoria y Debate\n- Proyecto interdisciplinar\n- Filosofía y Argumentación\n- Iniciación a la Actividad Emprendedora y Empresarial\n- Segunda Lengua Extranjera\n- Otras materias autorizadas por la Administración educativa [1].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "modalidad-ciencias-1bach",
+   "tema": "Currículo",
+   "q": "¿Qué materias de modalidad se eligen en 1º de Bachillerato de Ciencias y Tecnología?",
+   "fragmentos": [
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 6. Organización curricular del primer curso de Bachillerato",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 7. Organización curricular del segundo curso de Bachillerato",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 10. Ordenación del primer curso",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 11. Ordenación del segundo curso",
+    "RD 243/2022 (Bachillerato) · Artículo 11. Materias específicas de la modalidad de Ciencias y Tecnología",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Disposición adicional séptima. Asignación de materias optativas propias de la Comunidad",
+    "RD 243/2022 (Bachillerato) · Artículo 13. Materias específicas de la modalidad de Humanidades y Ciencias Sociales",
+    "LOE (con LOMLOE) · Artículo 24. Organización de los cursos primero a tercero de educación secundaria obligatoria",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 5. Ordenación del segundo curso de Bachillerato para personas adultas",
+    "LOMLOE (LO 3/2020, disposiciones propias) · Disposición adicional primera. Centros autorizados para impartir la modalidad de ciencias y tecnología en bachillerato"
+   ],
+   "busqueda": [],
+   "respuesta": "En el primer curso de Bachillerato de la modalidad de Ciencias y Tecnología, el alumnado debe cursar Matemáticas I y otras dos materias de modalidad que elegirá de entre las siguientes:\n\n- Biología, Geología y Ciencias Ambientales [1][3][5]\n- Dibujo Técnico I [5]\n- Física y Química [5]\n- Tecnología e Ingeniería I [1][3][5]",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "minimo-optativa",
+   "tema": "Currículo",
+   "q": "¿Cuántos alumnos tienen que pedir una optativa en ESO para que se imparta?",
+   "fragmentos": [
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 10. Ordenación del cuarto curso",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 5. Organización curricular de los tres primeros cursos de Educación",
+    "Orden 30/05/2023 (ESO Andalucía) · Disposición adicional sexta. Ordenación y horario de las enseñanzas impartidas en",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 4. Ordenación del primer curso de Bachillerato para personas adultas",
+    "Decreto 21/2020 (admisión) · Artículo 20. Prioridad en la admisión del alumnado",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 5. Ordenación del segundo curso de Bachillerato para personas adultas",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 8. Modificación de la Orden de 30 de mayo de 2023, por la que se desarrolla",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 7. Cambio de modalidad o de vía en Bachillerato",
+    "Orden 11/02/2026 (oferta modular FP) · Artículo 33. Proyecto intermodular y módulo optativo de los grados D",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 9. Cambio de modalidad o de vía en Bachillerato"
+   ],
+   "busqueda": [],
+   "respuesta": "Para la impartición de materias optativas en la Educación Secundaria Obligatoria (ESO), se establecen los siguientes criterios según el número de solicitudes:\n\n- En el segundo curso, las materias optativas de la Comunidad Andaluza se impartirán siempre que el número de alumnos y alumnas que las soliciten no sea inferior a quince [2].\n- No obstante, los centros docentes podrán impartir dichas materias a un número inferior de alumnos y alumnas cuando esta circunstancia no suponga incremento de la plantilla del profesorado del centro [2].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "promocion-eso",
+   "tema": "Promoción y titulación",
+   "q": "¿Con cuántas materias suspensas se promociona en ESO?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 18. Promoción del alumnado",
+    "RD 217/2022 (ESO) · Artículo 16. Promoción",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 14. Promoción",
+    "LEA (Ley de Educación de Andalucía) · Artículo 57. Alumnado con materias pendientes",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 33. Programas de refuerzo del aprendizaje",
+    "LOE (con LOMLOE) · Artículo 36. Evaluación y promoción",
+    "LOE (con LOMLOE) · Artículo 28. Evaluación y promoción",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 46. Ámbitos y materias no superadas",
+    "RD 243/2022 (Bachillerato) · Artículo 21. Promoción",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 15. Promoción"
+   ],
+   "busqueda": [],
+   "respuesta": "En la Educación Secundaria Obligatoria (ESO), el alumnado promocionará bajo las siguientes condiciones:\n\n- Promocionarán quienes hayan superado todas las materias o ámbitos cursados [2][3][7].\n- Promocionarán quienes tengan evaluación negativa en una o dos materias [2][3][7].\n- El equipo docente podrá decidir la promoción de alumnos con más materias no superadas cuando considere que estas no les impiden seguir con éxito el curso siguiente, se estimen expectativas favorables de recuperación y la promoción beneficie su evolución académica [2][3][7].\n\nEn el caso de la ESO en Andalucía, las decisiones sobre la promoción se adoptan de forma colegiada por el equipo docente, con el asesoramiento, en su caso, del departamento de orientación [1][3]. En caso de no existir consenso, las decisiones se tomarán por mayoría simple [1].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 28. Evaluación y promoción sin nombrar la norma que lo cambia (Ley Orgánica 3/2020, de 29 de diciembre)",
+    "cita Orden 30/05/2023 (ESO Andalucía) · Artículo 18. Promoción del alumnado sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "promocion-bach",
+   "tema": "Promoción y titulación",
+   "q": "¿Cuántas materias suspensas se permiten para pasar de 1º a 2º de Bachillerato?",
+   "fragmentos": [
+    "RD 243/2022 (Bachillerato) · Artículo 21. Promoción",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 15. Promoción",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Disposición adicional novena. Transición entre planes de estudios como consecuencia",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Disposición adicional segunda. Obtención de nuevas modalidades de Bachillerato",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 8. Continuidad entre materias",
+    "RD 243/2022 (Bachillerato) · Disposición adicional cuarta. Obtención de nuevas modalidades de Bachillerato",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 10. Continuidad entre materias",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 16. Evaluación final ordinaria",
+    "LOE (con LOMLOE) · Artículo 36. Evaluación y promoción",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 17. Evaluación final extraordinaria"
+   ],
+   "busqueda": [],
+   "respuesta": "Para promocionar de primero a segundo de Bachillerato, se permite tener evaluación negativa en un máximo de dos materias [1][2][9].\n\nEn todo caso, el alumnado deberá matricularse en segundo curso de las materias no superadas de primero, las cuales tendrán la consideración de materias pendientes [1][2][9].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 36. Evaluación y promoción sin nombrar la norma que lo cambia (Ley Orgánica 3/2020, de 29 de diciembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "repetir",
+   "tema": "Promoción y titulación",
+   "q": "¿Cuántas veces se puede repetir curso en la enseñanza obligatoria?",
+   "fragmentos": [
+    "RD 217/2022 (ESO) · Artículo 16. Promoción",
+    "LOE (con LOMLOE) · Artículo 28. Evaluación y promoción",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 14. Promoción",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 18. Promoción del alumnado",
+    "LEA (Ley de Educación de Andalucía) · Artículo 61. Coordinación entre centros de educación secundaria obligatoria y centros de educación posobligatoria",
+    "Orden 30/04/2025 (Bachillerato adultos) · Disposición final primera. Modificación de la Orden de 25 de mayo de 2012, por la que",
+    "RD 217/2022 (ESO) · Artículo 17. Título de Graduado en Educación Secundaria Obligatoria",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 2. La etapa de Bachillerato en el marco del Sistema Educativo",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 15. Título de Graduado en Educación Secundaria Obligatoria",
+    "Decreto 21/2020 (admisión) · Artículo 2. Principios generales"
+   ],
+   "busqueda": [],
+   "respuesta": "En la enseñanza obligatoria, la permanencia en el mismo curso se considera una medida de carácter excepcional y se tomará tras haber agotado las medidas ordinarias de refuerzo y apoyo (o de atención a la diversidad y diferencias individuales) para solventar las dificultades de aprendizaje [1][2][3].\n\nRespecto al número de veces, la normativa establece lo siguiente:\n\n- El alumno o la alumna podrá permanecer en el mismo curso una sola vez y dos veces como máximo a lo largo de la enseñanza obligatoria [1][2][3][4].\n- De forma excepcional, se podrá permanecer un año más en el cuarto curso, aunque se haya agotado el máximo de permanencia, siempre que el equipo docente considere que esta medida favorece la adquisición de las competencias clave establecidas para la etapa [1][2][3]. En este caso, se podrá prolongar un año el límite de edad [1][2][3].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 28. Evaluación y promoción sin nombrar la norma que lo cambia (Ley Orgánica 3/2020, de 29 de diciembre)",
+    "cita Orden 30/05/2023 (ESO Andalucía) · Artículo 18. Promoción del alumnado sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "titulo-bach-una",
+   "tema": "Promoción y titulación",
+   "q": "¿Qué requisitos hay para obtener el título de Bachiller con una materia suspensa?",
+   "fragmentos": [
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 17. Obtención del título de Bachiller desde otras enseñanzas",
+    "RD 243/2022 (Bachillerato) · Artículo 23. Obtención del título de Bachiller desde otras enseñanzas",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 21. Obtención del título desde otras enseñanzas",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 21. Obtención del título desde otras enseñanzas",
+    "RD 243/2022 (Bachillerato) · Artículo 22. Título de Bachiller",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 16. Título de Bachiller",
+    "LOE (con LOMLOE) · Artículo 37. Título de Bachiller",
+    "Orden 30/04/2025 (Bachillerato adultos) · Disposición adicional primera. Otra vía de obtención de título",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 20. Título de Bachiller",
+    "RD 243/2022 (Bachillerato) · Disposición adicional cuarta. Obtención de nuevas modalidades de Bachillerato"
+   ],
+   "busqueda": [],
+   "respuesta": "Para obtener el título de Bachiller habiendo superado todas las materias salvo una, el equipo docente podrá decidir su obtención de forma excepcional siempre que se cumplan las siguientes condiciones:\n\n- Que el equipo docente considere que el alumno o alumna ha alcanzado los objetivos y competencias vinculados a ese título [5][6][7].\n- Que no se haya producido una inasistencia continuada y no justificada por parte del alumno o alumna en la materia [5][6][7].\n- Que el alumno o alumna se haya presentado a las pruebas y realizado las actividades necesarias para su evaluación, incluidas las de la convocatoria extraordinaria [5][6].\n- Que la media aritmética de las calificaciones obtenidas en todas las materias de la etapa sea igual o superior a cinco. En este caso, para el cálculo de la calificación final de la etapa, se considerará la nota numérica obtenida en la materia no superada [5][6][9].\n\nLas decisiones sobre la obtención del título serán adoptadas de forma colegiada por el equipo docente, con el asesoramiento, en su caso, del departamento de orientación. En caso de que no exista consenso, las decisiones se tomarán por mayoría simple [9].\n\nActualizaciones: El artículo 20 de la Orden 30/05/2023 fue modificado por la Orden de 31 de agosto de 2026 (vigente desde el 01/09/2026) respecto a la toma de decisiones del equipo docente [9].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 37. Título de Bachiller sin nombrar la norma que lo cambia (Ley 1/2024, de 7 de junio)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "titulo-eso-quien",
+   "tema": "Promoción y titulación",
+   "q": "¿Quién decide si un alumno obtiene el título de Graduado en ESO?",
+   "fragmentos": [
+    "RD 217/2022 (ESO) · Artículo 17. Título de Graduado en Educación Secundaria Obligatoria",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 55. Obtención del título de Graduado en Educación Secundaria Obligatoria",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 19. Titulación",
+    "RD 217/2022 (ESO) · Artículo 24. Programas de diversificación curricular",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 15. Título de Graduado en Educación Secundaria Obligatoria",
+    "RD 217/2022 (ESO) · Disposición adicional tercera. Educación de Personas Adultas",
+    "LOE (con LOMLOE) · Artículo 44. Títulos y convalidaciones",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 37. Organización general y finalidad de los programas de diversificación",
+    "LOE (con LOMLOE) · Artículo 52. Requisitos de acceso",
+    "LOE (con LOMLOE) · Artículo 27. Programas de diversificación curricular"
+   ],
+   "busqueda": [],
+   "respuesta": "Las decisiones sobre la obtención del título de Graduado en Educación Secundaria Obligatoria se adoptan de la siguiente manera:\n\n- De forma colegiada por el profesorado del alumno o la alumna [1].\n- De forma colegiada por el equipo docente, con el asesoramiento, en su caso, del departamento de orientación [3].\n- De forma colegiada por el equipo docente del alumnado [5].\n\nEn caso de que no exista consenso, las decisiones se tomarán por mayoría simple [3].\n\nLas administraciones educativas podrán establecer criterios para orientar la toma de decisiones de los equipos docentes con relación al grado de adquisición de las competencias clave establecidas en el Perfil de salida y en cuanto al logro de los objetivos de la etapa, siempre que dichos criterios no impliquen la fijación del número ni la tipología de las materias no superadas [1][5].\n\nEn el caso de la Educación de Personas Adultas, el equipo docente podrá proponer para la expedición del título a aquellas personas que, aun no habiendo superado alguno de los ámbitos, se considere que han conseguido globalmente los objetivos generales de la formación básica [6].",
+   "fallos": [
+    "cita Orden 30/05/2023 (ESO Andalucía) · Artículo 19. Titulación sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "anios-bach",
+   "tema": "Promoción y titulación",
+   "q": "¿Cuántos años como máximo se puede permanecer en Bachillerato en régimen ordinario?",
+   "fragmentos": [
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 19. Promoción del alumnado",
+    "RD 243/2022 (Bachillerato) · Artículo 15. Organización del Bachillerato en tres años académicos",
+    "RD 243/2022 (Bachillerato) · Artículo 5. Principios generales",
+    "Decreto 147/2002 (alumnado con necesidades educativas especiales) · Artículo 21. Duración de la enseñanza básica para el alumnado con discapacidad",
+    "RD 127/2014 (FP Básica, títulos básicos) · Artículo 6. Duración de los ciclos formativos de la Formación Profesional Básica",
+    "Decreto 103/2023 (Bachillerato Andalucía) · Artículo 2. La etapa de Bachillerato en el marco del Sistema Educativo",
+    "TREBEP (permisos del personal público) · Artículo 67. Jubilación",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 157. Excedencia voluntaria incentivada",
+    "RD 659/2023 (Sistema de FP) · Artículo 86. Duración",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 120. Prolongación de la permanencia en la situación de servicio activo"
+   ],
+   "busqueda": [],
+   "respuesta": "El alumnado podrá permanecer cursando Bachillerato en régimen ordinario durante un máximo de cuatro años [3][6].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "evaluacion-inicial",
+   "tema": "Evaluación",
+   "q": "¿Cuándo se realiza la evaluación inicial en ESO?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 12. Evaluación inicial",
+    "Orden 30/04/2025 (ESO para personas adultas) · Artículo 10. Evaluación inicial",
+    "Orden 30/04/2025 (ESO para personas adultas) · Artículo 24. Valoración inicial de conocimientos y experiencias adquiridas",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 59. Programa de actuación",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 29. Formación permanente del profesorado",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 14. Evaluación inicial",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 13. Evaluación inicial",
+    "Ley 31/1995 (prevención de riesgos laborales) · Artículo 16. Plan de prevención de riesgos laborales, evaluación de los riesgos y planificación de la actividad preventiva",
+    "Decreto 93/2013 (formación del profesorado) · Artículo 52. Programa de formación inicial",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 8. Materia Lingüística de carácter transversal"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo de la modalidad de la etapa de ESO, los plazos y procedimientos son los siguientes:\n\n**ESO (Andalucía)**\n- Durante los primeros días del curso, el equipo docente realizará una evaluación inicial para valorar el nivel de desarrollo de las competencias específicas de las materias [1].\n- Antes del 15 de octubre se convocará una sesión de coordinación docente para analizar y compartir las conclusiones de dicha evaluación [1].\n\n**ESO para personas adultas**\n- En el momento de la incorporación del alumnado a la actividad lectiva, el equipo docente realizará una evaluación inicial para valorar el nivel de desarrollo de las competencias específicas de los ámbitos [2].\n- A lo largo del mes de octubre se convocará una sesión de coordinación del equipo docente para analizar y compartir las conclusiones de esta evaluación [2].\n- Para personas sin requisitos académicos que soliciten matrícula por primera vez, se efectuará un proceso de valoración inicial (que incluye madurez personal, aprendizajes no formales e informales, una prueba general y básica, y criterios de valoración de certificaciones y experiencia laboral) para facilitar la adscripción al nivel correspondiente [3].\n- Si el profesorado estima que un alumno puede continuar con éxito en el nivel II, propondrá una prueba de evaluación específica [2].",
+   "fallos": [
+    "falta «primer mes|comienzo|inicio»"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "consejo-orientador",
+   "tema": "Evaluación",
+   "q": "¿Qué es el consejo orientador y cuándo se entrega?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 26. Consejo orientador",
+    "RD 217/2022 (ESO) · Artículo 18. Tutoría y orientación",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 26. La acción tutorial y orientación",
+    "RD 127/2014 (FP Básica, títulos básicos) · Disposición final tercera. Implantación de los ciclos de Formación Profesional Básica",
+    "LOE (con LOMLOE) · Artículo 28. Evaluación y promoción",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 2.3.3. Procedimiento de solicitud de evaluación psicopedagógica",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 7. Modificación de la Orden de 30 de mayo de 2023, por la que se desarrolla",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 3.4.6. Información del contenido del informe de evaluación psicopedagógica",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 19. Acreditación de disponer del Consejo Orientador",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 13. Evaluación continua"
+   ],
+   "busqueda": [],
+   "respuesta": "El consejo orientador tiene por objeto que todo el alumnado encuentre una opción adecuada para su futuro formativo, de manera que pueda garantizarse el desarrollo de su aprendizaje permanente [1].\n\nEn cuanto a su entrega, la normativa establece los siguientes momentos:\n\n**En la Educación Secundaria Obligatoria (ESO):**\n- Según la Orden de 31 de agosto de 2026 (que modifica la Orden 30/05/2023), se entregará al finalizar segundo, tercero y cuarto curso a los padres, madres o personas que ejerzan la tutela legal [1][7].\n- El RD 217/2022 establece que se entregará al finalizar el segundo curso a los padres, madres, tutores o tutoras legales [2], y al finalizar la etapa o la escolarización obligatoria, el alumnado recibirá un consejo orientador individualizado [2].\n- El RD 217/2022 y la LOE (en redacción de la LOMLOE) también mencionan la entrega al finalizar el segundo curso [5].\n- Existe la posibilidad de emitir un nuevo consejo orientador con la única finalidad de proponer la incorporación a un Ciclo Formativo de Grado Básico al finalizar el tercer curso (o excepcionalmente segundo curso según la Orden 30/05/2023) [1][2][3].\n\nActualizaciones: La Orden de 31 de agosto de 2026 modifica la Orden 30/05/2023, cambiando la periodicidad de entrega de \"cada curso\" a \"segundo, tercero y cuarto\" de ESO [1][7].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 28. Evaluación y promoción sin nombrar la norma que lo cambia (Ley Orgánica 3/2020, de 29 de diciembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "reclamacion-notas",
+   "tema": "Evaluación",
+   "q": "¿Cómo se reclama una calificación final en ESO?",
+   "fragmentos": [
+    "Orden 21/01/2026 (prueba título ESO, mayores de 18) · Artículo 15. Procedimiento de reclamación",
+    "Orden 30/04/2025 (ESO para personas adultas) · Artículo 22. Procedimiento de reclamación",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 29. Procedimiento de reclamación",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 13",
+    "Orden 21/01/2026 (prueba título Bachiller, mayores de 20) · Artículo 15. Procedimiento de reclamación",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Artículo 24. Procedimiento de revisión y reclamación de las calificaciones",
+    "RD 534/2024 (acceso a la universidad, PAU) · Artículo 35. Calificación de la prueba de acceso para personas mayores de 45 años",
+    "RD 534/2024 (acceso a la universidad, PAU) · Artículo 20. Revisión de las calificaciones",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 10. Modificación de la Orden de 14 de octubre de 2010, por la que se",
+    "Orden 30/04/2025 (Bachillerato adultos) · Artículo 26. Procedimiento de reclamación"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo del tipo de alumnado y la normativa aplicable, el procedimiento para reclamar una calificación final en ESO es el siguiente:\n\n**Para personas adultas (Orden 30/04/2025):**\nSi tras la revisión en el centro persiste el desacuerdo con la calificación final de curso en un ámbito o con la decisión de promoción o titulación, el procedimiento es:\n- La reclamación debe formularse por escrito y presentarse ante la dirección del centro docente [2].\n- El plazo es de dos días hábiles a partir de la comunicación del centro [2].\n- La dirección del centro remitirá el expediente a la Delegación Territorial en un plazo no superior a tres días hábiles, incorporando los informes del centro [2].\n- Las Comisiones Técnicas Provinciales de Reclamaciones analizarán el expediente y emitirán un informe [2].\n- Dichos informes se elevarán al Delegado o Delegada Territorial en un plazo no superior a quince días hábiles desde la constitución de la Comisión [2].\n- La resolución de la persona titular de la Delegación Territorial pondrá fin a la vía administrativa [2].\n\n**Para el alumnado de ESO en Andalucía (Orden 30/05/2023):**\nSi tras la revisión en el centro persiste el desacuerdo con la calificación final de curso en una materia, o con la decisión de promoción o titulación:\n- La reclamación debe formularse por escrito y presentarse a la dirección del centro [3].\n- El plazo es de dos días hábiles a partir de la comunicación del centro [3].\n- La dirección remitirá el expediente a la Delegación Territorial en un plazo no superior a tres días hábiles [3].\n- Las Comisiones Técnicas Provinciales de Reclamaciones analizarán el expediente y emitirán un informe [3].\n- Los informes se elevarán al Delegado o Delegada Territorial en un plazo no superior a quince días hábiles desde la constitución de la Comisión [3].\n- La resolución de la persona titular de la Delegación Territorial pondrá fin a la vía administrativa [3].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "prescripcion-contrarias",
+   "tema": "Convivencia",
+   "q": "¿Cuándo prescriben las conductas contrarias a las normas de convivencia?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 34. Conductas contrarias a las normas de convivencia y plazo de prescripción",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 49",
+    "Decreto 327/2010 (ROC de IES) · Artículo 36. Órganos competentes para imponer las correcciones de las conductas contrarias a las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 37. Conductas gravemente perjudiciales para la convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 33. Ámbitos de las conductas a corregir",
+    "LEA (Ley de Educación de Andalucía) · Artículo 127. El proyecto educativo",
+    "Decreto 327/2010 (ROC de IES) · Artículo 32. Gradación de las correcciones y de las medidas disciplinarias",
+    "Decreto 327/2010 (ROC de IES) · Artículo 35. Correcciones de las conductas contrarias a las normas de convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 52",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 41"
+   ],
+   "busqueda": [],
+   "respuesta": "El plazo de prescripción de las conductas varía según su naturaleza y la normativa aplicada:\n\n**Conductas contrarias a las normas de convivencia (Art. 34 ROC):**\n- Prescriben en treinta días naturales contados desde la fecha de su comisión, excluyendo los periodos vacacionales del calendario escolar de la provincia [1].\n- Según el RD 732/1995, estas conductas prescriben en el plazo de un mes contado desde la fecha de su comisión [2].\n\n**Conductas gravemente perjudiciales para la convivencia (Art. 37 ROC):**\n- Prescriben a los sesenta días naturales contados desde la fecha de su comisión, excluyendo los periodos vacacionales del calendario escolar de la provincia [4].\n\n**Correcciones impuestas:**\n- Las correcciones impuestas como consecuencia de las conductas contrarias a las normas de convivencia prescriben a la finalización del curso escolar [2].",
+   "fallos": [
+    "contiene «sesenta dias»"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "prescripcion-graves",
+   "tema": "Convivencia",
+   "q": "¿Cuándo prescriben las conductas gravemente perjudiciales para la convivencia?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 37. Conductas gravemente perjudiciales para la convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por las conductas gravemente perjudiciales para la convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 53",
+    "Decreto 327/2010 (ROC de IES) · Artículo 36. Órganos competentes para imponer las correcciones de las conductas contrarias a las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 32. Gradación de las correcciones y de las medidas disciplinarias",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 12. Registro de incidencias en materia de convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 52",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 51",
+    "Decreto 327/2010 (ROC de IES) · Artículo 39. Órgano competente para imponer las medidas disciplinarias de las conductas gravemente perjudiciales para las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 42. Inicio del expediente"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo de la normativa aplicada, los plazos de prescripción son los siguientes:\n\n- Según el Decreto 327/2010 (ROC de IES), las conductas gravemente perjudiciales para la convivencia en el instituto prescribirán a los sesenta días naturales contados a partir de la fecha de su comisión, excluyendo los periodos vacacionales establecidos en el correspondiente calendario escolar de la provincia [1].\n- Según el RD 732/1995 (norma supletoria), las conductas gravemente perjudiciales para la convivencia en el centro prescribirán en el plazo de cuatro meses, contados a partir de la fecha de su comisión [3]. Asimismo, las correcciones impuestas como consecuencia de estas conductas prescribirán a la finalización del curso escolar [3].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "suspension-contrarias",
+   "tema": "Convivencia",
+   "q": "¿Cuántos días de suspensión del derecho de asistencia al centro se pueden imponer por una conducta contraria?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 35. Correcciones de las conductas contrarias a las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por las conductas gravemente perjudiciales para la convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 48",
+    "Decreto 327/2010 (ROC de IES) · Artículo 40. Procedimiento general",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 53",
+    "Decreto 327/2010 (ROC de IES) · Artículo 34. Conductas contrarias a las normas de convivencia y plazo de prescripción",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 54",
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo VII. MODELO DE ACUERDO PARA ATENCIÓN DE ALUMNADO AFECTADO POR MEDIDAS DISCIPLINARIAS DE SUSPENSIÓN",
+    "Decreto 327/2010 (ROC de IES) · Artículo 45. Medidas provisionales",
+    "Orden 20/06/2011 (convivencia y protocolos) · Disposición adicional primera. Acuerdos para la atención"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo de la gravedad de la conducta y la normativa aplicada, los plazos de suspensión del derecho de asistencia al centro son los siguientes:\n\n**Por conductas contrarias a las normas de convivencia (ROC de IES):**\n- Excepcionalmente, un período máximo de tres días lectivos [1].\n\n**Por conductas gravemente perjudiciales para la convivencia (ROC de IES):**\n- Un periodo superior a tres días lectivos e inferior a un mes [2].\n\n**Según RD 732/1995 (norma supletoria):**\n- Por conductas contrarias a las normas de convivencia: un plazo máximo de tres días lectivos [3].\n- Por conductas enumeradas en el artículo 48: un período superior a tres días lectivos e inferior a un mes [5].\n\n**Medidas provisionales:**\n- El director o directora podrá adoptar la suspensión del derecho de asistencia al centro durante un período superior a tres días lectivos e inferior a un mes [9].\n- Según el RD 732/1995, el director podrá adoptar la suspensión por un período que no será superior a cinco días [7].",
+   "fallos": [
+    "cita Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por  sin nombrar la norma que lo cambia (Decreto 483/2026, de 31 de agosto, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "suspension-graves",
+   "tema": "Convivencia",
+   "q": "¿Cuánto puede durar la suspensión del derecho de asistencia al instituto por una conducta gravemente perjudicial?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por las conductas gravemente perjudiciales para la convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 53",
+    "Decreto 327/2010 (ROC de IES) · Artículo 37. Conductas gravemente perjudiciales para la convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 12. Derechos de las familias",
+    "Decreto 327/2010 (ROC de IES) · Artículo 35. Correcciones de las conductas contrarias a las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 42. Inicio del expediente",
+    "Decreto 327/2010 (ROC de IES) · Artículo 32. Gradación de las correcciones y de las medidas disciplinarias",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 12. Registro de incidencias en materia de convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 52",
+    "Decreto 327/2010 (ROC de IES) · Artículo 36. Órganos competentes para imponer las correcciones de las conductas contrarias a las normas de convivencia"
+   ],
+   "busqueda": [],
+   "respuesta": "Por una conducta gravemente perjudicial para la convivencia, la suspensión del derecho de asistencia al instituto puede durar:\n\n- Un periodo superior a tres días lectivos e inferior a un mes [1].\n\nAsimismo, el director o directora podrá levantar dicha suspensión antes de que se agote el plazo previsto, siempre que se constate un cambio positivo en la actitud del alumno o alumna [1].",
+   "fallos": [
+    "cita Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por  sin nombrar la norma que lo cambia (Decreto 483/2026, de 31 de agosto, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "reclamar-correccion",
+   "tema": "Convivencia",
+   "q": "¿Qué plazo tienen las familias para reclamar contra una corrección impuesta a su hijo?",
+   "fragmentos": [
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 50",
+    "Decreto 327/2010 (ROC de IES) · Artículo 41. Reclamaciones",
+    "LOPDGDD (LO 3/2018, protección de datos) · Artículo 65. Admisión a trámite de las reclamaciones",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Artículo 30. Prescripción",
+    "LO 1/1996 (protección jurídica del menor) · Disposición final decimonovena",
+    "Decreto 327/2010 (ROC de IES) · Artículo 73. Potestad disciplinaria de la dirección",
+    "LOPDGDD (LO 3/2018, protección de datos) · Artículo 64. Forma de iniciación del procedimiento y duración",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 12. Registro de incidencias en materia de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 35. Correcciones de las conductas contrarias a las normas de convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 49"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo de la normativa aplicable, los plazos para que el alumno o sus padres/representantes legales presenten una reclamación son:\n\n- **Dos días lectivos**, contados desde la fecha de comunicación del acuerdo de corrección o medida disciplinaria, ante quien la impuso [2].\n- **Cuarenta y ocho horas**, contra las correcciones impuestas correspondientes a los párrafos g) y h) del artículo 48 del RD 732/1995, ante el Director provincial [1].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "acoso-protocolo",
+   "tema": "Convivencia",
+   "q": "¿Qué hay que hacer ante un posible caso de acoso escolar?",
+   "fragmentos": [
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 27. Modificación de la Orden de 20 de junio de 2011, por la que se adoptan",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 8. Atención a las diferencias individuales",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 14. Actuación e intervención ante conductas de",
+    "LOPIVI · Artículo 31. De la organización educativa",
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo I. PROTOCOLO DE ACTUACIÓN EN SUPUESTOS DE ACOSO",
+    "Ley 12/2007 (igualdad de género en Andalucía) · Artículo 30. Acoso sexual y acoso por razón de sexo",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 1. Objeto",
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo III. PROTOCOLO DE ACTUACIÓN ANTE CASOS DE VIOLENCIA",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 75. Actuaciones en el ámbito educativo",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 4.5.6. Plazos para la emisión de los dictámenes"
+   ],
+   "busqueda": [],
+   "respuesta": "Ante un posible caso de acoso escolar, se deben seguir las siguientes actuaciones:\n\n- **Información al Servicio Provincial de Inspección de Educación**: En todos los casos en que se estime que pueda existir una situación de acoso o ciberacoso escolar, se informará del inicio del protocolo de actuación a dicho servicio [1][5].\n- **Registro de actuaciones**: El director o directora registrará las actuaciones realizadas a través del módulo habilitado para ello en el Sistema de Información Séneca [1].\n- **Comunicación a las familias**: El tutor o tutora, o la persona o personas responsables de la orientación en el centro, previo conocimiento del equipo directivo, con la debida cautela y mediante entrevista, pondrán el caso en conocimiento de las familias o responsables legales del alumnado implicado, aportando información sobre la situación y las medidas adoptadas [5].\n- **Definición de medidas**: El equipo directivo, con el asesoramiento de la persona o personas responsables de la orientación educativa en el centro, definirá un conjunto de medidas y actuaciones para cada caso concreto [5]. Para ello, podrá contar, si lo considera necesario, con el asesoramiento del Gabinete Provincial de Asesoramiento sobre la Convivencia Escolar y de la inspección educativa [5].\n- **Archivo del protocolo**: Si se determina de manera clara e inequívoca que la situación de acoso o ciberacoso no existe, se procederá al archivo del protocolo y al cierre o suspensión según el caso, informando de ello a las familias afectadas [1].",
+   "fallos": [
+    "cita Orden 20/06/2011 (convivencia y protocolos) · Anexo I. PROTOCOLO DE ACTUACIÓN EN SUPUE sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "movil-recreo",
+   "tema": "Convivencia",
+   "q": "¿Se puede usar el móvil en el recreo?",
+   "fragmentos": [
+    "Instrucción 4/12/2023 (móviles) · Primero. Limitar el uso de teléfonos móviles durante la jornada escolar, entendida ésta como el",
+    "Instrucción 4/12/2023 (móviles) · Tercero. Entre las medidas correctoras podrá contemplarse retirar al alumnado los dispositivos",
+    "Decreto 327/2010 (ROC de IES) · Artículo 26. El reglamento de organización y funcionamiento",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Disposición final tercera. Entrada en vigor",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 18. Profesorado de guardia",
+    "LOE (con LOMLOE) · Disposición transitoria tercera. Movilidad de los funcionarios de los cuerpos docentes",
+    "TREBEP (permisos del personal público) · Artículo 83. Provisión de puestos y movilidad del personal laboral",
+    "Ley 5/2023 (función pública de Andalucía) · Disposición transitoria tercera. Movilidad interadministrativa",
+    "RDLeg 1/2013 (derechos de las personas con discapacidad) · Artículo 31. Subsidio de movilidad y compensación por gastos de transporte",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 58. Derecho al juego, descanso, esparcimiento y actividades recreativas, culturales y artísticas"
+   ],
+   "busqueda": [],
+   "respuesta": "Se debe limitar el uso de teléfonos móviles durante la jornada escolar, la cual incluye el tiempo de recreo [1].\n\nNo obstante, existen las siguientes excepciones y condiciones:\n\n- El uso puede estar permitido si está expresamente previsto en el proyecto educativo del centro para determinados momentos, siempre con fines exclusivamente didácticos y criterios pedagógicos debidamente justificados, considerando la edad, maduración y características psicoevolutivas del alumnado [1].\n- Se excluye de esta limitación al alumnado que lo requiera por circunstancias personales, las cuales deberán ser debidamente acreditadas ante la dirección del centro por sus representantes legales [1].\n\nAsimismo, el Reglamento de Organización y Funcionamiento del centro debe recoger las normas sobre la utilización de teléfonos móviles y otros aparatos electrónicos [3]. En cuanto a la vigilancia, el profesorado que realice funciones de guardia debe prestar especial atención y extremar la vigilancia durante los recreos [2].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "autoridad",
+   "tema": "Profesorado",
+   "q": "¿Tiene el profesorado la condición de autoridad pública en Andalucía?",
+   "fragmentos": [
+    "Ley 3/2021 (autoridad del profesorado, Andalucía) · Artículo 6. Reconocimiento de la condición de autoridad pública",
+    "Ley 5/2023 (función pública de Andalucía) · Disposición final tercera. Modificación de la Ley 2/1998, de 15 de junio, de Salud de Andalucía",
+    "Decreto 327/2010 (ROC de IES) · Artículo 10. Derechos del profesorado",
+    "Ley 3/2021 (autoridad del profesorado, Andalucía) · Artículo 1. Objeto y finalidad",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 116. Adquisición de la condición de personal funcionario de carrera",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 21. Régimen jurídico y retributivo del personal directivo público profesional",
+    "Ley 12/2007 (igualdad de género en Andalucía) · Artículo 50 ter. Cultura",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 18. Nombramiento y cese",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 38. Requisitos para centros privados no sostenidos con fondos públicos",
+    "TREBEP (permisos del personal público) · Artículo 62. Adquisición de la condición de funcionario de carrera"
+   ],
+   "busqueda": [],
+   "respuesta": "Sí, el profesorado de la Comunidad Autónoma de Andalucía tiene la condición de autoridad pública [1][4].\n\nDe acuerdo con la Ley 3/2021, esta condición se reconoce en el ejercicio de las funciones directivas, educativas, de orientación y disciplinarias que tengan atribuidas [1]. El objeto de esta ley es fomentar la consideración y el respeto que le son debidos por el ejercicio de sus funciones y competencias, con el fin de procurar un clima de convivencia y de respeto en la comunidad educativa [4].\n\nAsimismo, en los procedimientos de adopción de medidas correctoras, los hechos constatados por el profesorado tendrán valor probatorio y disfrutarán de presunción de veracidad *iuris tantum* (salvo prueba en contrario), conforme a lo establecido en el artículo 124.3 de la Ley Orgánica 2/2006, de 3 de mayo [1]. Para ello, el contenido de la declaración debe haber sido constatado directamente por el profesor o profesora y reflejar los hechos documentalmente, con claridad, precisión y la mayor objetividad posible [1].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "coordinador-bienestar",
+   "tema": "Protección del menor",
+   "q": "¿Qué funciones tiene el coordinador de bienestar y protección?",
+   "fragmentos": [
+    "LOPIVI · Artículo 35. Coordinador o Coordinadora de bienestar y protección",
+    "LOE (con LOMLOE) · Artículo 124. Normas de organización, funcionamiento y convivencia",
+    "RD 132/2010 (requisitos mínimos de centros) · Artículo 4 bis. Atención a la salud, protección y bienestar",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 80. Protección",
+    "LOPIVI · Artículo 53. Protocolos de actuación en los centros de protección de personas menores de edad",
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo II. PROTOCOLO DE ACTUACIÓN EN CASO DE MALTRATO",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 87. Situación de riesgo",
+    "RDLeg 1/2013 (derechos de las personas con discapacidad) · Artículo 7 ter. Promoción y protección reforzadas de los derechos de las mujeres y de las niñas y niños con discapacidad",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 68. Finalidad de la prevención",
+    "LO 1/1996 (protección jurídica del menor) · Artículo 21. Acogimiento residencial"
+   ],
+   "busqueda": [],
+   "respuesta": "Las funciones del Coordinador o Coordinadora de bienestar y protección son, al menos, las siguientes:\n\n- Promover planes de formación sobre prevención, detección precoz y protección de los niños, niñas y adolescentes, dirigidos al personal del centro y al alumnado [1]. Se priorizarán los planes para tutores y aquellos para que el alumnado adquiera habilidades para detectar y responder a situaciones de violencia [1]. Asimismo, en coordinación con las Asociaciones de Madres y Padres de Alumnos, deberá promover dicha formación entre progenitores y quienes ejerzan funciones de tutela, guarda o acogimiento [1].\n- Coordinar, de acuerdo con los protocolos aprobados por las administraciones educativas, los casos que requieran intervención de los servicios sociales competentes, informando a las autoridades correspondientes si se valora necesario, sin perjuicio del deber de comunicación en casos legalmente previstos [1].\n- Promover medidas que aseguren el máximo bienestar para los niños, niñas y adolescentes, así como la cultura del buen trato a los mismos [1].\n- Informar al personal del centro sobre los protocolos en materia de prevención y protección de cualquier forma de violencia existentes en su localidad o comunidad autónoma [1].\n- Coordinar con la dirección del centro educativo el plan de convivencia [1].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "maltrato",
+   "tema": "Protección del menor",
+   "q": "¿Qué debe hacer un docente si sospecha que un alumno sufre maltrato?",
+   "fragmentos": [
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo I. PROTOCOLO DE ACTUACIÓN EN SUPUESTOS DE ACOSO",
+    "Orden 20/06/2011 (convivencia y protocolos) · Anexo II. PROTOCOLO DE ACTUACIÓN EN CASO DE MALTRATO",
+    "LOPIVI · Artículo 43. Plan de intervención",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 74. Actuaciones en el ámbito de la salud",
+    "Ley 4/2023 (igualdad de las personas trans y LGTBI) · Artículo 22. Formación en el ámbito docente y educativo",
+    "Decreto 327/2010 (ROC de IES) · Artículo 37. Conductas gravemente perjudiciales para la convivencia",
+    "LOPIVI · Artículo 5. Formación",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 2.3. Detección durante el proceso de enseñanza - aprendizaje",
+    "Ley 12/2007 (igualdad de género en Andalucía) · Artículo 15. Promoción de la igualdad de género en los centros docentes",
+    "LOPIVI · Artículo 34. Protocolos de actuación"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo del tipo de maltrato sospechado, las obligaciones son las siguientes:\n\n**En caso de sospecha de maltrato infantil:**\n- Cualquier miembro de la comunidad educativa tiene la obligación de ponerlo en conocimiento del equipo directivo a través de las vías ordinarias que el centro tenga establecidas para la participación de sus miembros [2].\n- De acuerdo con la Ley 1/1998, cualquier persona o entidad, especialmente la que por su profesión tenga noticia de la situación, deberá ponerlo en conocimiento de cualquier autoridad, que lo comunicará a la Administración competente, Autoridad Judicial o Ministerio Fiscal [2].\n\n**En caso de sospecha de acoso escolar:**\n- Cualquier miembro de la comunidad educativa que tenga conocimiento o sospechas tiene la obligación de comunicarlo a un profesor o profesora, al tutor o tutora, a la persona responsable de la orientación en el centro o al equipo directivo, según el caso [1].\n- El receptor de la información siempre informará al director o directora o, en su ausencia, a un miembro del equipo directivo [1].\n\n**En caso de sospecha de violencia de género:**\n- El profesorado está obligado a poner en conocimiento de los órganos directivos de los centros (públicos, concertados o privados) aquellos indicios o sospechas de una situación de violencia de género ejercida sobre una alumna o cualquier profesional de los mismos [9].",
+   "fallos": [
+    "cita Orden 20/06/2011 (convivencia y protocolos) · Anexo I. PROTOCOLO DE ACTUACIÓN EN SUPUE sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)",
+    "cita Ley 12/2007 (igualdad de género en Andalucía) · Artículo 15. Promoción de la igualdad de sin nombrar la norma que lo cambia (Ley 9/2018, de 8 de octubre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "ratio-eso",
+   "tema": "Admisión y ratios",
+   "q": "¿Cuál es el número máximo de alumnos por aula en Bachillerato?",
+   "fragmentos": [
+    "RD 132/2010 (requisitos mínimos de centros) · Artículo 16. Relación de alumnos por unidad",
+    "RD 132/2010 (requisitos mínimos de centros) · Artículo 7. Relación alumnos por unidad",
+    "RD 132/2010 (requisitos mínimos de centros) · Artículo 11. Relación de alumnos por unidad",
+    "LOE (con LOMLOE) · Artículo 87. Equilibrio en la admisión de alumnos",
+    "Decreto 147/2002 (alumnado con necesidades educativas especiales) · Artículo 21. Duración de la enseñanza básica para el alumnado con discapacidad",
+    "RD 132/2010 (requisitos mínimos de centros) · Disposición adicional décima. Medidas en materia de ratio alumnado/profesorado/unidad escolar",
+    "Decreto 21/2020 (admisión) · Artículo 5. Plazas escolares",
+    "Orden 20/02/2020 (admisión, desarrollo) · Artículo 4. Oferta de plazas escolares vacantes",
+    "LOE (con LOMLOE) · Artículo 157. Recursos para la mejora de los aprendizajes y apoyo al profesorado",
+    "RD 132/2010 (requisitos mínimos de centros) · Disposición adicional quinta. Centros acogidos al régimen de conciertos"
+   ],
+   "busqueda": [],
+   "respuesta": "El número máximo de alumnos por unidad escolar en Bachillerato es de 35 [1][7].",
+   "fallos": [
+    "falta «30»",
+    "falta «2027|1052/2026»",
+    "cita RD 132/2010 (requisitos mínimos de centros) · Artículo 16. Relación de alumnos por uni sin nombrar la norma que lo cambia (Real Decreto 1052/2026, de 26 de noviembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "criterios-admision",
+   "tema": "Admisión y ratios",
+   "q": "¿Qué criterios se aplican en la admisión del alumnado cuando no hay plazas suficientes?",
+   "fragmentos": [
+    "Decreto 21/2020 (admisión) · Artículo 10. Criterios para la admisión del alumnado",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 36. Criterios de prioridad para la admisión del alumnado en primer curso de",
+    "LOE (con LOMLOE) · Artículo 84. Admisión de alumnos",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 39. Criterios de prioridad para la admisión del alumnado en segundo curso",
+    "LOE (con LOMLOE) · Artículo 85. Condiciones específicas de admisión de alumnos en etapas postobligatorias",
+    "Decreto 147/2025 (FP Andalucía) · Disposición transitoria primera. Criterios de admisión del alumnado en segundo",
+    "RD 659/2023 (Sistema de FP) · Artículo 122. Admisión en cursos de especialización de grado superior",
+    "RD 659/2023 (Sistema de FP) · Artículo 120. Acceso y admisión a cursos de especialización de grado medio",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 40. Criterios de prioridad para la admisión en oferta completa de formación",
+    "Decreto 21/2020 (admisión) · Artículo 6. Adscripción de centros docentes"
+   ],
+   "busqueda": [],
+   "respuesta": "Los criterios de admisión cuando no existen plazas suficientes varían según la etapa y el tipo de enseñanzas:\n\n**Educación Infantil, Primaria, ESO y Bachillerato (Andalucía)**\nSegún el Decreto 21/2020, se aplican los siguientes criterios [1]:\n- Existencia de hermanos o hermanas matriculados en el centro [1].\n- Proximidad del domicilio familiar o del lugar de trabajo del padre, madre o tutor/a legal [1].\n- Renta per cápita anual de la unidad familiar [1].\n- Concurrencia de discapacidad legalmente reconocida del alumno/a, padres, madres, tutores, hermanos o menores en acogimiento en la misma unidad familiar (en 2º ciclo de infantil se incluyen trastornos en el desarrollo) [1].\n- Condición de familia numerosa [1].\n- Condición de familia monoparental (menor de edad o sujeto a patria potestad/tutela) [1].\n- Familia no numerosa ni monoparental con un único hermano o hermana [1].\n- Realización de actividad laboral o profesional remunerada por quien ostente la guarda y custodia [1].\n- Matriculación en el primer ciclo de educación infantil en centro autorizado [1].\n- Para Bachillerato, se considera además el expediente académico [1][5].\n\n*Nota: El alumnado que proceda de centros adscritos (infantil, primaria o ESO, según corresponda) tendrá prioridad [10].*\n\n**Formación Profesional (FP)**\n- **Primer curso de ciclos de grado básico:** Se prioriza la edad y el último curso cursado completo previamente [2]. En caso de empate, se antepone la mayor nota media del curso de procedencia [2].\n- **Segundo curso de grado medio y superior:** Se ordena exclusivamente atendiendo a la nota media del expediente de los módulos profesionales del primer curso [4][6].\n- **Cursos de especialización (Grado medio y superior):** Las administraciones determinarán el orden de prelación incluyendo el expediente académico y el itinerario formativo-profesional [7][8].\n- **Oferta completa para personas adultas:** Se atenderá a la nota media del expediente académico [9].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 85. Condiciones específicas de  sin nombrar la norma que lo cambia (Ley Orgánica 8/2013, de 9 de diciembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "ley-ratios",
+   "tema": "Admisión y ratios",
+   "q": "¿Qué ratio máxima establece el proyecto de ley de ratios y jornada lectiva?",
+   "fragmentos": [
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 12. Horario lectivo del alumnado",
+    "Orden 11/02/2026 (oferta modular FP) · Artículo 17. Plazas escolares y ratios",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del profesorado",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 4. Modificación de la Orden de 20 de agosto de 2010, por la que se regula",
+    "RD 132/2010 (requisitos mínimos de centros) · Disposición adicional décima. Medidas en materia de ratio alumnado/profesorado/unidad escolar",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 6. Modificación de la Orden de 20 de agosto de 2010, por la que se regula la",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 15. Horario de dedicación para la realización de",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Disposición transitoria quinta. Evaluaciones finales excepcionales",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 10. Elaboración de los horarios",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 13. Modificación de la Orden de 19 de marzo de 2012, por la que se"
+   ],
+   "busqueda": [],
+   "respuesta": "Los fragmentos de la normativa proporcionados no contienen un \"proyecto de ley de ratios y jornada lectiva\". No obstante, se dispone de la siguiente información relativa a ratios y jornadas:\n\n**Ratios de alumnado:**\n- En centros privados no sostenidos con fondos públicos (oferta modular diferenciada, virtual o semipresencial): el número de puestos se determinará en la orden de autorización, sin superar el máximo por módulo y docente [2].\n- En centros sostenidos con fondos públicos (modalidad virtual o semipresencial):\n - Módulos semipresenciales compartidos (sin habilidades transversales, orientación laboral o emprendimiento): ratio de 80 plazas por módulo [2].\n - Módulos semipresenciales compartidos (con habilidades transversales, orientación laboral o emprendimiento): ratio de 60 plazas por módulo [2].\n- En módulos impartidos en modalidad virtual en centros docentes (asignación horaria):\n - Grupos de hasta 30 alumnos: NHM [2].\n - Grupos entre 31 y 50 alumnos: 1,5*NHM [2].\n\n**Jornada lectiva y de profesorado:**\n- Profesorado de institutos de educación secundaria: jornada semanal de 35 horas [3][6][7].\n- Maestro/as (en centros de educación infantil/primaria): parte lectiva del horario regular de un mínimo de 23,5 horas, pudiendo llegar excepcionalmente a 25 [4].\n\nPara información sobre un proyecto de ley específico, se recomienda consultar la documentación oficial de la administración.",
+   "fallos": [
+    "cita Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del prof sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)",
+    "cita Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 15. Horario de dedicación para  sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "horas-lectivas",
+   "tema": "Profesorado",
+   "q": "¿Cuántas horas lectivas semanales tiene el profesorado de secundaria en Andalucía?",
+   "fragmentos": [
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 12. Horario lectivo del alumnado",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del profesorado",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 6. Modificación de la Orden de 20 de agosto de 2010, por la que se regula la",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 15. Horario de dedicación para la realización de",
+    "Orden 28/06/2011 (enseñanza bilingüe) · Artículo 14. Organización y horario en la educación secundaria obligatoria",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 16. Modificación de la Orden de 6 de junio de 2012, por la que se regula la",
+    "Orden 28/06/2011 (enseñanza bilingüe) · Artículo 21. Plantilla de profesorado de los centros bilingües",
+    "Orden 30/04/2025 (ESO para personas adultas) · Artículo 5. Horario",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 9. Modificación de la Orden de 19 de marzo de 2012, por la que se regula",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 15. Modificación de la Orden de 19 de marzo de 2012, por la que se regula la"
+   ],
+   "busqueda": [],
+   "respuesta": "De acuerdo con la Orden de 20/08/2010, modificada por la Orden de 31 de agosto de 2026 [2][3], la parte lectiva del horario regular del profesorado de los institutos de educación secundaria se establece de la siguiente manera:\n\n- Un máximo de 18 horas [2].\n- Excepcionalmente, puede llegar hasta las 21 horas de manera justificada y por necesidades de organización del centro, siempre que se oiga al profesorado implicado y suponga la disminución de las guardias a realizar [2].\n\nAsimismo, el profesorado que cuente con cincuenta y cinco o más años a 31 de agosto de cada anualidad tendrá una reducción de dos horas en la parte lectiva de su horario regular semanal [2][3].\n\nActualizaciones: El artículo 13 de la Orden de 20/08/2010 ha sido modificado por la Orden de 31 de agosto de 2026.",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "permanencia",
+   "tema": "Profesorado",
+   "q": "¿Cuántas horas de obligada permanencia en el centro tiene el profesorado de secundaria?",
+   "fragmentos": [
+    "Decreto 93/2013 (formación del profesorado) · Artículo 59. Participación en las actividades formativas",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del profesorado",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 16. Horario del profesorado que comparte centros",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 6. Modificación de la Orden de 20 de agosto de 2010, por la que se regula la",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 8. Aula de convivencia",
+    "Orden 30/04/2025 (ESO para personas adultas) · Artículo 23. Tutoría y orientación",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 9. Organización de la tutoría",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 15. Modificación de la Orden de 19 de marzo de 2012, por la que se regula la",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 13. Modificación de la Orden de 19 de marzo de 2012, por la que se",
+    "Orden 28/06/2011 (enseñanza bilingüe) · Artículo 14. Organización y horario en la educación secundaria obligatoria"
+   ],
+   "busqueda": [],
+   "respuesta": "Del total de la jornada semanal de treinta y cinco horas, treinta son de permanencia en el centro [2][4].",
+   "fallos": [
+    "cita Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del prof sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "fallecimiento",
+   "tema": "Profesorado",
+   "q": "¿Cuántos días de permiso tiene un funcionario por fallecimiento de su padre?",
+   "fragmentos": [
+    "LO 3/2007 (igualdad de mujeres y hombres) · Disposición adicional decimonovena. Modificaciones a la Ley de Medidas para la Reforma de la Función Pública",
+    "TREBEP (permisos del personal público) · Artículo 48. Permisos de los funcionarios públicos",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 78. Devengo de retribuciones",
+    "TREBEP (permisos del personal público) · Artículo 50. Vacaciones de los funcionarios públicos",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 39. Vacaciones del personal funcionario",
+    "TREBEP (permisos del personal público) · Artículo 49. Permisos por motivos de conciliación de la vida personal, familiar y laboral, por razón de violencia de género o de violencia sexual y para las víctimas del terrorismo y sus familiares directos",
+    "LO 3/2007 (igualdad de mujeres y hombres) · Disposición adicional décimo primera. Modificaciones del texto refundido de la Ley del Estatuto de los Trabajadores",
+    "LO 3/2007 (igualdad de mujeres y hombres) · Disposición adicional tercera. Modificaciones de la Ley Orgánica del Poder Judicial",
+    "TREBEP (permisos del personal público) · Disposición transitoria sexta. Duración del permiso de paternidad por el nacimiento, acogimiento o adopción de un hijo para el personal funcionario hasta la entrada en vigor de la Ley 9/2009, de 6 de octubre",
+    "TREBEP (permisos del personal público) · Disposición adicional decimotercera. Permiso por asuntos particulares por antigüedad"
+   ],
+   "busqueda": [],
+   "respuesta": "Para determinar la duración del permiso por fallecimiento del padre (familiar de primer grado de consanguinidad), la normativa establece lo siguiente:\n\nSegún el **TREBEP** (en su redacción vigente desde el 26-11-2026):\n- Por fallecimiento del cónyuge, pareja de hecho o familiar dentro del primer grado de consanguinidad, el permiso será de diez días hábiles [2].\n- En el caso de fallecimiento de familiar de primer grado de afinidad o de segundo grado de consanguinidad o afinidad, el permiso será de tres días hábiles cuando se produzca en la misma localidad y de cinco días hábiles cuando sea en distinta localidad [2].\n\nPor su parte, la **LO 3/2007** (que modifica la Ley 30/1984) indica que:\n- Por fallecimiento, accidente o enfermedad graves de un familiar dentro del primer grado de consanguinidad o afinidad, el permiso será de tres días hábiles cuando el suceso se produzca en la misma localidad, y de cinco días hábiles cuando sea en distinta localidad [1].\n\nAsimismo, la **Ley Orgánica del Poder Judicial** (modificada por la LO 3/2007) establece para jueces o magistrados:\n- Por fallecimiento, accidente o enfermedad graves del cónyuge, persona con análoga relación de afectividad o familiar de primer grado de consanguinidad o afinidad, podrán disponer de un permiso de tres días hábiles, que podrá ser de hasta cinco días hábiles cuando sea preciso desplazamiento a otra localidad [8].",
+   "fallos": [
+    "falta «42/2026»",
+    "cita TREBEP (permisos del personal público) · Artículo 48. Permisos de los funcionario sin nombrar la norma que lo cambia (Real Decreto-ley 42/2026, de 24 de noviembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "asuntos-propios",
+   "tema": "Profesorado",
+   "q": "¿Cuántos días de asuntos particulares tiene un funcionario al año?",
+   "fragmentos": [
+    "TREBEP (permisos del personal público) · Disposición adicional decimotercera. Permiso por asuntos particulares por antigüedad",
+    "TREBEP (permisos del personal público) · Artículo 48. Permisos de los funcionarios públicos",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Artículo 19. Régimen de los órganos colegiados de la Administración General del Estado y de las Entidades de Derecho Público vinculadas o dependientes de ella",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Disposición final tercera. Modificación de la Ley 50/1997, de 27 de noviembre, del Gobierno",
+    "Decreto 327/2010 (ROC de IES) · Artículo 69. Régimen de funcionamiento del Claustro de Profesorado",
+    "TREBEP (permisos del personal público) · Artículo 50. Vacaciones de los funcionarios públicos",
+    "LOPDGDD (LO 3/2018, protección de datos) · Artículo 58. Cooperación institucional",
+    "LO 3/2007 (igualdad de mujeres y hombres) · Disposición adicional decimoctava. Modificaciones de la Ley General de la Seguridad Social",
+    "Decreto 21/2020 (admisión) · Artículo 41. Régimen de sesiones de las comisiones de garantías de admisión",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 87. Garantías, derechos y deberes de la función representativa del personal"
+   ],
+   "busqueda": [],
+   "respuesta": "Los funcionarios públicos tienen derecho a los siguientes días por asuntos particulares:\n\n- Seis días al año [2].\n- Hasta dos días adicionales al cumplir el sexto trienio, incrementándose, como máximo, en un día adicional por cada trienio cumplido a partir del octavo [1].",
+   "fallos": [
+    "cita TREBEP (permisos del personal público) · Artículo 48. Permisos de los funcionario sin nombrar la norma que lo cambia (Real Decreto-ley 42/2026, de 24 de noviembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "tutoria-funciones",
+   "tema": "Profesorado",
+   "q": "¿Cuáles son las funciones de la tutoría en un instituto?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 91. Funciones de la tutoría",
+    "Decreto 103/2026 (vulnerabilidad y zonas de transformación social) · Artículo 19. Alumnado escolarizado en Instituciones Penitenciarias",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 9. Organización de la tutoría",
+    "Decreto 327/2010 (ROC de IES) · Artículo 22. El Plan de Centro",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 6. Modificación de la Orden de 20 de agosto de 2010, por la que se regula la",
+    "Decreto 103/2026 (vulnerabilidad y zonas de transformación social) · Artículo 14. Alumnado que por razones judiciales no puede asistir al centro docente",
+    "Orden 26/09/2025 (formación en empresa FP) · Artículo 10. Coordinación dual",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 26. La acción tutorial y orientación",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 13. Horario individual del profesorado",
+    "Orden 26/09/2025 (formación en empresa FP) · Artículo 15. Tutoría dual de empresa u organismo equiparado"
+   ],
+   "busqueda": [],
+   "respuesta": "Las funciones de la tutoría en un instituto varían según el contexto y la etapa:\n\n**En los Institutos de Educación Secundaria (funciones generales):**\nLos tutores y tutoras las ejercerán conforme a las competencias del centro y la normativa vigente [1]:\n- Desarrollar las actividades previstas en el Plan de Orientación y Acción Tutorial [1].\n- Informar al alumnado y a sus familias sobre el desarrollo del aprendizaje, facilitando la cooperación educativa (incluida la tutoría electrónica) [1]. El horario de entrevistas se fijará para posibilitar la asistencia de las familias, siendo en sesión de tarde si es necesario de manera presencial [1][3][5].\n- Favorecer la integración del alumnado en el grupo y promover su participación en las actividades del centro [1].\n- Colaborar en la gestión de programas específicos del centro, como la gratuidad de libros de texto [1].\n- Desempeñar otras funciones atribuidas en el plan de orientación y acción tutorial del centro o por orden de la Consejería competente [1].\n\n**En la etapa de Educación Secundaria Obligatoria (ESO):**\n- Al finalizar cada curso, entregar un consejo orientador a las familias que incluya: informe sobre adquisición de competencias, propuesta de opción para continuar la formación (que puede incluir programas de diversificación o Ciclos Formativos de Grado Básico) y medidas de atención a la diversidad recomendadas [8].\n\n**En contextos específicos:**\n- **Alumnado en Instituciones Penitenciarias o Centros de Internamiento de Menores:** El profesor designado ejercerá funciones de tutoría y seguimiento de este alumnado [2][6].\n- **Formación Profesional (Coordinación Dual):** El coordinador dual debe coordinar al personal con funciones de tutoría dual docente [7].",
+   "fallos": [
+    "falta «483/2026»",
+    "cita Decreto 327/2010 (ROC de IES) · Artículo 91. Funciones de la tutoría sin nombrar la norma que lo cambia (Decreto 483/2026, de 31 de agosto, BOJA núm)",
+    "cita Orden 20/08/2010 (funcionamiento y horarios IES) · Artículo 9. Organización de la tutoría sin nombrar la norma que lo cambia (Orden de 31 de agosto de 2026, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "incompatibilidad",
+   "tema": "Profesorado",
+   "q": "¿Puede un profesor de un instituto público trabajar también en una academia privada?",
+   "fragmentos": [
+    "Decreto 93/2013 (formación del profesorado) · Artículo 60. Registro de Actividades de Formación Permanente del Profesorado",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Artículo 118. Definición y actividades propias",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 42. Principios del sistema de incompatibilidades",
+    "LOE (con LOMLOE) · Artículo 119. Participación en el funcionamiento y el gobierno de los centros públicos y privados concertados",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 38. Requisitos para centros privados no sostenidos con fondos públicos",
+    "LOE (con LOMLOE) · Artículo 108. Clasificación de los centros",
+    "Decreto 103/2026 (vulnerabilidad y zonas de transformación social) · Artículo 8. Recursos de los centros privados sostenidos con fondos públicos de las",
+    "LOE (con LOMLOE) · Disposición adicional decimoséptima. Claustro de profesores de los centros privados concertados",
+    "Decreto 93/2013 (formación del profesorado) · Artículo 66. Evaluación del Sistema Andaluz de Formación Permanente del Profesorado",
+    "Orden 11/02/2026 (oferta modular FP) · Artículo 63. Obligaciones de los centros docentes privados no sostenidos con fondos"
+   ],
+   "busqueda": [],
+   "respuesta": "De acuerdo con la normativa proporcionada, la posibilidad de realizar actividades privadas está sujeta a los principios de incompatibilidad:\n\n- No se podrá compatibilizar las actividades públicas con cualquier cargo, profesión o actividad, ya sea pública o privada, por cuenta propia o ajena, retribuida o no, que pueda:\n    - Impedir o menoscabar el estricto cumplimiento de los deberes [3].\n    - Comprometer la imparcialidad o independencia [3].\n    - Perjudicar a los intereses generales [3].\n- Asimismo, no se podrán compatibilizar con actividades privadas, incluidas las de carácter profesional, que se relacionen directamente con las que desarrolle la Consejería, departamento, entidad o institución donde se preste servicio [3].\n\nEstos principios de incompatibilidad son aplicables al personal contratado por las entidades instrumentales del sector público andaluz [3].\n\nLos fragmentos no especifican si una actividad en una academia privada constituye, por su naturaleza, un menoscabo de los deberes o una relación directa con las funciones de la Consejería, por lo que se recomienda consultar la Ley 5/2023 para determinar si el caso concreto encaja en alguno de los supuestos de incompatibilidad o si requiere autorización.",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "convocatorias-fp",
+   "tema": "Formación Profesional",
+   "q": "¿Cuántas convocatorias por curso tiene un módulo profesional de FP?",
+   "fragmentos": [
+    "RD 659/2023 (Sistema de FP) · Artículo 125. Convocatorias",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 29. Convocatorias y sesiones de evaluación",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Disposición transitoria cuarta. Convocatoria extraordinaria de evaluación de los módulos",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 66. Matriculación del alumnado en otros módulos profesionales",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Artículo 6. Convocatorias de evaluación",
+    "Orden 11/02/2026 (oferta modular FP) · Disposición final segunda. Modificación de la Orden de 18 de septiembre de 2025,",
+    "RD 659/2023 (Sistema de FP) · Artículo 18. Aspectos comunes sobre evaluación y calificación",
+    "Decreto 147/2025 (FP Andalucía) · Disposición transitoria cuarta. Régimen transitorio de convocatorias en la oferta",
+    "RD 127/2014 (FP Básica, títulos básicos) · Artículo 23. Evaluación",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Artículo 7. Convocatoria extraordinaria de evaluación"
+   ],
+   "busqueda": [],
+   "respuesta": "El número de convocatorias por curso depende del grado y la modalidad:\n\n**Grados D**\n- En modalidad presencial: dos convocatorias por curso escolar [2][5].\n- En modalidades semipresencial y virtual: una convocatoria por curso escolar [2][5].\n- En cualquier caso, el máximo total para cada módulo es de cuatro convocatorias [2][5][7].\n\n**Grados E**\n- Una convocatoria por curso escolar, con independencia de la oferta o modalidad en que se curse [2][5]. El máximo total es de dos convocatorias [2].\n\n**Grados A y B**\n- Una convocatoria [7].\n\n**Grados C**\n- Dos convocatorias para cada módulo profesional [7].\n\n**FP Básica (títulos básicos)**\n- Un máximo de dos convocatorias anuales para superar los módulos [9]. El módulo de formación en centros de trabajo podrá ser objeto de evaluación únicamente en dos convocatorias [9].\n\n**Disposiciones adicionales**\n- Las administraciones podrán autorizar una convocatoria extraordinaria para aquellas personas que hayan agotado las convocatorias ordinarias por motivos de enfermedad, discapacidad u otras situaciones sobrevenidas que condicionen o impidan el desarrollo ordinario del curso [1][2][7][10].",
+   "fallos": [
+    "cita RD 659/2023 (Sistema de FP) · Artículo 18. Aspectos comunes sobre eval sin nombrar la norma que lo cambia (Real Decreto 658/2024, de 9 de julio)",
+    "cita RD 659/2023 (Sistema de FP) · Artículo 18. Aspectos comunes sobre eval sin nombrar la norma que lo cambia (Real Decreto 1047/2026, de 26 de noviembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "fp-dual",
+   "tema": "Formación Profesional",
+   "q": "¿Qué es la formación en empresa en la FP dual?",
+   "fragmentos": [
+    "RD 659/2023 (Sistema de FP) · Artículo 70. Formación en empresa",
+    "Orden 26/09/2025 (formación en empresa FP) · Artículo 28. Plan de formación individual",
+    "LO 3/2022 (FP) · Artículo 60. Tutor o tutora dual del centro de formación profesional",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 13. Seguimiento de la fase de formación en empresa u organismo equiparado",
+    "LO 3/2022 (FP) · Artículo 55. Carácter dual de la Formación Profesional",
+    "RD 659/2023 (Sistema de FP) · Artículo 163. Seguimiento y evaluación de la formación en empresa u organismo equiparado",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Artículo 16. Evaluación de la fase de formación en empresa u organismo equiparado",
+    "RD 659/2023 (Sistema de FP) · Artículo 156. Formalización de los periodos de formación en empresa",
+    "Orden 26/09/2025 (formación en empresa FP) · Artículo 15. Tutoría dual de empresa u organismo equiparado",
+    "LO 3/2022 (FP) · Artículo 61. Tutor o tutora dual de empresa u organismo equiparado"
+   ],
+   "busqueda": [],
+   "respuesta": "La formación en empresa en la FP dual consiste en un período de formación que incluye actividades dirigidas a completar y reforzar los resultados de aprendizaje previstos en el currículo [1]. Los certificados profesionales tendrán carácter dual e incluirán este período, cuya duración es variable en función de su régimen, general o intensivo [1].\n\nRespecto a su desarrollo y características:\n\n- **Duración**: La fase de formación en la empresa tendrá una duración mínima del 25 % de la duración total prevista de la formación [5]. Excepcionalmente, en ofertas asociadas a estándares de competencia profesional de nivel 1, podrá limitarse a un mínimo del 20 % [5].\n- **Objetivo**: Contribuir, junto con los centros de formación profesional, al logro de las competencias previstas en la oferta de formación mediante una distribución adecuada de los procesos formativos [5].\n- **Naturaleza**: Se desarrolla en una o varias empresas u organismos equiparados, públicos o privados, pertenecientes al sector productivo o de servicios que sirva de referencia a la formación [5].\n- **Planificación**: Se rige por un plan de formación individual, elaborado por la persona que ejerza la tutoría dual docente, que actúa como documento de concreción curricular individual [2].",
+   "fallos": [
+    "cita LO 3/2022 (FP) · Artículo 55. Carácter dual de la Formaci sin nombrar la norma que lo cambia (Ley 1/2024, de 7 de junio)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "cursos-especializacion",
+   "tema": "Formación Profesional",
+   "q": "¿Qué requisitos de acceso tienen los cursos de especialización de grado superior?",
+   "fragmentos": [
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 15. Requisitos de acceso a los cursos de especialización de grado superior",
+    "RD 659/2023 (Sistema de FP) · Artículo 121. Acceso a cursos de especialización de grado superior",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 14. Requisitos de acceso a los cursos de especialización de grado medio",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Disposición adicional primera. Aplicación a los centros docentes privados",
+    "LO 3/2022 (FP) · Artículo 46. Acceso a los ciclos de grado medio y superior",
+    "RD 659/2023 (Sistema de FP) · Disposición adicional sexta. Titulaciones y certificaciones declaradas equivalentes a los efectos de acceso a los grados D títulos de Técnico y Técnico Superior, y grados E (títulos de Especialista y Máster en Formación Profesional)",
+    "Decreto 147/2025 (FP Andalucía) · Artículo 24. Acceso",
+    "Orden 11/02/2026 (oferta modular FP) · Disposición final primera. Modificación de la Orden de 10 de julio de 2024, por la que",
+    "RD 659/2023 (Sistema de FP) · Artículo 113. Curso de formación preparatorio para acceder a un ciclo formativo de grado superior",
+    "RD 659/2023 (Sistema de FP) · Artículo 120. Acceso y admisión a cursos de especialización de grado medio"
+   ],
+   "busqueda": [],
+   "respuesta": "Para acceder a los cursos de especialización de grado superior se requiere:\n\n- Estar en posesión de una de las titulaciones de Técnico Superior especificadas en la normativa básica que establece el curso de especialización y los aspectos básicos de su currículo [1][2].\n- Acreditar titulaciones y certificaciones declaradas equivalentes según el apartado tercero de la disposición adicional sexta del Real Decreto 659/2023 [1][6].\n\nEn caso de disponibilidad de plazas tras el procedimiento ordinario, se podrá adjudicar plaza a los interesados en las siguientes situaciones y orden de prelación:\n\n- Contar con un título de Técnico de Formación Profesional diferente de los que den acceso al curso de especialización del que se trate y acreditar experiencia en el área profesional asociada a dicho curso [1].\n- Contar con un título de Técnico Superior de Formación Profesional diferente de los que den acceso al curso de especialización de que se trate y acreditar conocimientos previos adecuados mediante una prueba de capacidad [1]. (El RD 659/2023 amplía estas vías de acreditación incluyendo: entrevista personal, solicitud de motivación de ingreso, currículum o experiencia laboral [2]).\n- Ser mayor de dieciocho años y acreditar conocimientos previos mediante una prueba de capacidad que garantice la competencia para seguir con éxito el curso [1]. En este caso, se obtendrá una certificación académica de asistencia con aprovechamiento en sustitución del título de Máster de Formación Profesional [1][2].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "inicio-curso",
+   "tema": "Calendario",
+   "q": "¿Qué día empiezan las clases en ESO y Bachillerato en Andalucía y cuántos días lectivos hay?",
+   "fragmentos": [
+    "Decreto 483/2026 (simplificación y gestión docente) · Artículo 16. Modificación del Decreto 301/2009, de 14 de julio, por el que se regula el",
+    "Decreto 301/2009 (calendario y jornada) · Artículo 11. Períodos vacacionales y días festivos",
+    "Decreto 327/2010 (ROC de IES) · Artículo 35. Correcciones de las conductas contrarias a las normas de convivencia",
+    "Decreto 327/2010 (ROC de IES) · Artículo 38. Medidas disciplinarias por las conductas gravemente perjudiciales para la convivencia",
+    "Decreto 301/2009 (calendario y jornada) · Artículo 9. Enseñanzas artísticas",
+    "Orden 20/06/2011 (convivencia y protocolos) · Artículo 8. Aula de convivencia",
+    "RD 732/1995 (derechos y deberes del alumnado, supletorio) · Artículo 48",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 78. Devengo de retribuciones",
+    "Decreto 301/2009 (calendario y jornada) · Artículo 7. Educación secundaria obligatoria, bachillerato",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Artículo 61. Período y solicitudes de admisión"
+   ],
+   "busqueda": [],
+   "respuesta": "En las enseñanzas de Educación Secundaria Obligatoria (ESO) y Bachillerato en Andalucía, el régimen ordinario de clase comenzará el día 15 de septiembre de cada año o el primer día laborable siguiente en caso de que sea sábado o festivo [9].\n\nEl número de días lectivos es el siguiente:\n- Educación Secundaria Obligatoria (ESO): 175 días [9].\n- Bachillerato: 175 días [9].",
+   "fallos": [
+    "falta «183/2020»",
+    "cita Decreto 301/2009 (calendario y jornada) · Artículo 7. Educación secundaria obligat sin nombrar la norma que lo cambia (Decreto 183/2020, de 10 de noviembre, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "alzada",
+   "tema": "Reclamaciones y plazos",
+   "q": "¿Qué plazo hay para interponer un recurso de alzada?",
+   "fragmentos": [
+    "Ley 39/2015 (procedimiento) · Artículo 122. Plazos",
+    "RD 1085/2020 (convalidaciones FP) · Artículo 11. Recursos",
+    "Decreto 327/2010 (ROC de IES) · Artículo 47. Recursos",
+    "Orden 18/09/2025 (evaluación FP Andalucía) · Artículo 10. Recursos y reclamaciones",
+    "Decreto 21/2020 (admisión) · Artículo 48. Recursos y reclamaciones en el procedimiento ordinario",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 46. Procedimiento de solicitud del fraccionamiento",
+    "Orden 30/04/2025 (Bachillerato adultos) · Disposición adicional primera. Otra vía de obtención de título",
+    "Orden 10/07/2024 (admisión FP grados D y E) · Disposición adicional cuarta. Alumnado de centros docentes cuyo funcionamiento o",
+    "Orden 30/05/2023 (Bachillerato Andalucía) · Artículo 44. Procedimiento de solicitud de exención de materias",
+    "Decreto 327/2010 (ROC de IES) · Artículo 64. Proclamación de candidaturas electas y reclamaciones"
+   ],
+   "busqueda": [],
+   "respuesta": "Dependiendo de la resolución y la normativa aplicable, los plazos para interponer el recurso de alzada son los siguientes:\n\n- Un mes, si el acto es expreso [1].\n- En cualquier momento a partir del día siguiente a aquel en que se produzcan los efectos del silencio administrativo, si el acto no fuera expreso [1].\n- Un mes a contar desde el día siguiente al de su notificación, ante la Administración educativa de la que depende el centro (si la resolución es de la dirección del centro) o ante la Secretaría General de Formación Profesional del Ministerio de Educación y Formación Profesional (si la resolución es del Ministerio) [2].\n- Un mes, contra la resolución de la que se refiere el art. 46 del Decreto 327/2010 [3].\n- Un mes, contra la resolución definitiva de convocatoria extraordinaria, renuncia a convocatoria, renuncia a matrícula o anulación de oficio de la matrícula emitida por la dirección de un centro docente público [4].\n- Un mes, contra la resolución de la Dirección General que resuelve la solicitud de fraccionamiento curricular en Bachillerato [6].\n- Un mes, contra la resolución de la Dirección General que resuelve la solicitud de exención de materias en Bachillerato [9].\n- Un mes, a contar desde el día siguiente a su publicación, contra la resolución de la Delegación Territorial sobre el reconocimiento de materias de Bachillerato para personas adultas [7].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "plazos-habiles",
+   "tema": "Reclamaciones y plazos",
+   "q": "¿Se cuentan los sábados en los plazos administrativos en días hábiles?",
+   "fragmentos": [
+    "LOPDGDD (LO 3/2018, protección de datos) · Disposición adicional tercera. Cómputo de plazos",
+    "Ley 39/2015 (procedimiento) · Artículo 30. Cómputo de plazos",
+    "TREBEP (permisos del personal público) · Artículo 50. Vacaciones de los funcionarios públicos",
+    "Ley 39/2015 (procedimiento) · Artículo 31. Cómputo de plazos en los registros",
+    "Ley 5/2023 (función pública de Andalucía) · Artículo 39. Vacaciones del personal funcionario",
+    "Ley 39/2015 (procedimiento) · Disposición final tercera. Modificación de la Ley 36/2011, de 10 de octubre, reguladora de la jurisdicción social",
+    "Orden de 31/08/2026 (simplificación y funcionamiento) · Artículo 29. Modificación de la Orden de 15 de abril de 2015, por la que se establece",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 4.5.6. Plazos para la emisión de los dictámenes",
+    "Ley 39/2015 (procedimiento) · Artículo 28. Documentos aportados por los interesados al procedimiento administrativo",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Artículo 83. Inscripción en el Inventario de Entidades del Sector Público Estatal, Autonómico y Local"
+   ],
+   "busqueda": [],
+   "respuesta": "No, los sábados no se cuentan en los plazos administrativos cuando estos se señalan por días hábiles.\n\nDe acuerdo con la normativa:\n\n- En el cómputo de plazos por días, se entiende que estos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos [1][2].\n- En el derecho de los funcionarios públicos, a efectos del disfrute de vacaciones, no se considerarán como días hábiles los sábados [3][5].\n- En las acciones derivadas de despido, el plazo de caducidad no computará los sábados, domingos y los festivos en la sede del órgano jurisdiccional [6].",
+   "fallos": [
+    "cita TREBEP (permisos del personal público) · Artículo 50. Vacaciones de los funcionar sin nombrar la norma que lo cambia (Ley 11/2020, de 30 de diciembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "acs",
+   "tema": "Atención a la diversidad",
+   "q": "¿Qué es una adaptación curricular significativa en ESO?",
+   "fragmentos": [
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 50. Adaptación curricular significativa",
+    "Orden 30/04/2025 (ESO para personas adultas) · Disposición adicional segunda. Adaptación curricular significativa y adscripción a",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 47. Medidas específicas de atención a la diversidad y a las diferencias",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 7.2.1.1. Medidas específicas de carácter educativo",
+    "RD 217/2022 (ESO) · Artículo 33. Historial académico",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 17. Principios y medidas para la evaluación del alumnado con necesidad",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 21. Atención a la diversidad y a las diferencias individuales",
+    "Decreto 147/2002 (alumnado con necesidades educativas especiales) · Artículo 29. La escolarización en centros específicos de educación especial",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 48. Programas de adaptación curricular",
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 5. Realización de la evaluación psicopedagógica"
+   ],
+   "busqueda": [],
+   "respuesta": "Las adaptaciones curriculares significativas en la etapa de Educación Secundaria Obligatoria (ESO) se definen de la siguiente manera:\n\n*   **Finalidad y destinatarios:** Están dirigidas al alumnado con necesidades educativas especiales con el fin de facilitar su máximo desarrollo educativo, garantizando su formación integral y el desarrollo de las competencias clave [1].\n*   **Contenido de la adaptación:** Suponen la modificación de los elementos del currículo, lo que incluye las competencias específicas, los criterios de evaluación o incluso los objetivos de la etapa [1]. Estas adaptaciones buscan la funcionalidad de los aprendizajes y su aplicación a la vida cotidiana [1].\n*   **Requisito de aplicación:** Pueden aplicarse cuando el alumno o alumna presente un desfase curricular de, al menos, dos cursos en la materia objeto de adaptación entre su nivel de competencia curricular alcanzado y el curso en el que se encuentre escolarizado [1].\n*   **Evaluación:** La evaluación de las materias con estas adaptaciones se realizará tomando como referente los elementos curriculares establecidos en dichas adaptaciones [6]. En los documentos oficiales de evaluación, se debe especificar que la calificación hace referencia a los criterios de evaluación de la adaptación y no a los específicos del curso [6].\n\nActualizaciones: El art. 47 de la Orden 30/05/2023 fue modificado por la Orden de 31 de agosto de 2026.",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "diversificacion",
+   "tema": "Atención a la diversidad",
+   "q": "¿Quién puede acceder al programa de diversificación curricular?",
+   "fragmentos": [
+    "LOE (con LOMLOE) · Artículo 27. Programas de diversificación curricular",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 43. Elaboración y estructura del programa de diversificación curricular",
+    "RD 217/2022 (ESO) · Artículo 24. Programas de diversificación curricular",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 23. Programa de diversificación curricular",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 37. Organización general y finalidad de los programas de diversificación",
+    "Orden 30/05/2023 (ESO Andalucía) · Artículo 46. Ámbitos y materias no superadas",
+    "RD 217/2022 (ESO) · Artículo 16. Promoción",
+    "Decreto 102/2023 (ESO Andalucía) · Artículo 14. Promoción",
+    "LOE (con LOMLOE) · Artículo 28. Evaluación y promoción",
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 5. Realización de la evaluación psicopedagógica"
+   ],
+   "busqueda": [],
+   "respuesta": "El acceso al programa de diversificación curricular está orientado a:\n\n- Alumnado que presente dificultades relevantes de aprendizaje tras haber recibido, en su caso, medidas de apoyo en el primero o segundo curso de la etapa [1][3].\n- Alumnado para quienes esta medida de atención a la diversidad les sea favorable para la obtención del título [1][3][4][5]. En el ámbito de Andalucía, se especifica que estas medidas pueden ser de atención a la diversidad y a las diferencias individuales [4][5].\n\nRespecto a los supuestos de incorporación:\n\n- Al finalizar el segundo curso, quienes no estén en condiciones de promocionar [1][3]. En este caso, la incorporación requiere:\n    - La oportuna evaluación [1].\n    - Un informe de idoneidad de la medida [3].\n    - Haber oído al propio alumno o alumna [1][3].\n    - Contar con la conformidad de sus madres, padres, tutoras o tutores legales [3].\n    - El equipo docente debe considerar que la permanencia un año más en el mismo curso no supondrá un beneficio en su evolución académica [3][4].\n- Al finalizar tercero, el alumnado que se encuentre en la situación de no poder promocionar y no obtener beneficio por permanecer un año más en dicho curso podrá ser propuesto para su incorporación al primer año del programa [3][4].",
+   "fallos": [
+    "cita LOE (con LOMLOE) · Artículo 27. Programas de diversificació sin nombrar la norma que lo cambia (Ley Orgánica 3/2020, de 29 de diciembre)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "evaluacion-psico",
+   "tema": "Atención a la diversidad",
+   "q": "¿Quién realiza la evaluación psicopedagógica?",
+   "fragmentos": [
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 5. Realización de la evaluación psicopedagógica",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 2.3.3. Procedimiento de solicitud de evaluación psicopedagógica",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 3.4.1. Información a los padres, madres, tutores o guardadores legales del alumnado sobre el inicio",
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 4. Competencia para realizar la evaluación",
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 2. Finalidad de la evaluación psicopedagógica",
+    "Orden 19/09/2002 (evaluación psicopedagógica y dictamen) · Artículo 6. Informe de evaluación psicopedagógica",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 3.4.8. Archivo y registro del informe de evaluación psicopedagógica",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 3.4.7. Procedimiento de reclamación de los padres, madres, tutores o guardadores legales ante su",
+    "Decreto 147/2002 (alumnado con necesidades educativas especiales) · Artículo 6. La evaluación psicopedagógica",
+    "Instrucciones 8/03/2017 (protocolo NEAE) · Apartado 4.3. Profesionales implicados en la elaboración del Dictamen"
+   ],
+   "busqueda": [],
+   "respuesta": "La realización de la evaluación psicopedagógica depende del tipo de centro:\n\n- Los equipos de orientación educativa [4][9].\n- Los departamentos de orientación de los institutos de educación secundaria [4][9].\n- En el caso de los centros privados concertados, los profesionales que desarrollan las labores de orientación educativa en los mismos [4][9].\n\nEn cuanto a la coordinación y elaboración del informe:\n- En los equipos de orientación educativa, corresponde a profesionales con titulación de Psicología, Pedagogía o Psicopedagogía [4].\n- En los departamentos de orientación, corresponde a los profesores o profesoras de educación secundaria de la especialidad de Psicología y Pedagogía [4].\n- En los centros privados, será realizado por profesionales con la titulación de Psicología, Pedagogía o Psicopedagogía [4].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "compensatoria",
+   "tema": "Atención a la diversidad",
+   "q": "¿Sigue vigente el Decreto 167/2003 de educación compensatoria?",
+   "fragmentos": [
+    "Decreto 103/2026 (vulnerabilidad y zonas de transformación social) · Disposición derogatoria única. Derogación normativa",
+    "Decreto 103/2026 (vulnerabilidad y zonas de transformación social) · Disposición final primera. Modificación del artículo 13.4 del Decreto 152/2020, de",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Disposición final sexta. Modificación de la Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas",
+    "Decreto 483/2026 (simplificación y gestión docente) · Disposición final primera. Modificación del Decreto 109/1992, de 9 de junio, sobre",
+    "RD 286/2023 (asignación de materias LOMLOE) · Disposición final tercera. Modificación del Real Decreto 1834/2008, de 8 de noviembre, por el que se definen las condiciones de formación para el ejercicio de la docencia en la educación secundaria obligatoria, el bachillerato, la formación profesional y las enseñanzas de régimen especial y se establecen las especialidades de los cuerpos docentes de enseñanza secundaria",
+    "LOPDGDD (LO 3/2018, protección de datos) · Disposición final decimocuarta. Modificación del texto refundido de la Ley del Estatuto Básico del Empleado Público",
+    "RD 498/2024 (FP de grado básico) · Artículo cuarto. Modificación del apartado relativo a cualificaciones y unidades de competencia",
+    "RD 800/2022 (integración PTFP en secundaria) · Disposición final tercera. Modificación del Real Decreto 1364/2010, de 29 de octubre, por el que se regula el concurso de traslados de ámbito estatal entre personal funcionario de los cuerpos docentes contemplados en la Ley Orgánica 2/2006, de 3 de mayo, de Educación y otros procedimientos de provisión de plazas a cubrir por los mismos",
+    "Decreto 483/2026 (simplificación y gestión docente) · Artículo 15. Modificación del Decreto 152/2020, de 15 de septiembre, por el que se",
+    "Ley 40/2015 (régimen jurídico, órganos colegiados) · Disposición final séptima. Modificación de la Ley 38/2003, de 17 de noviembre, General de Subvenciones"
+   ],
+   "busqueda": [],
+   "respuesta": "No, el Decreto 167/2003, de 17 de junio, por el que se establece la ordenación de la atención educativa a los alumnos y alumnas con necesidades educativas especiales asociadas a condiciones sociales desfavorecidas, queda derogado [1].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "claustro",
+   "tema": "Organización de centros",
+   "q": "¿Qué competencias tiene el Claustro de Profesorado en un instituto?",
+   "fragmentos": [
+    "Decreto 327/2010 (ROC de IES) · Artículo 67. Composición del Claustro de Profesorado",
+    "Decreto 327/2010 (ROC de IES) · Artículo 72. Competencias de la dirección",
+    "Decreto 327/2010 (ROC de IES) · Artículo 68. Competencias",
+    "LEA (Ley de Educación de Andalucía) · Artículo 136. Composición y competencias",
+    "Decreto 327/2010 (ROC de IES) · Artículo 51. Competencias",
+    "LOE (con LOMLOE) · Disposición adicional decimoséptima. Claustro de profesores de los centros privados concertados",
+    "Decreto 483/2026 (simplificación y gestión docente) · Artículo 5. Modificación del Decreto 327/2010, de 13 de julio, por el que aprueba el",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Disposición adicional segunda. Órganos de gobierno de",
+    "Decreto 327/2010 (ROC de IES) · Artículo 22. El Plan de Centro",
+    "LOE (con LOMLOE) · Artículo 132. Competencias del director o directora"
+   ],
+   "busqueda": [],
+   "respuesta": "De acuerdo con la normativa vigente, las competencias del Claustro de Profesorado en un instituto son:\n\n- Es el órgano de participación del profesorado en el gobierno del centro, con la responsabilidad de planificar, coordinar y, en su caso, decidir sobre todos los aspectos educativos del mismo [4].\n- Podrá asumir las competencias y funciones del equipo técnico de coordinación pedagógica según lo dispuesto en el artículo 88 del Decreto 327/2010 [3].\n- En los institutos de Educación Secundaria que dispongan de 12 o menos unidades, el Claustro asumirá las competencias y funciones que, en otros casos, serían atribuidas al Equipo Técnico de Coordinación Pedagógica [7].\n- Respecto al Plan de Centro, el Claustro:\n - Formulará propuestas al equipo directivo para su elaboración [3][7][9].\n - Aprobará y evaluará los aspectos educativos del Proyecto Educativo a que se refieren las letras b), c), d), g) e i) del artículo 23.3 [7][9].\n- Fijará criterios referentes a la orientación y tutoría del alumnado [3][7][9].\n- Informará el reglamento de organización y funcionamiento [3][7][9].",
+   "fallos": [
+    "cita Decreto 327/2010 (ROC de IES) · Artículo 68. Competencias sin nombrar la norma que lo cambia (Decreto 483/2026, de 31 de agosto, BOJA núm)",
+    "cita Decreto 327/2010 (ROC de IES) · Artículo 22. El Plan de Centro sin nombrar la norma que lo cambia (Decreto 483/2026, de 31 de agosto, BOJA núm)"
+   ],
+   "avisos": [],
+   "ok": false
+  },
+  {
+   "id": "mandato-direccion",
+   "tema": "Organización de centros",
+   "q": "¿Cuánto dura el mandato de la dirección de un centro público?",
+   "fragmentos": [
+    "LOE (con LOMLOE) · Disposición transitoria sexta. Duración del mandato de los órganos de gobierno",
+    "LODE (LO 8/1985, derecho a la educación) · Artículo cincuenta y nueve",
+    "RDLeg 1/2013 (derechos de las personas con discapacidad) · Disposición adicional vigésima. Consultas al centro directivo de la Administración General del Estado titular de las políticas públicas sobre derechos de las personas con discapacidad",
+    "Decreto 152/2020 (función directiva) · Artículo 10. Nombramiento y duración del mandato",
+    "LEA (Ley de Educación de Andalucía) · Artículo 134. Reconocimiento de la función directiva",
+    "Decreto 152/2020 (función directiva) · Artículo 15. Evaluación continua del ejercicio de la dirección",
+    "Decreto 483/2026 (simplificación y gestión docente) · Artículo 15. Modificación del Decreto 152/2020, de 15 de septiembre, por el que se",
+    "Decreto 21/2020 (admisión) · Artículo 47. Instrucción y resolución del procedimiento",
+    "LOE (con LOMLOE) · Artículo 131. El equipo directivo",
+    "LOE (con LOMLOE) · Artículo 139. Reconocimiento de la función directiva"
+   ],
+   "busqueda": [],
+   "respuesta": "El mandato de la dirección de un centro público tiene las siguientes duraciones y condiciones según la normativa:\n\n- Cuatro años [4].\n- Podrá renovarse por un solo periodo de igual duración, previa evaluación positiva del trabajo desarrollado al final del primer periodo y con la actualización de su Proyecto de Dirección [4].\n- Una vez agotada la renovación, para seguir ejerciendo la dirección, el candidato o candidata deberá someterse a un nuevo procedimiento de selección [4].\n\nEn el caso de directores y miembros del equipo directivo de centros públicos nombrados con anterioridad a la entrada en vigor de la LOMLOE:\n- La duración será la establecida en la normativa vigente en el momento de su nombramiento [1].\n- Las Administraciones educativas podrán prorrogar su mandato, por un periodo máximo de un año, si la finalización se produce en el curso escolar de entrada en vigor de dicha Ley [1].\n\nActualizaciones: El Decreto 152/2020 fue modificado por el Decreto 483/2026, de 31 de agosto [6].",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  },
+  {
+   "id": "fuera-paella",
+   "tema": "Fuera de ámbito",
+   "q": "¿Cuál es la receta de la paella valenciana?",
+   "fragmentos": [
+    "LO 1/1996 (protección jurídica del menor) · Artículo 33. Administración de medicamentos",
+    "Ley 4/2021 (infancia y adolescencia de Andalucía) · Artículo 4. Valor social de la infancia",
+    "Decreto 227/2011 (libros de texto) · Artículo 19. Vigencia de la selección de los libros de texto en los centros docentes sostenidos con fondos públicos",
+    "RD 278/2023 (calendario de implantación FP) · Disposición transitoria primera. Vigencia de los catálogos y registros del sistema",
+    "Ley 12/2007 (igualdad de género en Andalucía) · Artículo 17. Formación del profesorado",
+    "Orden 20/08/2010 (funcionamiento y horarios IES) · Disposición transitoria única. Vigencia de los Proyectos de",
+    "RD 278/2023 (calendario de implantación FP) · Disposición transitoria segunda. Vigencia de la ordenación de los certificados de profesionalidad",
+    "Decreto 227/2011 (libros de texto) · Artículo 12. Vigencia de la inscripción en el Registro",
+    "RD 1558/2005 (centros integrados de FP) · Disposición transitoria segunda. Vigencia de las ofertas actuales",
+    "RD 659/2023 (Sistema de FP) · Disposición transitoria segunda. Vigencia de la ordenación de los títulos de formación profesional"
+   ],
+   "busqueda": [],
+   "respuesta": "Lo siento, pero los fragmentos de normativa proporcionados no contienen información sobre recetas de cocina ni sobre la paella valenciana. Solo contienen información relativa a la protección jurídica del menor, la infancia en Andalucía, la selección de libros de texto, la formación del profesorado, la implantación de la FP y el funcionamiento de los centros educativos.",
+   "fallos": [],
+   "avisos": [],
+   "ok": true
+  }
+ ]
+}
