@@ -97,3 +97,31 @@ if (existsSync('data/fp/titulos.json')) {
   writeFileSync('site/data/fp.json', JSON.stringify(fp));
   console.log(`${fp.length} títulos de FP, ${conRd.size} reales decretos con currículo descargado, ${Object.keys(vig).length} con redacción vigente; ${fp.filter(t => t.cambios).length} títulos con modificaciones o correcciones posteriores`);
 }
+
+// Materias de ESO y Bachillerato: artículos donde aparece cada materia con su nombre oficial. Se buscan primero
+// los nombres más largos y se tapan, para que «Tecnología» no cuente donde dice «Tecnología e Ingeniería I».
+if (existsSync('data/materias.json')) {
+  const cfg = JSON.parse(readFileSync('data/materias.json', 'utf8'));
+  const normasM = new Set(cfg.normas);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const orden = [...cfg.materias].sort((a, b) => b.nombre.length - a.nombre.length);
+  // «Matemáticas» no cuenta donde dice «Matemáticas A» si «Matemáticas A» es otra materia de la lista.
+  const variantes = n => cfg.materias.some(m => /^(?:I|II|A|B)$/.test(m.nombre.slice(n.length + 1)) && m.nombre.startsWith(n + ' '));
+  const re = n => new RegExp(`(?<![\\p{L}])${esc(n)}(?![\\p{L}]${variantes(n) ? '|\\s+(?:I|II|A|B)\\b' : ''})`, 'gu');
+  const tapar = (cfg.tapar || []).map(re);
+  const res = orden.map(m => ({ ...m, re: re(m.nombre), refs: [] }));
+  for (const a of articulos) {
+    if (!normasM.has(a.n)) continue;
+    let txt = `${a.t || ''}\n${a.x}\n${(a.m || []).map(m => m.nuevo || '').join('\n')}`.replace(/\s+/g, ' ');
+    for (const t of tapar) txt = txt.replace(t, '·');
+    for (const m of res) {
+      if (m.re.test(txt)) { m.refs.push([a.n, a.r]); txt = txt.replace(m.re, '·'); }
+      m.re.lastIndex = 0;
+    }
+  }
+  const salida = cfg.materias.map(m => { const r = res.find(x => x.nombre === m.nombre); return { nombre: m.nombre, etapas: m.etapas, refs: r.refs }; });
+  const sin = salida.filter(m => !m.refs.length).map(m => m.nombre);
+  if (sin.length) console.warn(`Aviso: materias sin ningún artículo en el texto: ${sin.join(', ')}`);
+  writeFileSync('site/data/materias.json', JSON.stringify(salida));
+  console.log(`${salida.length} materias de ESO y Bachillerato localizadas en el articulado`);
+}

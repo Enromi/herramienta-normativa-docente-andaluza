@@ -8,7 +8,7 @@
     "fp": "node scripts/fetch_fp.mjs",
     "build": "node scripts/build.mjs",
     "novedades": "node scripts/check_novedades.mjs",
-    "test": "node --test scripts/lib.test.mjs scripts/fp_lib.test.mjs",
+    "test": "node --test scripts/lib.test.mjs scripts/fp_lib.test.mjs scripts/buscador.test.mjs",
     "fp-vigente": "node scripts/fp_vigente.mjs"
   },
   "dependencies": {
