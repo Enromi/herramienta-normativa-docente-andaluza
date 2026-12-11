@@ -1,0 +1,6 @@
+# BOE-A-2010-13995 Real Decreto 1126/2010, de 10 de septiembre, por el que se modifica el Real Decreto 1631/2009, de 30 de octubre, por el que se establece el título de Técnico en Gestión Administrativa y se fijan sus enseñanzas mínimas.
+estado_consolidacion:  | identificador,origen_legislativo,departamento,rango,fecha_disposicion,numero_oficial,titulo,diario,fecha_publicacion,diario_numero,seccion,subseccion,pagina_inicial,pagina_final,suplemento_pagina_inicial,suplemento_pagina_final,url_pdf,url_epub,url_pdf_catalan,url_pdf_euskera,url_pdf_gallego,url_pdf_valenciano,estatus_legislativo,fecha_vigencia,estatus_derogacion,fecha_derogacion,judicialmente_anulada,fecha_anulacion,vigencia_agotada,estado_consolidacion,letra_imagen,suplemento_letra_imagen,url_eli
+## anteriores
+  BOE-A-2009-19148 [MODIFICA|270] las disposiciones finales 1, 2, lo indicado del art. 10 y de los anexos 1, 2, y 5 del Real Decreto 1631/2009, de 30 de octubre
+## posteriores
+## consolidado metadatos: 404
