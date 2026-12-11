@@ -71,7 +71,7 @@
     { "id": "permanencia", "tema": "Profesorado", "q": "¿Cuántas horas de obligada permanencia en el centro tiene el profesorado de secundaria?",
       "articulos": ["o-funcionamiento|Artículo 13"], "debe": ["treinta|30"] },
     { "id": "fallecimiento", "tema": "Profesorado", "tipo": "vigencia", "q": "¿Cuántos días de permiso tiene un funcionario por fallecimiento de su padre?",
-      "articulos": ["trebep|Artículo 48"], "debe": ["diez dias|10 dias", "42/2026"] },
+      "articulos": ["trebep|Artículo 48"], "debe": ["diez dias|10 dias", "42/2026"], "no": ["3/2007"] },
     { "id": "asuntos-propios", "tema": "Profesorado", "q": "¿Cuántos días de asuntos particulares tiene un funcionario al año?",
       "articulos": [["trebep|Artículo 48", "trebep|Disposición adicional decimotercera"]], "debe": ["seis|6"] },
     { "id": "tutoria-funciones", "tema": "Profesorado", "tipo": "vigencia", "q": "¿Cuáles son las funciones de la tutoría en un instituto?",

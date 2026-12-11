@@ -311,9 +311,12 @@ function buscaArticulos(ts, q = ULTQ, max = 10) {
     const tTok = toks(a.t).length || 1;
     // Normas solo supletorias en Andalucía (RD 732/1995) y artículos que solo modifican otra norma («Modificación de la
     // Orden…»: su contenido ya figura, como redacción vigente, en el artículo modificado) bajan.
+    // En las normas que el BOE consolida, esos artículos modificadores ya están incorporados al texto de la norma
+    // modificada y su redacción puede estar superada (LO 3/2007 modificando la antigua Ley 30/1984): no se usan.
+    if (/^modificaci/.test(tt) && n.texto?.consolidado) return null;
     const fSup = supletoria(n) ? .5 : 1, fMod = /^modificaci/.test(tt) ? .6 : 1;
     return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt * fSup * fMod };
-  });
+  }).filter(Boolean);
   // Artículos que recogen las materias nombradas: suben aunque solo las citen una vez en una lista larga. Más aún
   // los que ordenan la etapa o el curso («Organización del cuarto curso»), que es donde se dice dónde se cursa cada una.
   if (mats.length) {

@@ -80,6 +80,13 @@ Al buscar, la web envía la pregunta y los artículos encontrados a un pequeño 
   4. En GitHub, en **Settings > Secrets and variables > Actions > New repository secret**, crea `CLOUDFLARE_API_TOKEN` (el token) y `CLOUDFLARE_ACCOUNT_ID` (el identificador).
   5. En **Actions > Desplegar asistente IA > Run workflow**. El flujo despliega el asistente, lo prueba, escribe su dirección en `site/config.js` y vuelve a publicar la web.
 
+## Control de calidad del asistente
+
+- `evaluacion/casos.json`: banco de preguntas reales por temas. Para cada una, los artículos que deben llegar al asistente y los datos que debe contener la respuesta (y lo que no). Añade aquí cada pregunta que falle.
+- `npm test` comprueba en cada cambio, sin IA, que el buscador entrega los artículos necesarios para todas las preguntas.
+- **Actions > Evaluar asistente > Run workflow** pasa el banco por la IA con el código del worker de la rama elegida (sin publicarlo) y revisa cada respuesta: citas válidas, datos clave, avisos de modificaciones, reformas futuras, normas derogadas o en tramitación y preguntas ajenas a la normativa. El informe queda en el resumen de la ejecución. Gasta cupo diario gratuito de Workers AI: lánzalo a mano tras cambiar el buscador, el worker o el modelo. Con el campo «modelo» se puede comparar otro modelo de Workers AI.
+- Último resultado completo en `evaluacion/resultados/ultimo.md`.
+
 ## Próximas fases
 
 - Seguir ampliando el catálogo: instrucciones de inicio de curso, permisos y licencias del profesorado andaluz, plurilingüismo.
