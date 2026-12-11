@@ -32,6 +32,14 @@ La web indica en cada artículo si su texto es el vigente y qué norma lo cambi�
 - **Detección**: la revisión semanal destaca en su aviso las disposiciones que citan una norma del catálogo. Para lo publicado antes, el flujo *Barrido de modificaciones en el BOJA* (pestaña Actions, lanzamiento manual) recorre los boletines de los años que se indiquen y abre un aviso con lo encontrado.
 - **Asistente IA**: recibe junto a cada artículo su estado de vigencia, responde con la redacción vigente y termina con una línea «Actualizaciones:» cuando la respuesta depende de un artículo modificado.
 
+### Títulos de FP: redacción vigente
+
+El BOE no publica texto consolidado de los reales decretos de títulos de FP, así que `scripts/fp_vigente.mjs` (cada lunes, tras `npm run fp`) lo construye:
+
+- Comprueba que el real decreto enlazado es el que establece el título (si no, lo busca por su número y fecha con la dirección ELI del BOE).
+- Parte del texto original del BOE y le aplica, por orden de publicación, todo lo que su análisis enumera después: reales decretos que actualizan el título (artículos y módulos sustituidos entre comillas), correcciones de errores («donde dice… debe decir…»), también las de las normas modificadoras, y los cambios comunes de los RD 497 a 500/2024, de los que se extrae y se enseña la parte que afecta a cada título.
+- Resultado en `data/fp/vigente/<BOE>.json`: artículos y módulos con su redacción vigente, quién la cambió y la redacción original; la web marca cada módulo o artículo actualizado y permite comparar con el texto original.
+
 ## Añadir una norma
 
 1. Añade una entrada a `data/normas.json` con `id`, títulos, `ambito`, `etapas`, `temas`, `puntos` y `fuente`:

@@ -38,6 +38,9 @@ jobs:
       - name: Descargar el currículo de los títulos de FP
         continue-on-error: true
         run: npm run fp 2>&1 | tee fp.log
+      - name: Redacción vigente de los títulos de FP (modificaciones y correcciones de errores)
+        continue-on-error: true
+        run: npm run fp-vigente 2>&1 | tee fp-vigente.log
       - run: npm run build
       - name: Revisar sumarios BOE y BOJA
         run: npm run novedades

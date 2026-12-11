@@ -250,7 +250,7 @@ function buscaArticulos(ts, q = ULTQ) {
     const fEt = et ? (n.etapas.includes(et) ? (n.etapas.length === 1 ? 1.5 : 1.1) : .6) : 1;
     // Título del artículo: más peso cuanto más de él coincide con la pregunta («Título de Bachiller» frente a «Obtención del título de Bachiller desde otras enseñanzas»).
     const tTok = toks(a.t).length || 1;
-    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : 1) * (a.d ? .3 : 1) * fEt };
+    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt };
   }).sort((x, y) => y.s - x.s).slice(0, 40)
     // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
     .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
@@ -283,7 +283,7 @@ function extracto(x, ts, max = 600) {
   const ini = Math.max(0, x.lastIndexOf("\n", best) + 1 > best - 250 ? x.lastIndexOf("\n", best) + 1 : best - 200);
   return (ini ? "… " : "") + x.slice(ini, ini + max) + (ini + max < x.length ? " …" : "");
 }
-const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">${n.ambito === "Estatal" ? "BOE · Estatal" : "BOJA · Andalucía"}</span>` + (n.estado === "tramitacion" ? `<span class="tag tram">En tramitación, no vigente</span>` : "") + (n.texto ? "" : `<span class="tag pend">Sin texto literal aún</span>`);
+const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">${n.ambito === "Estatal" ? "BOE · Estatal" : "BOJA · Andalucía"}</span>` + (n.estado === "tramitacion" ? `<span class="tag tram">En tramitación, no vigente</span>` : n.estado === "derogada" ? `<span class="tag der">Derogada</span>` : "") + (n.texto ? "" : `<span class="tag pend">Sin texto literal aún</span>`);
 const nombreCorto = n => (n.titulo.match(/^(.*?\d{4}(?:, de \d+ de [a-z]+(?: de \d{4})?)?)/i) || [, n.corto])[1];
 const fechaES = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
 const vigenteDe = a => (a.m || []).find(m => m.vigente);
@@ -409,7 +409,7 @@ async function vNorma(id, art) {
   const arts = A.filter(a => a.n === id);
   return `<p class="crumbs"><a href="#/">Inicio</a> › <a href="#/normas">Normas</a> › ${E(n.corto)}</p>
   <div class="tags">${tags(n)}</div><h1>${E(n.corto)}</h1><p class="lead">${E(n.titulo)}</p>
-  ${n.estado === "tramitacion" ? `<p class="warn">Esta norma no está en vigor. Se incluye para seguir su tramitación.</p>` : ""}
+  ${n.estado === "tramitacion" ? `<p class="warn">Esta norma no está en vigor. Se incluye para seguir su tramitación.</p>` : n.estado === "derogada" ? `<p class="warn">Esta norma está derogada${n.derogada_por ? ` por ${E(n.derogada_por)}` : ""}. Se mantiene solo como referencia: no la apliques.</p>` : ""}
   <div class="meta"><div><b>Publicación</b>${E(n.diario)}</div><div><b>Etapas</b>${n.etapas.map(E).join(", ")}</div><div><b>Texto</b>${n.texto ? `${n.texto.articulos} artículos · ${n.texto.consolidado ? `consolidado${n.texto.actualizado ? " a " + fecha8(n.texto.actualizado) : ""}, con todas sus modificaciones` : "versión original publicada"}` : "Solo resumen por ahora"}</div><div><b>Fuente oficial</b><a href="${E(n.enlace)}" target="_blank" rel="noopener">Abrir en el diario oficial</a></div></div>
   <p>${E(n.resumen)}</p>
   ${historialHtml(n, arts)}
@@ -475,7 +475,7 @@ function buscaTitulos(ts, max = 6) {
     .filter(h => h.s >= .67).sort((a, b) => b.s - a.s).slice(0, max).map(h => h.t);
 }
 function filaTitulo(t) {
-  return `<li><a href="#/fp/${t.id}"><strong>${E(t.nombre)}</strong><small>${E(t.grado_texto)}${t.familia ? " · " + E(t.familia) : ""}${t.horas ? ` · ${t.horas} horas` : ""} · ${t.modulos.length} módulos</small></a></li>`;
+  return `<li><a href="#/fp/${t.id}"><strong>${E(t.nombre)}</strong><small>${E(t.grado_texto)}${t.familia ? " · " + E(t.familia) : ""}${t.horas ? ` · ${t.horas} horas` : ""} · ${t.modulos.length} módulos${t.cambios ? ` · <span class="actz">actualizado con ${t.cambios} ${t.cambios === 1 ? "cambio posterior" : "cambios posteriores"}</span>` : ""}</small></a></li>`;
 }
 async function vFP() {
   if (!FP) { $("#main").innerHTML = `<p class="empty">Cargando los títulos de FP…</p>`; await cargaTitulos(); }
@@ -506,32 +506,149 @@ function moduloHtml(txt) {
   cierra();
   return out.join("");
 }
+// Redacción vigente de un real decreto de título (data/fp/vigente/<BOE>.json): artículos y módulos con los
+// cambios de las normas posteriores ya aplicados, y la lista de esas normas.
+const VIG = {};
+function cargaVig(id) {
+  if (!VIG[id]) VIG[id] = fetch(`data/fp/vigente/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  return VIG[id];
+}
+const boeUrl = id => `https://www.boe.es/buscar/doc.php?id=${id}`;
+function diffOps(A, B) {
+  const n = A.length, m = B.length;
+  if (n * m > 3e6) return null;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { out.push(["=", A[i]]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) out.push(["-", A[i++]]);
+    else out.push(["+", B[j++]]);
+  }
+  while (i < n) out.push(["-", A[i++]]);
+  while (j < m) out.push(["+", B[j++]]);
+  return out;
+}
+// Línea cambiada: se marcan solo las palabras que cambian.
+function diffPalabras(a, b) {
+  const ops = diffOps(a.split(/(\s+)/), b.split(/(\s+)/));
+  if (!ops) return `<del>${E(a)}</del> <ins>${E(b)}</ins>`;
+  return ops.map(([t, w]) => t === "=" ? E(w) : t === "+" ? `<ins>${E(w)}</ins>` : `<del>${E(w)}</del>`).join("");
+}
+// Diferencias entre la redacción original y la vigente: líneas añadidas, suprimidas y cambiadas.
+function diffHtml(a, b) {
+  // Se comparan las líneas sin su letra o número de lista: un criterio que solo cambia de letra no es un cambio.
+  const sp = s => s.split("\n").map(l => l.replace(/\s+/g, " ").trim());
+  const clave = l => l.replace(/^([a-zñ]|\d{1,2})[).]\s+/i, "");
+  const A = sp(a), B = sp(b);
+  const ops = diffOps(A.map(clave), B.map(clave));
+  if (!ops) return `<p class="nota">El texto es demasiado largo para compararlo aquí.</p>`;
+  // Recupera el texto completo (con su letra) de cada línea.
+  let ia = 0, ib = 0;
+  const full = ops.map(([t]) => t === "=" ? ["=", B[ib++], ia++] : t === "-" ? ["-", A[ia++]] : ["+", B[ib++]]);
+  const VACIAS = new Set("se han ha de la el los las y en del un una a al que con por para sus su o e lo".split(" "));
+  const pal = x => clave(x).toLowerCase().split(" ").filter(w => !VACIAS.has(w));
+  const parecidas = (x, y) => { const px = new Set(pal(x)), py = pal(y); return py.length > 0 && py.filter(w => px.has(w)).length >= Math.max(2, Math.max(px.size, py.length) * 0.6); };
+  const out = [];
+  for (let k = 0; k < full.length;) {
+    if (full[k][0] === "=") { out.push(`<p class="eq">${E(full[k][1])}</p>`); k++; continue; }
+    const del = [], ins = [];
+    while (k < full.length && full[k][0] === "-") del.push(full[k++][1]);
+    while (k < full.length && full[k][0] === "+") ins.push(full[k++][1]);
+    const n = Math.max(del.length, ins.length);
+    for (let q = 0; q < n; q++) {
+      const d = del[q], i = ins[q];
+      if (d != null && i != null && parecidas(d, i)) out.push(`<p class="chg">${diffPalabras(d, i)}</p>`);
+      else { if (d != null) out.push(`<p class="del">${E(d)}</p>`); if (i != null) out.push(`<p class="ins">${E(i)}</p>`); }
+    }
+  }
+  return `<div class="diff">${out.join("")}</div>`;
+}
+const fechaCorta = f => f ? f.split("-").reverse().join("/") : "";
+// Aviso de cambios de un artículo o módulo: quién le dio la redacción vigente y qué se corrigió.
+function avisoCambios(x, tipoTexto) {
+  if (!x?.cambios?.length) return "";
+  const li = x.cambios.map(c => {
+    const lk = `<a href="${boeUrl(c.id)}" target="_blank" rel="noopener">${E(c.norma)}</a>${c.fecha ? ` (BOE ${fechaCorta(c.fecha)})` : ""}`;
+    if (c.tipo === "sustituye") return `<li><b>Nueva redacción</b> dada por ${lk}.</li>`;
+    if (c.tipo === "añade") return `<li><b>Añadido</b> por ${lk}.</li>`;
+    return `<li><b>Corregido</b> por ${lk}: donde decía «${E(c.dice)}» ahora dice «${E(c.debe)}».</li>`;
+  }).join("");
+  return `<div class="aviso mod"><p><b>Redacción vigente.</b> Este ${tipoTexto} ya incluye los cambios publicados después del real decreto original:</p><ul>${li}</ul>${x.nombre_anterior ? `<p>Antes se llamaba «${E(x.nombre_anterior)}».</p>` : ""}${x.original ? `<details><summary>Ver qué ha cambiado respecto al texto original</summary><p class="nota">En verde, lo que se añade o cambia; tachado en rojo, lo que se suprime.</p>${diffHtml(x.original, x.texto)}</details>` : ""}</div>`;
+}
+// Normas posteriores al real decreto, con lo que se ha incorporado y lo que hay que consultar aparte.
+function historialFP(V) {
+  if (!V?.historial?.length) return `<p class="nota">El análisis del BOE no recoge normas posteriores que modifiquen o corrijan este real decreto.</p>`;
+  const etiqueta = { modifica: "Modificación", correccion: "Corrección de errores", desarrollo: "Desarrollo (currículo del Ministerio)", deroga: "Derogación parcial", anula: "Sentencia", otro: "Otra relación" };
+  const orden = [...V.historial].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+  return `<ul class="hist-fp">${orden.map(h => {
+    const ap = h.aplicado;
+    const partes = [];
+    if (ap?.arts?.length) partes.push(`artículos ${[...new Set(ap.arts)].join(", ")}`);
+    if (ap?.mods?.length) partes.push(`módulos ${[...new Set(ap.mods)].join(", ")}`);
+    let estado = "";
+    if (partes.length) estado = `<span class="ok">✓ Incorporado en esta página: ${E(partes.join("; "))}.</span>`;
+    else if (h.tipo === "correccion" && ap?.correcciones) estado = `<span class="ok">✓ Corrección incorporada.</span>`;
+    else if (h.tipo === "desarrollo") estado = `Currículo del Ministerio para su ámbito de gestión (Ceuta, Melilla, centros en el exterior). En Andalucía rige la orden de la Consejería.`;
+    else if (h.tipo === "deroga") estado = `Deroga ${E(h.rel.replace(/,?\s*por .*$/, "").trim() || "parte del real decreto")}.`;
+    else if (h.modo === "B") estado = `Cambio común a un grupo de títulos: se resume abajo lo que afecta a este.`;
+    else if (h.tipo === "correccion" && h.de) estado = `Corrige la norma modificadora (${E(h.de)}).`;
+    const pend = (h.pendientes || []).map(p => `<div class="par"><p class="nota">${E(p.contexto)}</p><p><b>Donde dice:</b> «${E(p.dice)}»</p><p><b>Debe decir:</b> «${E(p.debe)}»</p></div>`).join("");
+    const det = [
+      pend ? `<details><summary>Correcciones que afectan a tablas o partes que esta página no muestra (${h.pendientes.length})</summary>${pend}</details>` : "",
+      h.texto ? `<details><summary>Texto de los cambios que afectan a este título</summary><div class="txtfp">${h.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}</div></details>` : "",
+      h.anexo ? `<details><summary>Anexo propio de este título en esa norma</summary><div class="txtfp">${h.anexo.split("\n").map(l => `<p>${E(l)}</p>`).join("")}</div></details>` : "",
+      h.relacionadas?.length ? `<p class="nota">Cambios posteriores en esa norma: ${h.relacionadas.map(r => `${E(r.palabra.charAt(0) + r.palabra.slice(1).toLowerCase())} ${E(r.rel.replace(/^,\s*/, ""))} (<a href="${boeUrl(r.id)}" target="_blank" rel="noopener">ver en el BOE</a>)`).join("; ")}.</p>` : "",
+    ].join("");
+    return `<li class="hfp"><div><span class="tag${h.tipo === "modifica" || h.tipo === "correccion" ? " mod" : ""}">${etiqueta[h.tipo] || "Relación"}</span> <small>${h.fecha ? fechaES(h.fecha) : ""}</small></div>
+      <p><a href="${boeUrl(h.id)}" target="_blank" rel="noopener"><strong>${E(h.norma)}</strong></a>${h.rel ? ` — ${E(h.palabra.toLowerCase())} ${E(h.rel.replace(/^,\s*/, ""))}` : ""}</p>${estado ? `<p class="nota">${estado}</p>` : ""}${det}</li>`;
+  }).join("")}</ul>`;
+}
 async function vTituloFP(id, mod) {
   if (!FP) { $("#main").innerHTML = `<p class="empty">Cargando el título…</p>`; await cargaTitulos(); }
   const t = FP.find(x => x.id === id);
   if (!t) return `<h1>Título no encontrado</h1><p><a href="#/fp">Volver a los títulos de FP</a></p>`;
-  // Orden de preferencia: RD que actualizan el título, RD del título y RD con módulos comunes (659/2023, 497-500/2024).
-  const fuentes = (await Promise.all([...(t.rd_extra || []), t.rd_boe, ...COMUNES_FP].filter(Boolean).map(cargaRD))).filter(Boolean);
-  const rd = fuentes.find(r => r.id === t.rd_boe);
+  const base = t.base || t.rd_boe;
+  // Redacción vigente del RD del título y de los RD con módulos comunes; si aún no está generada, texto original.
+  const [V, ...VC] = await Promise.all([base, ...COMUNES_FP].map(i => i ? cargaVig(i) : null));
+  const antiguos = V ? [] : (await Promise.all([...(t.rd_extra || []), t.rd_boe].filter(Boolean).map(cargaRD))).filter(Boolean);
+  const comunesOrig = VC.every(Boolean) ? [] : (await Promise.all(COMUNES_FP.map(cargaRD))).filter(Boolean);
+  const fuentes = [V, ...antiguos, ...VC, ...comunesOrig].filter(Boolean);
   const ficha = c => { const de = fuentes.find(r => r.modulos?.[c]); return de ? { m: de.modulos[c], de } : null; };
   const cursos = [...new Set(t.modulos.map(m => m.curso))];
   const total = c => t.modulos.filter(m => m.curso === c).reduce((s, m) => s + (m.horas || 0), 0);
-  const rdLink = t.rd_boe ? `https://www.boe.es/buscar/doc.php?id=${t.rd_boe}` : null;
+  const rdLink = base ? boeUrl(base) : null;
   const tipoN = { rd: "Real decreto (título y currículo básico estatal)", orden: "Orden de la Consejería (currículo en Andalucía)", correccion: "Corrección de errores", decreto: "Decreto andaluz", otro: "Otros documentos" };
+  const art = re => V?.articulos?.find(a => re.test(a.titulo));
+  const comp = art(/^Competencia general/i), ent = art(/^Entorno profesional/i);
+  const nCambios = V ? V.historial.filter(h => h.tipo === "modifica" || h.tipo === "correccion").length : 0;
+  const modHtml = m => {
+    const f = ficha(m.codigo);
+    if (!f) return `<p class="nota">${sinFichaFP(m.codigo) || (base && !V && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados (los de 2007 y algunos de 2008-2010 solo publican sus anexos en PDF).")}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`;
+    const vig = !!f.de.historial;
+    return `${avisoCambios(f.m, "módulo")}${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (${vig ? (f.m.cambios ? "redacción vigente: texto del BOE con los cambios indicados arriba ya aplicados" : "texto del BOE; ninguna norma posterior ha cambiado este módulo") : "texto original publicado en el BOE"}).</p>`;
+  };
+  const yaListados = new Set(t.normativa.map(n => (n.texto.match(/Real Decreto\s+(\d+\/\d{4})/i) || [])[1]).filter(Boolean));
   return `<p class="crumbs"><a href="#/">Inicio</a> › <a href="#/fp">Títulos de FP</a> › ${E(t.nombre)}</p>
-  <div class="tags"><span class="tag">${E(t.grado_texto)}</span>${(t.familias || [t.familia]).filter(Boolean).map(f => `<span class="tag">${E(f)}</span>`).join("")}</div><h1>${E(t.nombre)}</h1>
-  <div class="meta"><div><b>Duración</b>${t.horas ? t.horas + " horas" : "—"}</div><div><b>Módulos</b>${t.modulos.length}</div><div><b>Real decreto</b>${rdLink ? `<a href="${rdLink}" target="_blank" rel="noopener">Abrir en el BOE</a>` : "—"}</div><div><b>Ficha oficial</b><a href="${E(t.ficha_junta)}" target="_blank" rel="noopener">Junta de Andalucía</a>${t.todofp ? ` · <a href="${E(t.todofp)}" target="_blank" rel="noopener">TodoFP</a>` : ""}</div></div>
-  ${t.competencia ? `<p>${E(t.competencia)}</p>` : ""}
-  ${t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
+  <div class="tags"><span class="tag">${E(t.grado_texto)}</span>${(t.familias || [t.familia]).filter(Boolean).map(f => `<span class="tag">${E(f)}</span>`).join("")}${nCambios ? `<span class="tag mod">Actualizado con ${nCambios} ${nCambios === 1 ? "cambio" : "cambios"} posteriores</span>` : ""}</div><h1>${E(t.nombre)}</h1>
+  <div class="meta"><div><b>Duración</b>${t.horas ? t.horas + " horas" : "—"}</div><div><b>Módulos</b>${t.modulos.length}</div><div><b>Real decreto</b>${rdLink ? `<a href="${rdLink}" target="_blank" rel="noopener">${E(V?.num ? `RD ${V.num}` : "Abrir en el BOE")}</a>` : "—"}</div><div><b>Ficha oficial</b><a href="${E(t.ficha_junta)}" target="_blank" rel="noopener">Junta de Andalucía</a>${t.todofp ? ` · <a href="${E(t.todofp)}" target="_blank" rel="noopener">TodoFP</a>` : ""}</div></div>
+  ${V && nCambios ? `<p class="aviso ok"><b>Información actualizada.</b> El currículo y el articulado de esta página son la redacción vigente: el texto original del real decreto con las ${nCambios} modificaciones y correcciones de errores publicadas después ya aplicadas. Cada módulo o artículo cambiado lo indica y permite comparar con el texto original. <a href="#cambios-fp">Ver los cambios</a>.</p>` : ""}
+  ${t.base_corregida ? `<p class="aviso inf">El enlace oficial de este título apuntaba a otro real decreto (${E(t.base_corregida)}); se usa el que establece el título.</p>` : ""}
+  ${comp ? `<h2>Competencia general</h2>${avisoCambios(comp, "artículo")}<p>${E(comp.texto)}</p>` : t.competencia ? `<p>${E(t.competencia)}</p>` : ""}
+  ${ent?.cambios ? `<details class="puntosd"><summary>Entorno profesional y salidas (redacción vigente)</summary>${avisoCambios(ent, "artículo")}${ent.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}</details>` : t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${ent ? `${avisoCambios(ent, "artículo")}${ent.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}` : t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
   <h2>Módulos profesionales y horas en Andalucía</h2>
-  <p class="nota">Pulsa un módulo para ver sus resultados de aprendizaje, criterios de evaluación y contenidos básicos según el real decreto estatal. La orden andaluza mantiene esos resultados y criterios y desarrolla los contenidos y orientaciones: consúltala en la normativa de abajo.</p>
-  ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> ${E(m.nombre)} <span class="h">${m.horas ?? "—"} h</span></summary>${f ? `${moduloHtml(f.m.texto)}<p class="nota">Fuente: <a href="${E(f.de.url)}" target="_blank" rel="noopener">${E(f.de.titulo.split(",")[0])}</a> (texto original publicado en el BOE).</p>` : `<p class="nota">${sinFichaFP(m.codigo) || (t.rd_boe && !t.rd_texto ? "El currículo de este real decreto aún no está descargado en esta versión de la web." : "No se ha encontrado la ficha de este módulo en los reales decretos descargados.")}${rdLink ? ` Consúltalo en el <a href="${rdLink}" target="_blank" rel="noopener">real decreto del título</a>.` : ""}</p>`}</details>`; }).join("")}</div>`).join("")}
+  <p class="nota">Pulsa un módulo para ver sus resultados de aprendizaje, criterios de evaluación y contenidos básicos según el real decreto estatal, en su redacción vigente. La orden andaluza mantiene esos resultados y criterios y desarrolla los contenidos y orientaciones: consúltala en la normativa de abajo.</p>
+  ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> <span>${E(m.nombre)}${f?.m?.cambios ? ` <span class="tag mod">Actualizado</span>` : ""}</span> <span class="h">${m.horas ?? "—"} h</span></summary>${modHtml(m)}</details>`; }).join("")}</div>`).join("")}
+  ${V?.articulos?.length ? `<h2>Real decreto del título: articulado vigente</h2><p class="nota">Texto de ${E(V.titulo.split(",")[0])} con las modificaciones posteriores aplicadas. ${V.articulos.filter(a => a.cambios).length ? `${V.articulos.filter(a => a.cambios).length} artículos tienen una redacción distinta de la original.` : "Ningún artículo ha cambiado de redacción completa; los cambios por apartados se explican en la lista de abajo."}</p>
+  <div class="mods">${V.articulos.map(a => `<details class="mod"><summary><span class="cod">${E(a.ref.replace(/^Artículo\s+/, "Art. "))}</span> <span>${E(a.titulo)}${a.cambios ? ` <span class="tag mod">${a.cambios.some(c => c.tipo !== "corrige") ? "Nueva redacción" : "Corregido"}</span>` : ""}</span> <span></span></summary>${avisoCambios(a, "artículo")}<div class="txtfp">${a.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}</div></details>`).join("")}</div>` : ""}
+  ${V ? `<h2 id="cambios-fp">Cambios en la normativa estatal del título</h2><p class="nota">Según el análisis del BOE de ${E(V.titulo.split(",")[0])}: modificaciones, correcciones de errores (también las de las normas modificadoras) y desarrollo. Lo que cambia artículos o módulos completos ya está aplicado arriba; los cambios por apartados o de tablas se muestran aquí.</p>${historialFP(V)}` : ""}
   <h2>Normativa del título</h2>
-  <ul class="list">${t.normativa.map(n => `<li><a href="${E(n.enlace)}" target="_blank" rel="noopener"><strong>${E(n.texto)}</strong><small>${E(tipoN[n.tipo] || "")}</small></a></li>`).join("")}${t.todofp_boe.filter(b => /Modificaci|Actualizaci|Correci/.test(b.texto)).map(b => `<li><a href="${E(b.enlace)}" target="_blank" rel="noopener"><strong>${E(b.texto)}</strong><small>BOE · según TodoFP</small></a></li>`).join("")}</ul>
+  <ul class="list">${base && V?.num && !yaListados.has(V.num) ? `<li><a href="${rdLink}" target="_blank" rel="noopener"><strong>${E(nombreCortoFP(V.titulo))}</strong><small>Real decreto que establece el título (BOE)</small></a></li>` : ""}${t.normativa.map(n => `<li><a href="${E(n.enlace)}" target="_blank" rel="noopener"><strong>${E(n.texto)}</strong><small>${E(tipoN[n.tipo] || "")}</small></a></li>`).join("")}${V ? V.historial.filter(h => (h.tipo === "modifica" || h.tipo === "correccion") && !yaListados.has((h.norma.match(/Real Decreto\s+(\d+\/\d{4})/i) || [])[1])).map(h => `<li><a href="${boeUrl(h.id)}" target="_blank" rel="noopener"><strong>${E(h.norma)}</strong><small>${h.tipo === "correccion" ? "Corrección de errores" : "Modifica el real decreto del título"} · BOE ${fechaCorta(h.fecha)}</small></a></li>`).join("") : t.todofp_boe.filter(b => /Modificaci|Actualizaci|Correci/.test(b.texto)).map(b => `<li><a href="${E(b.enlace)}" target="_blank" rel="noopener"><strong>${E(b.texto)}</strong><small>BOE · según TodoFP</small></a></li>`).join("")}</ul>
   <h2>Normativa general de FP que también se aplica</h2>
   <ul class="list">${normasFP(t).map(([id, por]) => { const n = porId(id); return n ? `<li><a href="#/norma/${n.id}"><strong>${E(n.corto)}</strong><small>${E(por)}</small><span class="tags">${tags(n)}</span></a></li>` : ""; }).join("")}</ul>
   <p class="nota">${t.rd_2024?.length ? "Este título figura en la lista de títulos que el real decreto de 2024 adapta a la Ley Orgánica 3/2022 de FP (formación en empresa, módulos comunes nuevos, proyecto intermodular y horas). " : ""}La distribución horaria de esta página es la que publica la Junta para Andalucía.</p>`;
 }
+const nombreCortoFP = t => (t.match(/^(.*?\d{4},? de \d+ de [a-záéíóú]+)/i) || [, t])[1];
 
 // Normas del catálogo que se aplican a un título además de su real decreto y su orden: el RD de 2024 que lo
 // adapta a la Ley 3/2022 (si el título está en su lista), la ordenación estatal y andaluza de la FP.
@@ -668,8 +785,8 @@ function textoParaIA(a) {
 // Conversación con el asistente: la primera pregunta usa los artículos de la búsqueda; las de seguimiento
 // buscan de nuevo (pregunta nueva + contexto de la anterior), conservan los artículos citados y envían el historial.
 let CONV = null;
-const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion", k: { tipo: "art", n: n.id, r: h.a.r } }; };
-const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion", k: { tipo: "punto", n: h.n.id, i: h.i } });
+const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), k: { tipo: "art", n: n.id, r: h.a.r } }; };
+const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: !["tramitacion", "derogada"].includes(h.n.estado), k: { tipo: "punto", n: h.n.id, i: h.i } });
 const claveFrag = f => JSON.stringify(f.k);
 function formatea(txt, ti, fr) {
   const linea = l => E(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => fr[+k - 1] ? `<a class="cita" href="${E(fr[+k - 1].url)}" data-cita="${ti}-${+k - 1}" title="${E(fr[+k - 1].norma + " · " + fr[+k - 1].ref)}">[${k}]</a>` : m);

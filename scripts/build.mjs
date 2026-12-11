@@ -2,7 +2,7 @@
 //   site/data/corpus.json    fichas de normas con sus puntos clave y su historial de cambios
 //   site/data/articulos.json texto literal troceado por artículos (para el buscador y el asistente),
 //                            con la indicación de qué norma dio la redacción vigente o lo modificó después
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
 const CAMBIOS = existsSync('data/modificaciones.json') ? JSON.parse(readFileSync('data/modificaciones.json', 'utf8')).cambios : [];
@@ -64,6 +64,8 @@ if (existsSync('data/fp/titulos.json')) {
     const r = JSON.parse(readFileSync(`data/fp/rd/${f}`, 'utf8'));
     if (!Object.keys(r.modulos).length) continue;
     conRd.add(r.id);
+    // Si hay redacción vigente de ese real decreto, la web usa esa y no necesita el texto original.
+    if (existsSync(`data/fp/vigente/${f}`)) { if (existsSync(`site/data/fp/rd/${f}`)) unlinkSync(`site/data/fp/rd/${f}`); continue; }
     writeFileSync(`site/data/fp/rd/${f}`, JSON.stringify({ id: r.id, titulo: r.titulo, url: r.url, modulos: r.modulos }));
   }
   // Qué real decreto de 2024 (adaptación a la Ley 3/2022) modifica cada título: el artículo primero de cada uno
@@ -72,12 +74,26 @@ if (existsSync('data/fp/titulos.json')) {
     .map(id => [id, JSON.parse(readFileSync(`data/textos/${id}.json`, 'utf8')).articulos[0].texto]);
   const delGrado = { 'ce-medio': 'rd497-2024', 'ce-superior': 'rd497-2024', basico: 'rd498-2024', medio: 'rd499-2024', superior: 'rd500-2024' };
   const numeros = t => [...new Set(t.normativa.filter(n => n.tipo === 'rd').map(n => n.texto.match(/Real Decreto\s+(\d+\/\d{4})/i)?.[1]).filter(Boolean))];
+  // Redacción vigente de cada real decreto de título (scripts/fp_vigente.mjs) y real decreto comprobado de cada título.
+  const idxVig = existsSync('data/fp/vigente/index.json') ? JSON.parse(readFileSync('data/fp/vigente/index.json', 'utf8')).titulos : {};
+  const vig = {};
+  if (existsSync('data/fp/vigente')) {
+    mkdirSync('site/data/fp/vigente', { recursive: true });
+    for (const f of readdirSync('data/fp/vigente').filter(f => /^BOE-A-.*\.json$/.test(f))) {
+      const v = JSON.parse(readFileSync(`data/fp/vigente/${f}`, 'utf8'));
+      vig[v.id] = v;
+      writeFileSync(`site/data/fp/vigente/${f}`, JSON.stringify(v));
+    }
+  }
   const fp = titulos.map(t => {
     const ns = numeros(t);
+    const b = idxVig[t.id];
+    const v = b && vig[b.base];
+    const cambios = v ? v.historial.filter(h => h.tipo === 'modifica' || h.tipo === 'correccion').length : 0;
     const modifica = listas.filter(([id]) => id === delGrado[t.grado]).filter(([, txt]) => ns.some(n => new RegExp(`Real Decreto ${n.replace('/', '\\/')}\\b`).test(txt))).map(([id]) => id);
-    return { ...t, rd_texto: conRd.has(t.rd_boe), rd_2024: modifica };
+    return { ...t, rd_texto: conRd.has(t.rd_boe), rd_2024: modifica, ...(b ? { base: b.base } : {}), ...(b?.corregido_de ? { base_corregida: b.corregido_de } : {}), cambios };
   });
   console.log(`Títulos de FP con su real decreto de adaptación de 2024 identificado: ${fp.filter(t => t.rd_2024.length).length} de ${fp.length}`);
   writeFileSync('site/data/fp.json', JSON.stringify(fp));
-  console.log(`${fp.length} títulos de FP, ${conRd.size} reales decretos con currículo descargado`);
+  console.log(`${fp.length} títulos de FP, ${conRd.size} reales decretos con currículo descargado, ${Object.keys(vig).length} con redacción vigente; ${fp.filter(t => t.cambios).length} títulos con modificaciones o correcciones posteriores`);
 }
