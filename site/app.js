@@ -127,7 +127,7 @@ const GUIAS = [
 ];
 const EJEMPLOS = ["¿Con cuántas suspensas se promociona en ESO?", "Título de Bachiller con una materia suspensa", "¿Cuándo prescribe una conducta contraria?", "¿Cuántas veces se puede repetir?", "Uso del móvil en el instituto", "Plazo del recurso de alzada"];
 const SIN = { repetir: "permanecer permanencia", repite: "permanecer", repeticion: "permanencia permanecer", veces: "vez", suspensa: "negativa superada", suspensas: "negativa superadas", suspenso: "negativa superada", suspensos: "negativa superadas", suspender: "negativa superar", suspenas: "negativa superadas", aprobar: "superar", aprobado: "superar", expulsion: "suspension asistencia", expulsar: "suspension asistencia", sancion: "correcciones disciplinarias", sanciones: "correcciones disciplinarias", falta: "conductas", faltas: "conductas", nota: "calificaciones", notas: "calificaciones", bullying: "acoso", jornada: "horario jornada", reclamar: "reclamacion recurso", dual: "empresa dual", practicas: "empresa", fct: "empresa", nee: "necesidades diversidad", pmar: "diversificacion", ratio: "alumnos unidad", ratios: "alumnos unidad", director: "direccion", directora: "direccion", repetidor: "permanecer", pendiente: "pendientes refuerzo", pendientes: "refuerzo", movil: "moviles telefonos", moviles: "telefonos", acosar: "acoso", ciberacoso: "acoso", expediente: "procedimiento", graduado: "titulo graduado", titular: "titulo", titulacion: "titulo", examen: "pruebas evaluacion", examenes: "pruebas evaluacion", recuperacion: "extraordinaria recuperacion", septiembre: "extraordinaria", junio: "ordinaria final", horario: "horario lectivo", guardia: "guardias horario", guardias: "horario", baja: "licencias permisos", permiso: "permisos licencias", vacaciones: "permisos", matricula: "admision matricula", plazas: "admision plazas", colegio: "centro", instituto: "institutos centro", padres: "familias", madres: "familias", tutor: "tutoria tutores", tutora: "tutoria tutores", orientador: "orientacion", adaptacion: "adaptaciones curriculares", adaptaciones: "curriculares", altas: "altas capacidades", dislexia: "dificultades aprendizaje", tdah: "necesidades especificas", empresa: "empresa formacion", erasmus: "movilidad", optativa: "optativas materias", optativas: "materias", ambitos: "ambito diversificacion", programacion: "programaciones didacticas", programaciones: "didacticas", recurso: "recurso alzada", plazo: "plazos", plazos: "plazo", clase: "unidad aula", clases: "unidades aula", aula: "unidad", profesor: "profesorado", profesores: "profesorado", profesora: "profesorado", alumnos: "alumnado", alumno: "alumnado" };
-const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos cuanto cuanta como cuando donde es son hay mi mis su sus lo le les si no mas ya muy esta este esto estos estas ese esa sera seran sobre entre puede pueden puedo podria tengo tiene tienen debo debe deben hacer hago hace quiero saber dice dicen algun alguna algunos todo toda todos ser estar pasa ocurre tambien segun norma normativa ley".split(" "));
+const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos cuanto cuanta como cuando donde es son hay mi mis su sus lo le les si no mas ya muy esta este esto estos estas ese esa sera seran sobre entre puede pueden puedo podria tengo tiene tienen debo debe deben hacer hago hace quiero saber dice dicen algun alguna algunos todo toda todos ser estar pasa ocurre tambien segun norma normativa ley relacionada relacionadas relacionado relacionados relativa relativas relativo relativos referente referentes respecto dime decir explica explicame indica indicame existen existe todas aparece aparecen".split(" "));
 
 // ---------- Utilidades ----------
 const $ = s => document.querySelector(s);
@@ -145,7 +145,7 @@ async function copia(txt, ok) { try { await navigator.clipboard.writeText(txt); 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 // ---------- Estado ----------
-let D = [], A = [], IDX = new Map(), KEYS = [], LEN = [], AVG = 1, cargaA = null;
+let D = [], A = [], IDX = new Map(), KEYS = [], LEN = [], AVG = 1, cargaA = null, MAT = [];
 const porId = id => D.find(n => n.id === id);
 const filtro = { amb: "Todos", eta: "Todas", q: "", orden: store.get("nd-orden", "catalogo") };
 // Orden del catálogo de normas. «catalogo» es el orden en que están en data/normas.json (primero las normas básicas);
@@ -178,7 +178,10 @@ function indexa() {
   CLAVES_CACHE.clear(); KEYS = [...IDX.keys()]; AVG = LEN.reduce((a, b) => a + b, 0) / (LEN.length || 1);
 }
 function articulos() {
-  if (!cargaA) cargaA = fetch("data/articulos.json").then(r => r.ok ? r.json() : []).catch(() => []).then(a => { A = a; indexa(); });
+  if (!cargaA) cargaA = Promise.all([
+    fetch("data/articulos.json").then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch("data/materias.json").then(r => r.ok ? r.json() : []).catch(() => []),
+  ]).then(([a, m]) => { A = a; indexa(); MAT = m.map(x => ({ ...x, nn: N(x.nombre), tk: toks(x.nombre), refs: new Set(x.refs.map(([n, r]) => n + "|" + r)) })); });
   return cargaA;
 }
 const terms = q => { const o = []; toks(q).forEach(w => { o.push(w); if (SIN[w]) o.push(...SIN[w].split(" ")); }); return [...new Set(o)]; };
@@ -223,37 +226,112 @@ function cercania(a, gs) {
   }
   return need / gs.length * 1.2 / (1 + best / 12);
 }
-function buscaArticulos(ts, q = ULTQ) {
+// Materias de ESO y Bachillerato que nombra la pregunta (data/materias.json): con el nombre completo
+// («Tecnología e Ingeniería») pesan 1; con la primera palabra de su nombre («materias de Tecnología») pesan .7.
+const MAT_GEN = new Set("educacion primera segunda generales ciencias proyecto proyectos actividad materia formacion iniciacion ampliacion cultura imagen".split(" "));
+function materiasDe(q) {
+  const nq = ` ${toks(q).join(" ")} `, pq = new Set(toks(q));
+  return MAT.map(m => {
+    const toda = m.tk.length && nq.includes(` ${m.tk.join(" ")} `);
+    const parte = m.tk.length && !MAT_GEN.has(m.tk[0]) && pq.has(m.tk[0]);
+    return toda || parte ? { m, w: toda ? 1 : .7 } : null;
+  }).filter(Boolean);
+}
+// Etapas que nombra la pregunta («ESO y Bachillerato» nombra las dos).
+const etapasDe = ts => [ts.some(t => t === "eso" || t === "secundaria") && "ESO", ts.some(t => t.startsWith("bachiller")) && "Bachillerato", ts.some(t => t === "fp" || t === "ciclo" || t === "ciclos") && "FP"].filter(Boolean);
+const ETAPA_W = new Set(["eso", "secundaria", "bachillerato", "bachiller", "fp"]);
+// «4º de ESO», «1.º Bachillerato» → «cuarto», «primero»: las normas escriben los cursos con letra.
+const ORD = ["", "primero", "segundo", "tercero", "cuarto"];
+const ordinales = q => String(q).replace(/(^|[^\d])([1-4])\s*(?:\.?\s*[ºo°ª]|er|ro|do|to)?(?=\s|$|[,.;?)])/g, (m, a, d) => `${a}${ORD[d]}`);
+function buscaArticulos(ts, q = ULTQ, max = 10) {
+  q = ordinales(q); ts = [...new Set([...ts, ...terms(q)])];
   const gs = grupos(q).filter(g => g.some(t => claves(t).length));
   if (!gs.length) return [];
+  const pal = toks(q);
+  // Las palabras de etapa («ESO», «Bachillerato») orientan hacia las normas de esa etapa, pero casi ningún artículo
+  // las repite en su texto: pesan poco en la cobertura para no desplazar a los artículos que tratan el tema.
+  const esEtapa = toks(q).map(w => ETAPA_W.has(w));
+  const soloEtapa = esEtapa.every(Boolean);
   const sc = new Map(), cubre = new Map(), Nn = A.length, peso = [];
   gs.forEach((g, gi) => {
     const mejor = new Map();
     // Peso del grupo: lo raras que son sus palabras. «alumno» aparece en casi todo y pesa poco.
-    peso[gi] = Math.max(...g.flatMap(t => claves(t).map(k => Math.log(1 + Nn / (IDX.get(k).length + 1)))), .1);
+    peso[gi] = Math.max(...g.flatMap(t => claves(t).map(k => Math.log(1 + Nn / (IDX.get(k).length + 1)))), .1) * (esEtapa[gi] && !soloEtapa ? .3 : 1);
     g.forEach((t, ti) => {
       const vis = new Set();
       claves(t).forEach(k => {
         const post = IDX.get(k); if (!post) return;
-        const idf = Math.log(1 + (Nn - post.length + .5) / (post.length + .5)) * (ti ? .8 : 1);
+        const idf = Math.log(1 + (Nn - post.length + .5) / (post.length + .5)) * (ti ? .8 : 1) * (esEtapa[gi] && !soloEtapa ? .3 : 1);
         post.forEach(([i, c]) => { if (vis.has(i)) return; vis.add(i); const v = idf * c * 2.2 / (c + 1.2 * (.25 + .75 * LEN[i] / AVG)); mejor.set(i, (mejor.get(i) || 0) + v); });
       });
     });
     mejor.forEach((v, i) => { sc.set(i, (sc.get(i) || 0) + v); cubre.set(i, (cubre.get(i) || 0) + peso[gi]); });
   });
   const k = peso.reduce((a, b) => a + b, 0);
-  // Etapa mencionada en la pregunta: da prioridad a las normas de esa etapa.
-  const et = ts.includes("eso") || ts.includes("secundaria") ? "ESO" : ts.some(t => t.startsWith("bachiller")) ? "Bachillerato" : ts.includes("fp") || ts.includes("ciclo") || ts.includes("ciclos") ? "FP" : null;
-  return [...sc].filter(([i]) => pasa(porId(A[i].n))).map(([i, s]) => {
+  // Etapas mencionadas en la pregunta: dan prioridad a las normas de esas etapas.
+  const ets = etapasDe(ts);
+  // Un artículo de una norma propia de la etapa trata de esa etapa aunque no la nombre («Orden de ESO», artículo 5):
+  // cuenta como si cubriera la palabra de etapa.
+  if (!soloEtapa) gs.forEach((g, gi) => {
+    if (!esEtapa[gi]) return;
+    const e = etapasDe(g.concat(pal[gi]))[0]; if (!e) return;
+    sc.forEach((_, i) => { const n = porId(A[i].n); if (n && n.etapas.length < 3 && n.etapas.includes(e) && !N(A[i].x).includes(pal[gi])) cubre.set(i, (cubre.get(i) || 0) + peso[gi]); });
+  });
+  const mats = materiasDe(q);
+  const cand = [...sc].filter(([i]) => pasa(porId(A[i].n))).map(([i, s]) => {
     const a = A[i], n = porId(a.n), tt = N(a.t);
     const enTitulo = gs.filter(g => g.some(r => tt.includes(r))).length;
-    const fEt = et ? (n.etapas.includes(et) ? (n.etapas.length === 1 ? 1.5 : 1.1) : .6) : 1;
+    const comunes = ets.filter(e => n.etapas.includes(e)).length;
+    const fEt = ets.length ? (comunes ? (n.etapas.length <= ets.length ? 1.5 : 1.1) : .6) : 1;
     // Título del artículo: más peso cuanto más de él coincide con la pregunta («Título de Bachiller» frente a «Obtención del título de Bachiller desde otras enseñanzas»).
     const tTok = toks(a.t).length || 1;
     return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt };
-  }).sort((x, y) => y.s - x.s).slice(0, 40)
-    // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
-    .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
+  });
+  // Artículos que recogen las materias nombradas: suben aunque solo las citen una vez en una lista larga. Más aún
+  // los que ordenan la etapa o el curso («Organización del cuarto curso»), que es donde se dice dónde se cursa cada una.
+  if (mats.length) {
+    const top = Math.max(...cand.map(h => h.s), 1), wt = Math.max(...mats.map(x => x.w));
+    cand.forEach(h => {
+      const km = h.a.n + "|" + h.a.r, dentro = mats.filter(x => x.m.refs.has(km)); if (!dentro.length) return;
+      const wm = (Math.max(...dentro.map(x => x.w)) + .15 * (dentro.length - 1)) / wt;
+      const canon = /organizaci|ordenaci|materias/.test(N(h.a.t)) && !/diversificaci|adult/.test(N(h.a.t)) ? 1 : .5;
+      const fEt = ets.length ? (ets.some(e => porId(h.a.n).etapas.includes(e)) ? 1 : .5) : 1;
+      h.s = h.s * (1 + wm) + top * .7 * wm * canon * fEt;
+    });
+  }
+  cand.sort((x, y) => y.s - x.s).splice(80);
+  // Palabra exacta: «Tecnología» debe preferir los artículos que dicen «Tecnología» a los que solo dicen «tecnologías» o «tecnológico».
+  const exactas = pal.map((w, gi) => !esEtapa[gi] && w.length >= 5 && raiz(w) !== w ? new RegExp(`\\b${w}\\b`) : null);
+  const pesoEx = exactas.reduce((acc, re, gi) => acc + (re ? peso[gi] || 0 : 0), 0);
+  // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
+  const orden = cand.map(h => {
+    const txt = pesoEx ? N(`${h.a.t} ${h.a.x}`) : "";
+    const ex = pesoEx ? exactas.reduce((acc, re, gi) => acc + (re && re.test(txt) ? peso[gi] || 0 : 0), 0) / pesoEx : 0;
+    return { ...h, s: h.s * (1 + cercania(h.a, gs)) * (1 + .6 * ex) };
+  }).sort((x, y) => y.s - x.s);
+  // Variedad: cada artículo más de la misma norma cuenta un poco menos, para que entren las normas estatal y andaluza
+  // y las distintas etapas cuando la pregunta abarca varias.
+  const vistas = new Map();
+  const dv = ets.length > 1 || mats.length > 1 ? .85 : .95;
+  const res = orden.slice(0, Math.max(40, max)).map(h => { const c = vistas.get(h.a.n) || 0; vistas.set(h.a.n, c + 1); return { ...h, s: h.s * dv ** c }; })
+    .sort((x, y) => y.s - x.s);
+  // Preguntas sobre qué materias hay o dónde se cursan: van primero los artículos que ordenan cada curso en que
+  // aparece cada materia nombrada (Orden andaluza, luego decreto andaluz, luego real decreto), aunque la citen de pasada.
+  if (mats.length && /\b(materias?|asignaturas?|optativas?|cursa|cursan|cursar|modalidad|troncal(es)?)\b/.test(N(q))) {
+    const nivel = n => ({ "o-eso": 0, "o-bach": 0, d102: 1, d103: 1, rd217: 2, rd243: 2 })[n] ?? 9;
+    const picks = [], ya = new Set();
+    for (const lv of [0, 1, 2]) for (const x of [...mats].sort((p, r) => r.w - p.w)) {
+      for (const h of A.filter(a => nivel(a.n) === lv && x.m.refs.has(a.n + "|" + a.r))) {
+        const n = porId(h.n), tt = N(h.t);
+        if (!pasa(n) || h.d || !/organizaci|ordenaci|materias/.test(tt) || /diversificaci|adult|asignaci/.test(tt)) continue;
+        if (ets.length && !ets.some(e => n.etapas.includes(e))) continue;
+        const kk = h.n + "|" + h.r; if (ya.has(kk) || picks.length >= Math.min(8, max - 2)) continue;
+        ya.add(kk); picks.push(res.find(r => r.a === h) || { a: h, s: 0 });
+      }
+    }
+    return [...picks, ...res.filter(r => !ya.has(r.a.n + "|" + r.a.r))].slice(0, max);
+  }
+  return res.slice(0, max);
 }
 // Puntos clave: cada palabra pesa según lo rara que es en el corpus («acoso» pesa mucho más que «procedimiento»),
 // y solo se muestran los que cubren al menos la mitad del peso de la pregunta.
@@ -778,14 +856,37 @@ function estadoParaIA(a) {
   for (const m of pendientes(a)) out.push(`MODIFICADO por ${m.por}${m.diario ? `, ${m.diario}` : ""}${m.desde ? `, desde ${m.desde}` : ""}${m.nota ? `: ${m.nota}` : ""}. ${m.nuevo ? "Se incluye la redacción vigente y después el texto original." : "El texto incluido es el ORIGINAL y puede no estar vigente en lo modificado."}`);
   return out.join(" ");
 }
-function textoParaIA(a) {
+// El asistente recibe como mucho unos 2.400 caracteres por artículo. En los artículos largos (listas de materias,
+// protocolos) lo que importa puede estar al final: se envían el comienzo y los apartados que contienen las palabras
+// de la pregunta o las materias que nombra, marcando con «[…]» lo omitido.
+const MAX_IA = 2300;
+function recorte(x, q, max = MAX_IA) {
+  if (!x || x.length <= max) return x;
+  const rs = [...new Set(grupos(ordinales(q)).flat())], nombres = materiasDe(ordinales(q)).map(m => m.m.nn);
+  const ls = x.split(/\n+/);
+  const pu = ls.map((l, i) => { const n = N(l); return (i === 0 ? 100 : 0) + rs.filter(r => n.includes(r)).length + 3 * nombres.filter(m => n.includes(m)).length; });
+  const elegidas = new Set([0]); let total = ls[0].length;
+  for (const i of ls.map((_, i) => i).filter(i => i && pu[i] > 0).sort((a, b) => pu[b] - pu[a] || a - b)) {
+    if (total + ls[i].length + 4 > max) continue;
+    elegidas.add(i); total += ls[i].length + 1;
+    // El apartado que introduce una lista («…podrá elegir entre las siguientes:») da sentido a la línea elegida.
+    for (let j = i - 1; j > 0 && !elegidas.has(j); j--) if (/:\s*$/.test(ls[j])) { if (total + ls[j].length + 4 <= max) { elegidas.add(j); total += ls[j].length + 1; } break; } else if (!/^\s*([a-zñ]|\d+\.?º?)\)/.test(ls[j])) break;
+  }
+  if (elegidas.size === 1) return x.slice(0, max) + " […]";
+  let out = "", prev = -1;
+  for (const i of [...elegidas].sort((a, b) => a - b)) { out += (prev >= 0 && i !== prev + 1 ? "\n[…]\n" : prev >= 0 ? "\n" : "") + ls[i]; prev = i; }
+  return out + (prev < ls.length - 1 ? "\n[…]" : "");
+}
+function textoParaIA(a, q = ULTQ) {
   const nuevos = pendientes(a).filter(m => m.nuevo);
-  return nuevos.length ? nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n") + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${a.x}` : a.x;
+  if (!nuevos.length) return recorte(a.x, q);
+  const vig = nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n");
+  return recorte(vig, q, 1500) + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${recorte(a.x, q, Math.max(500, MAX_IA - Math.min(vig.length, 1500)))}`;
 }
 // Conversación con el asistente: la primera pregunta usa los artículos de la búsqueda; las de seguimiento
 // buscan de nuevo (pregunta nueva + contexto de la anterior), conservan los artículos citados y envían el historial.
 let CONV = null;
-const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), k: { tipo: "art", n: n.id, r: h.a.r } }; };
+const fragArt = (h, q = ULTQ) => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a, q), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), k: { tipo: "art", n: n.id, r: h.a.r } }; };
 const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: !["tramitacion", "derogada"].includes(h.n.estado), k: { tipo: "punto", n: h.n.id, i: h.i } });
 const claveFrag = f => JSON.stringify(f.k);
 function formatea(txt, ti, fr) {
@@ -829,7 +930,7 @@ function pregunta() {
   if (!$("#ia") || !ULT) return;
   let guardada = null; try { guardada = JSON.parse(sessionStorage.getItem("nd-conv:" + N(ULT.q))); } catch {}
   if (guardada?.turnos?.length) { CONV = guardada; return pintaConv(); }
-  CONV = { q: ULT.q, turnos: [{ q: ULT.q, fr: [...ULT.ar.map(fragArt), ...ULT.pu.map(fragPunto)].slice(0, 8) }] };
+  CONV = { q: ULT.q, turnos: [{ q: ULT.q, fr: [...ULT.ar.map(h => fragArt(h, ULT.q)), ...ULT.pu.map(fragPunto)].slice(0, 10) }] };
   pideTurno(0);
 }
 function seguimiento(q2) {
@@ -839,17 +940,17 @@ function seguimiento(q2) {
   // La etapa de la pregunta inicial (ESO, Bachillerato, FP) se mantiene en las de seguimiento.
   const etapa = (N(CONV.q).match(/\b(eso|secundaria|bachillerato|fp|formacion profesional)\b/) || [""])[0];
   const q2e = `${q2} ${etapa}`.trim();
-  const nuevos = buscaArticulos(terms(q2e), q2e).slice(0, 4), conCtx = buscaArticulos(terms(ctx), ctx).slice(0, 4);
+  const nuevos = buscaArticulos(terms(q2e), q2e).slice(0, 5), conCtx = buscaArticulos(terms(ctx), ctx).slice(0, 4);
   // Se conservan los artículos que la respuesta anterior citó, para poder aclarar sobre ellos.
   const citados = previa.resp ? [...new Set([...previa.resp.matchAll(/\[(\d+)\]/g)].map(m => +m[1] - 1))].map(i => previa.fr[i]).filter(Boolean) : previa.fr.slice(0, 3);
   const vistos = new Set(), fr = [];
-  for (const f of [...citados.slice(0, 4), ...nuevos.map(fragArt), ...conCtx.map(fragArt)]) { const c = claveFrag(f); if (!vistos.has(c) && fr.length < 8) { vistos.add(c); fr.push(f); } }
+  for (const f of [...citados.slice(0, 4), ...nuevos.map(h => fragArt(h, q2e)), ...conCtx.map(h => fragArt(h, ctx))]) { const c = claveFrag(f); if (!vistos.has(c) && fr.length < 10) { vistos.add(c); fr.push(f); } }
   CONV.turnos.push({ q: q2.trim(), fr });
   pideTurno(CONV.turnos.length - 1);
 }
 
 // ---------- Arranque ----------
-if (/[?&]debug\b/.test(location.search)) window.__nd = { buscaArticulos, grupos, claves, cercania, articulos };
+if (/[?&]debug\b/.test(location.search)) window.__nd = { buscaArticulos, grupos, claves, cercania, articulos, terms, materiasDe, fragArt };
 Promise.all([fetch("data/corpus.json").then(r => r.json()), fetch("data/version.json").then(r => r.json()).catch(() => null)])
   .then(([d, v]) => {
     D = d; ruta(); articulos();

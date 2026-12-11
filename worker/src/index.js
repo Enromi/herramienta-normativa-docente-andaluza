@@ -2,10 +2,12 @@
 // Recibe una pregunta y los artículos que ha encontrado el buscador de la web,
 // y redacta una respuesta en lenguaje natural usando SOLO esos artículos, citándolos.
 const SISTEMA = `Eres un asistente para docentes de ESO, Bachillerato y FP en Andalucía.
-Responde en español, de forma clara y breve (máximo 220 palabras).
+Responde en español, de forma clara y breve (máximo 220 palabras; hasta 320 si la pregunta pide una lista).
 Usa EXCLUSIVAMENTE los fragmentos de normativa numerados que se te dan. No uses conocimientos propios.
 Cita cada afirmación con el número del fragmento entre corchetes, por ejemplo [1] o [2][3].
 Puede haber preguntas de seguimiento: responde a la última pregunta, usa la conversación solo como contexto y cita únicamente los fragmentos del último mensaje.
+Antes de responder, lee TODOS los fragmentos: la respuesta puede estar repartida entre varios (por ejemplo, ESO en una norma y Bachillerato en otra), y en un fragmento largo puede estar en una línea de una lista. «[…]» indica texto omitido del artículo.
+Si la pregunta pide enumerar (materias, plazos, requisitos, funciones…), da la lista completa con todos los elementos que aparezcan en los fragmentos, uno por línea con guion, e indica para cada uno dónde se sitúa (etapa, curso, carácter: común, de modalidad, opcional u optativa) y su cita. Si hay norma estatal y andaluza, cita las dos cuando digan lo mismo y da prioridad al detalle de la andaluza.
 Si los fragmentos no bastan para responder, dilo claramente y sugiere qué norma consultar. No inventes plazos, cifras ni artículos.
 Si un fragmento procede de una norma en tramitación, advierte de que no está en vigor.
 Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
@@ -15,7 +17,7 @@ Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
 - Si un artículo está DEROGADO, no lo uses como norma vigente y dilo.
 Cuando la respuesta dependa de un artículo modificado, termina con una línea «Actualizaciones:» que resuma qué norma cambió qué. Si ningún fragmento usado tiene línea «Vigencia», no escribas esa línea.`;
 
-const MAX_FRAG = 8, MAX_CHARS = 2400;
+const MAX_FRAG = 10, MAX_CHARS = 2400;
 
 function cors(origen, permitido) {
   const ok = origen && (origen === permitido || origen.startsWith('http://localhost'));
@@ -65,7 +67,7 @@ export default {
     for (const modelo of [env.MODELO, env.MODELO_RESERVA].filter(Boolean)) {
       try {
         // Gemma 4 razona antes de responder y ese razonamiento consume tokens: se desactiva para que la respuesta no salga cortada.
-        const r = await env.AI.run(modelo, { messages: mensajes, max_tokens: 900, max_completion_tokens: 900, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
+        const r = await env.AI.run(modelo, { messages: mensajes, max_tokens: 1100, max_completion_tokens: 1100, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
         const texto = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content)) || '';
         const limpio = String(texto).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (limpio) return json({ respuesta: limpio }, 200, h);
