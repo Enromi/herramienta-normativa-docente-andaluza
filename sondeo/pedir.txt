@@ -1,1 +1,1 @@
-node scripts/sondeo_fp3.mjs
+node scripts/fp_vigente.mjs superior-desarrollo-de-aplicaciones-web superior-gestion-forestal-y-del-medio-natural medio-preimpresion-digital superior-acondicionamiento-fisico ce-cultivos-celulares medio-gestion-administrativa basico-informatica-y-comunicaciones superior-educacion-infantil medio-actividades-comerciales superior-prevencion-de-riesgos-profesionales
