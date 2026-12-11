@@ -1,1 +1,0 @@
-npm run textos > sondeo/textos.log 2>\&1; tail -3 sondeo/textos.log; npm run build # 1796951898
