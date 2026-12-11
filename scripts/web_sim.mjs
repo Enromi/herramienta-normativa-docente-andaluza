@@ -21,11 +21,11 @@ export async function cargaWeb() {
   const nd = window.__nd;
   await nd.articulos();
   globalThis.fetch = fetchReal;
-  // Fragmentos de la primera pregunta, como en pregunta() de la web: artículos encontrados y puntos clave.
+  // Fragmentos de la primera pregunta, como en pregunta() de la web: fichas de normas nombradas, artículos y puntos clave.
   nd.fragmentos = q => {
     const ts = nd.terms(q);
     const ar = ts.length ? nd.buscaArticulos(ts, q) : [], pu = ts.length ? nd.buscaPuntos(ts, q) : [];
-    return [...ar.map(h => nd.fragArt(h, q)), ...pu.map(nd.fragPunto)].slice(0, 10);
+    return nd.fragmentosDe(q, ar, pu);
   };
   return nd;
 }

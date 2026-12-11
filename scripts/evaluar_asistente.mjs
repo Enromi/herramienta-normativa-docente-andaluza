@@ -60,16 +60,20 @@ const pausa = conIA && !process.env.CLOUDFLARE_API_TOKEN ? 11000 : 1500;
 // ---------- Comprobaciones ----------
 function revisaBusqueda(c, fr) {
   const llegan = new Set(fr.filter(f => f.k?.tipo === 'art').map(f => `${f.k.n}|${f.k.r}`));
-  return (c.articulos || []).map(e => [].concat(e)).filter(alt => !alt.some(k => llegan.has(k))).map(alt => `no llega ${alt.join(' o ')}`);
+  const fichas = new Set(fr.filter(f => f.k?.tipo === 'ficha').map(f => f.k.n));
+  return [...(c.articulos || []).map(e => [].concat(e)).filter(alt => !alt.some(k => llegan.has(k))).map(alt => `no llega ${alt.join(' o ')}`),
+    ...(c.fichas || []).filter(id => !fichas.has(id)).map(id => `no llega la ficha de ${id}`)];
 }
-function revisaRespuesta(c, fr, resp) {
+function revisaRespuesta(c, fr, respIA) {
   const fallos = [], avisos = [];
+  // Se revisa lo que ve el docente: la respuesta y el bloque «Actualizaciones» que la web añade debajo.
+  const resp = [respIA, ...nd.actualizaciones(fr, respIA)].join('\n');
   const t = N(resp);
   const citas = [...resp.matchAll(/\[(\d+)\]/g)].map(m => +m[1]);
   const malas = [...new Set(citas.filter(n => n < 1 || n > fr.length))];
   if (malas.length) fallos.push(`cita fragmentos que no existen: ${malas.map(n => `[${n}]`).join(' ')}`);
   if (c.tipo !== 'fuera' && !citas.length) fallos.push('no cita ningún fragmento');
-  if (!/[.!?)»:\]]\s*$/.test(resp.trim())) avisos.push('la respuesta parece cortada');
+  if (!/[.!?)»:\]*]\s*$/.test(respIA.trim())) avisos.push('la respuesta parece cortada');
   for (const re of c.debe || []) if (!new RegExp(re).test(t)) fallos.push(`falta «${re}»`);
   for (const re of c.no || []) if (new RegExp(re).test(t)) fallos.push(`contiene «${re}»`);
   // Vigencia de los fragmentos citados: la respuesta debe nombrar la norma que modificó o derogó.
@@ -100,7 +104,7 @@ for (const [i, c] of casos.entries()) {
       if (!/Demasiadas|no está disponible/.test(j.error || '')) break;
       await espera(20000);
     }
-    if (j.respuesta) Object.assign(r, { respuesta: j.respuesta }, revisaRespuesta(c, fr, j.respuesta));
+    if (j.respuesta) Object.assign(r, { respuesta: j.respuesta, actualizaciones: nd.actualizaciones(fr, j.respuesta) }, revisaRespuesta(c, fr, j.respuesta));
     else Object.assign(r, { error: j.error || 'sin respuesta', fallos: [`error: ${j.error || 'sin respuesta'}`], avisos: [] });
   }
   r.ok = !r.busqueda.length && !(r.fallos || []).length;
@@ -117,10 +121,10 @@ if (pedir) md += `- Respuesta completa correcta: ${ok} de ${res.length}.\n`;
 const temas = [...new Set(res.map(r => r.tema))];
 md += `\n| Tema | Correctas |\n|---|---|\n${temas.map(t => { const x = res.filter(r => r.tema === t); return `| ${t} | ${x.filter(r => r.ok).length} de ${x.length} |`; }).join('\n')}\n`;
 const malas = res.filter(r => !r.ok);
-if (malas.length) md += `\n## Fallos\n\n${malas.map(r => `### ${r.id}\n**${r.q}**\n\n${[...r.busqueda, ...(r.fallos || [])].map(f => `- ${f}`).join('\n')}${r.avisos?.length ? '\n' + r.avisos.map(a => `- (aviso) ${a}`).join('\n') : ''}\n\nArtículos enviados: ${r.fragmentos.map((f, k) => `[${k + 1}] ${f}`).join('; ')}\n${r.respuesta ? `\n> ${r.respuesta.replace(/\n+/g, '\n> ')}\n` : ''}`).join('\n')}`;
+if (malas.length) md += `\n## Fallos\n\n${malas.map(r => `### ${r.id}\n**${r.q}**\n\n${[...r.busqueda, ...(r.fallos || [])].map(f => `- ${f}`).join('\n')}${r.avisos?.length ? '\n' + r.avisos.map(a => `- (aviso) ${a}`).join('\n') : ''}\n\nArtículos enviados: ${r.fragmentos.map((f, k) => `[${k + 1}] ${f}`).join('; ')}\n${r.respuesta ? `\n> ${r.respuesta.replace(/\n+/g, '\n> ')}\n` : ''}${r.actualizaciones?.length ? `\nActualizaciones añadidas por la web: ${r.actualizaciones.join(' ')}\n` : ''}`).join('\n')}`;
 const avisosOk = res.filter(r => r.ok && r.avisos?.length);
 if (avisosOk.length) md += `\n## Avisos\n\n${avisosOk.map(r => `- ${r.id}: ${r.avisos.join('; ')}`).join('\n')}\n`;
-if (pedir) md += `\n## Todas las respuestas\n\n${res.filter(r => r.respuesta).map(r => `<details><summary>${r.ok ? '✅' : '❌'} ${r.id}: ${r.q}</summary>\n\n${r.respuesta}\n\n</details>`).join('\n')}\n`;
+if (pedir) md += `\n## Todas las respuestas\n\n${res.filter(r => r.respuesta).map(r => `<details><summary>${r.ok ? '✅' : '❌'} ${r.id}: ${r.q}</summary>\n\n${r.respuesta}${r.actualizaciones?.length ? `\n\n**Actualizaciones:** ${r.actualizaciones.join(' ')}` : ''}\n\n</details>`).join('\n')}\n`;
 mkdirSync(salida, { recursive: true });
 writeFileSync(`${salida}/ultimo.md`, md);
 writeFileSync(`${salida}/ultimo.json`, JSON.stringify({ fecha, modo, resultados: res }, null, 1));

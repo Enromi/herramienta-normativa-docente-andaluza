@@ -15,7 +15,9 @@ Cada fragmento puede traer una línea «Vigencia». Tenla siempre en cuenta:
 - Si incluye una REDACCIÓN VIGENTE y un TEXTO ORIGINAL, usa solo la redacción vigente y di qué norma la modificó y desde cuándo.
 - Si dice que el texto es el ORIGINAL y que fue modificado sin incluir la nueva redacción, no presentes ese texto como vigente: avisa de la modificación, nombra la norma modificadora y recomienda consultarla.
 - Si un artículo está DEROGADO, no lo uses como norma vigente y dilo.
-Cuando la respuesta dependa de un artículo modificado, termina con una línea «Actualizaciones:» que resuma qué norma cambió qué. Si ningún fragmento usado tiene línea «Vigencia», no escribas esa línea.`;
+- Si incluye una REDACCIÓN QUE REGIRÁ DESDE una fecha futura, da el dato vigente hoy y añade en la misma frase el que regirá y desde cuándo.
+- Si una norma es SOLO SUPLETORIA EN ANDALUCÍA, no la uses cuando otro fragmento (normalmente andaluz) regule lo preguntado.
+Al usar un artículo con línea «Vigencia», nombra en la misma frase la norma que lo modificó (por ejemplo: «según el art. 91 del Decreto 327/2010, modificado por el Decreto 483/2026»). No escribas una sección final de actualizaciones: la web la añade sola.`;
 
 const MAX_FRAG = 10, MAX_CHARS = 2400;
 

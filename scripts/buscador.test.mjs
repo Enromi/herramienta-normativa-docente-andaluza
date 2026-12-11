@@ -46,6 +46,8 @@ test('banco de preguntas: el asistente recibe los artículos necesarios', () => 
   for (const c of casos) {
     const llegan = new Set(nd.fragmentos(c.q).filter(f => f.k?.tipo === 'art').map(f => `${f.k.n}|${f.k.r}`));
     for (const e of c.articulos || []) { const alt = [].concat(e); if (!alt.some(k => llegan.has(k))) fallos.push(`${c.id}: falta ${alt.join(' o ')}`); }
+    const fr = nd.fragmentos(c.q).filter(f => f.k?.tipo === 'ficha').map(f => f.k.n);
+    for (const id of c.fichas || []) if (!fr.includes(id)) fallos.push(`${c.id}: falta la ficha de ${id}`);
   }
   assert.deepEqual(fallos, []);
 });

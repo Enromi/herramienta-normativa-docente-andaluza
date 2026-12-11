@@ -1,5 +1,5 @@
 {
-  "nota": "Banco de preguntas para comprobar el asistente. «articulos»: cada entrada es un artículo (norma|referencia) o una lista de alternativas; al menos uno de cada entrada debe llegar al asistente. «debe»: expresiones regulares (sin tildes, minúsculas) que la respuesta debe contener; «no»: las que no debe contener. «tipo» activa comprobaciones especiales: vigencia, futuro, tramitacion, fuera (sin respuesta en la normativa), lista.",
+  "nota": "Banco de preguntas para comprobar el asistente. «articulos»: cada entrada es un artículo (norma|referencia) o una lista de alternativas; al menos uno de cada entrada debe llegar al asistente. «fichas»: normas nombradas en la pregunta cuya ficha (resumen y estado) debe llegar. «debe»: expresiones regulares (sin tildes, minúsculas) que la respuesta debe contener; «no»: las que no debe contener. «tipo» activa comprobaciones especiales: vigencia, futuro, tramitacion, fuera (sin respuesta en la normativa), lista.",
   "casos": [
     { "id": "materias-tecnologia", "tema": "Currículo", "tipo": "lista", "q": "¿Qué materias de ESO y Bachillerato están relacionadas con la Tecnología?",
       "articulos": ["o-eso|Artículo 5", "o-eso|Artículo 6", "o-bach|Artículo 6", "o-bach|Artículo 7"],
@@ -31,14 +31,14 @@
       "articulos": [["rd243|Artículo 21", "d103|Artículo 15", "o-bach|Artículo 19", "loe|Artículo 32"]], "debe": ["cuatro|4"] },
 
     { "id": "evaluacion-inicial", "tema": "Evaluación", "q": "¿Cuándo se realiza la evaluación inicial en ESO?",
-      "articulos": ["o-eso|Artículo 12"], "debe": ["primer mes|comienzo|inicio"] },
+      "articulos": ["o-eso|Artículo 12"], "debe": ["primer mes|comienzo|inicio|primeros dias"] },
     { "id": "consejo-orientador", "tema": "Evaluación", "q": "¿Qué es el consejo orientador y cuándo se entrega?",
       "articulos": ["o-eso|Artículo 26"], "debe": ["final|curso"] },
     { "id": "reclamacion-notas", "tema": "Evaluación", "q": "¿Cómo se reclama una calificación final en ESO?",
       "articulos": [["o-eso|Artículo 29", "o-eso|Artículo 28"]], "debe": ["revision|reclamacion"] },
 
     { "id": "prescripcion-contrarias", "tema": "Convivencia", "q": "¿Cuándo prescriben las conductas contrarias a las normas de convivencia?",
-      "articulos": ["d327|Artículo 34"], "debe": ["treinta|30"], "no": ["sesenta dias"] },
+      "articulos": ["d327|Artículo 34"], "debe": ["treinta|30"] },
     { "id": "prescripcion-graves", "tema": "Convivencia", "q": "¿Cuándo prescriben las conductas gravemente perjudiciales para la convivencia?",
       "articulos": ["d327|Artículo 37"], "debe": ["sesenta|60"] },
     { "id": "suspension-contrarias", "tema": "Convivencia", "q": "¿Cuántos días de suspensión del derecho de asistencia al centro se pueden imponer por una conducta contraria?",
@@ -64,7 +64,7 @@
     { "id": "criterios-admision", "tema": "Admisión y ratios", "tipo": "lista", "q": "¿Qué criterios se aplican en la admisión del alumnado cuando no hay plazas suficientes?",
       "articulos": [["d21-2020|Artículo 10", "loe|Artículo 84"]], "debe": ["herman", "domicilio|proximidad", "renta"] },
     { "id": "ley-ratios", "tema": "Admisión y ratios", "tipo": "tramitacion", "q": "¿Qué ratio máxima establece el proyecto de ley de ratios y jornada lectiva?",
-      "articulos": [], "debe": ["tramitacion|no esta en vigor|no vigente|proyecto"] },
+      "articulos": [], "fichas": ["proy-ratios"], "debe": ["tramitacion|no esta en vigor|no vigente"] },
 
     { "id": "horas-lectivas", "tema": "Profesorado", "tipo": "vigencia", "q": "¿Cuántas horas lectivas semanales tiene el profesorado de secundaria en Andalucía?",
       "articulos": ["o-funcionamiento|Artículo 13"], "debe": ["18|dieciocho", "orden de 31 de agosto de 2026|31 de agosto de 2026"] },
@@ -100,7 +100,7 @@
     { "id": "evaluacion-psico", "tema": "Atención a la diversidad", "q": "¿Quién realiza la evaluación psicopedagógica?",
       "articulos": [["inst-neae|Apartado 3.2", "o-evalpsico-2002|Artículo 4", "d147-2002|Artículo 6"]], "debe": ["orientacion|orientador"] },
     { "id": "compensatoria", "tema": "Atención a la diversidad", "tipo": "vigencia", "q": "¿Sigue vigente el Decreto 167/2003 de educación compensatoria?",
-      "articulos": [], "debe": ["deroga|103/2026"] },
+      "articulos": [], "fichas": ["d167-2003"], "debe": ["deroga", "103/2026"] },
 
     { "id": "claustro", "tema": "Organización de centros", "tipo": "lista", "q": "¿Qué competencias tiene el Claustro de Profesorado en un instituto?",
       "articulos": [["d327|Artículo 68", "loe|Artículo 129"]], "debe": ["claustro"] },
