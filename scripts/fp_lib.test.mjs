@@ -91,3 +91,20 @@ test('el real decreto enlazado es el del título', () => {
   assert.ok(!rdEsDelTitulo('Real Decreto 482/2020, de 7 de abril, por el que se establece el Curso de especialización en panadería y bollería artesanales, y se modifica el Real Decreto 651/2017, por el que se establece el Título de Técnico Superior en Acondicionamiento Físico', 'Técnico Superior en Acondicionamiento Físico'));
   assert.ok(!rdEsDelTitulo('Real Decreto 1153/2021, por el que se establece el curso de especialización en Materiales compuestos en la industria aeroespacial y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 93/2019, por el que se establece el Curso de especialización en cultivos celulares', 'Curso de especialización en Cultivos celulares'));
 });
+
+test('texto citado sin <blockquote>, solo entre comillas', async () => {
+  const { leeDiario } = await import('./fp_lib.mjs');
+  const xml = `<documento><metadatos><identificador>BOE-A-2023-10393</identificador><titulo>Real Decreto 287/2023</titulo><fecha_publicacion>20230419</fecha_publicacion></metadatos><texto>
+  <p class="articulo">Artículo tercero. Actualización del Real Decreto 1689/2007, de 14 de diciembre.</p>
+  <p class="parrafo">Uno. El artículo 2 queda redactado del siguiente modo:</p>
+  <p class="articulo">«Artículo 2. Identificación.</p><p class="parrafo">Duración: 2000 horas.»</p>
+  <p class="parrafo">Dos. Se modifica el anexo I:</p><p class="parrafo">«Módulo profesional: Oficina de farmacia.</p><p class="parrafo">Código: 0099.</p><p class="parrafo">1. Resultado.»</p>
+  <p class="articulo">Artículo cuarto. Otra cosa.</p></texto></documento>`;
+  const d = leeDiario(xml);
+  assert.deepEqual(d.ps.map(p => p.bq), [false, false, true, true, false, true, true, true, false]);
+  const s = seccionesPara(d, '1689/2007');
+  assert.equal(articulosCitados(s.ps)[0].texto, 'Duración: 2000 horas.');
+  assert.deepEqual(Object.keys(modulosDe(s.ps, { todo: true })), ['0099']);
+  assert.ok(rdEsDelTitulo('Real Decreto 127/2014, por el que se regulan aspectos específicos de la Formación Profesional Básica', 'Programa Específico en Cocina y Restauración'));
+  assert.ok(rdEsDelTitulo('Real Decreto 185/2026, por el que se establece el Curso de especialización de Formación Profesional de Grado Medio en Insecticultura', 'Especialista en Insecticultura'));
+});

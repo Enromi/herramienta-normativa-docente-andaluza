@@ -2,7 +2,7 @@
 //   site/data/corpus.json    fichas de normas con sus puntos clave y su historial de cambios
 //   site/data/articulos.json texto literal troceado por artículos (para el buscador y el asistente),
 //                            con la indicación de qué norma dio la redacción vigente o lo modificó después
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 
 const normas = JSON.parse(readFileSync('data/normas.json', 'utf8'));
 const CAMBIOS = existsSync('data/modificaciones.json') ? JSON.parse(readFileSync('data/modificaciones.json', 'utf8')).cambios : [];
@@ -64,6 +64,8 @@ if (existsSync('data/fp/titulos.json')) {
     const r = JSON.parse(readFileSync(`data/fp/rd/${f}`, 'utf8'));
     if (!Object.keys(r.modulos).length) continue;
     conRd.add(r.id);
+    // Si hay redacción vigente de ese real decreto, la web usa esa y no necesita el texto original.
+    if (existsSync(`data/fp/vigente/${f}`)) { if (existsSync(`site/data/fp/rd/${f}`)) unlinkSync(`site/data/fp/rd/${f}`); continue; }
     writeFileSync(`site/data/fp/rd/${f}`, JSON.stringify({ id: r.id, titulo: r.titulo, url: r.url, modulos: r.modulos }));
   }
   // Qué real decreto de 2024 (adaptación a la Ley 3/2022) modifica cada título: el artículo primero de cada uno

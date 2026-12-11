@@ -17,6 +17,16 @@ export function leeDiario(xml) {
   const m = s => limpiaT($(`metadatos ${s}`).first().text());
   const cuerpo = $('texto').filter((_, e) => $(e).children('p, blockquote, table').length > 0).first();
   const ps = cuerpo.find('p').toArray().map(p => ({ c: $(p).attr('class') || '', t: limpiaT($(p).text()), bq: $(p).parents('blockquote').length > 0, tabla: $(p).parents('table').length > 0 })).filter(p => p.t);
+  // Algunas normas modificadoras no usan <blockquote>: el texto citado va en párrafos normales entre «…».
+  // Se marca como citado todo lo que queda dentro de unas comillas abiertas al principio de un párrafo.
+  let prof = 0;
+  for (const p of ps) {
+    if (p.bq || p.tabla) continue;
+    if (p.c === 'articulo' && !p.t.startsWith('«')) prof = 0;
+    const antes = prof;
+    prof = Math.max(0, prof + (p.t.match(/«/g) || []).length - (p.t.match(/»/g) || []).length);
+    if (antes > 0 || (p.t.startsWith('«') && (prof > 0 || /^«(Art[íi]culo \d|ANEXO|M[óo]dulo profesional)/i.test(p.t)))) p.bq = true;
+  }
   const ref = (sel) => $(sel).toArray().map(e => ({ id: $(e).attr('referencia'), codigo: $(e).find('palabra').attr('codigo') || '', palabra: limpiaT($(e).find('palabra').text()), texto: limpiaT($(e).find('texto').text()) }));
   const f = m('fecha_publicacion');
   return {
@@ -254,12 +264,12 @@ export function diffLineas(a, b) {
 // Palabras clave del nombre de un título para comprobar que un real decreto es el suyo.
 export function claveTitulo(nombre) {
   return nrm(nombre)
-    .replace(/^(tecnico superior|tecnico|titulo profesional basico|curso de especializacion|programa especifico|ciclo formativo)( en| de)?\s+/, '')
+    .replace(/^(master de formacion profesional|especialista|tecnico superior|tecnico|titulo profesional basico|curso de especializacion|programa especifico|ciclo formativo)( en| de)?\s+/, '')
     .replace(/\(.*?\)/g, '').replace(/[^a-z0-9ñ ]/g, ' ').split(' ').filter(w => w.length > 3 && !/^(para|como|desde|entre|sobre|tecnico|superior)$/.test(w));
 }
 export function rdEsDelTitulo(tituloRd, nombre) {
   const t = nrm(tituloRd);
-  if (/formacion profesional basica|titulos profesionales basicos|profesional basico/.test(t) && /basic/.test(nrm(nombre))) return true;
+  if (/formacion profesional basica|titulos profesionales basicos|profesional basico/.test(t) && /basic|programa especifico/.test(nrm(nombre))) return true;
   // Solo cuenta el título que el RD «establece», no los que modifica de paso («…, y se modifica el Real Decreto…»).
   const propio = t.split(/,? y se modifica|por el que se modifica/)[0];
   const ks = claveTitulo(nombre);
