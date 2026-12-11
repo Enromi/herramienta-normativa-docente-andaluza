@@ -58,7 +58,16 @@
    "ref": "Artículo 9",
    "num": "9",
    "titulo": "Módulos profesionales",
-   "texto": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo.\nb) Son los que a continuación se relacionan:\n5012. Metrología e instrumentación inteligente.\n5032. Estrategias del mantenimiento industrial.\n5033. Seguridad en el mantenimiento industrial.\n5034. Monitorización de maquinaria, sistemas y equipos.\n5035. Sistemas avanzados de ayuda al mantenimiento.\n2. Las administraciones educativas adaptarán los currículos, respetando lo establecido en este real decreto y de acuerdo con lo dispuesto en el artículo 27 del Real Decreto 1147/2011, de 29 de julio."
+   "texto": "2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.",
+   "cambios": [
+    {
+     "id": "BOE-A-2021-7555",
+     "norma": "Real Decreto 261/2021, de 13 de abril",
+     "fecha": "2021-05-07",
+     "tipo": "sustituye"
+    }
+   ],
+   "original": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo.\nb) Son los que a continuación se relacionan:\n5012. Metrología e instrumentación inteligente.\n5032. Estrategias del mantenimiento industrial.\n5033. Seguridad en el mantenimiento industrial.\n5034. Monitorización de maquinaria, sistemas y equipos.\n5035. Sistemas avanzados de ayuda al mantenimiento.\n2. Las administraciones educativas adaptarán los currículos, respetando lo establecido en este real decreto y de acuerdo con lo dispuesto en el artículo 27 del Real Decreto 1147/2011, de 29 de julio."
   },
   {
    "ref": "Artículo 10",
@@ -154,7 +163,13 @@
    "fecha": "2021-05-07",
    "diario": "BOE núm. 109",
    "modo": "A",
-   "texto": "Disposición final quinta. Modificación del Real Decreto 480/2020, de 7 de abril, por el que se establece el Curso de especialización en Digitalización del mantenimiento industrial y se fijan los aspectos básicos del currículo.\nEl artículo 9.2 del Real Decreto 480/2020, de 7 de abril, por el que se establece el Curso de especialización en Digitalización del mantenimiento industrial y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:\n«Artículo 9. Módulos profesionales.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.»",
+   "aplicado": {
+    "arts": [
+     "9"
+    ],
+    "mods": [],
+    "correcciones": 0
+   },
    "relacionadas": [
     {
      "id": "BOE-A-2024-10682",

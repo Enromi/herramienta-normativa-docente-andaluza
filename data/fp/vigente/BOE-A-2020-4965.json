@@ -58,7 +58,16 @@
    "ref": "Artículo 9",
    "num": "9",
    "titulo": "Módulos profesionales",
-   "texto": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo. Se exceptúa de este desarrollo el módulo profesional de Formación en centros de trabajo, entendiendo que este módulo complementa los resultados de aprendizaje alcanzados en la totalidad de los módulos profesionales que conforman este curso de especialización.\nb) Son los que a continuación se relacionan:\n5011. Procesos productivos inteligentes.\n5012. Metrología e instrumentación inteligente.\n5013. Entornos conectados a red e Internet de las cosas.\n5014. Virtualización de máquinas y procesos productivos.\n5015. Formación en centros de trabajo.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este Real Decreto en cuanto a contenidos y duración. En caso de optar por la adaptación del currículo, se regirán por lo dispuesto en el artículo 6 bis, apartado 4, de la Ley Orgánica 2/2006, de 3 de mayo, de Educación."
+   "texto": "2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.",
+   "cambios": [
+    {
+     "id": "BOE-A-2021-7555",
+     "norma": "Real Decreto 261/2021, de 13 de abril",
+     "fecha": "2021-05-07",
+     "tipo": "sustituye"
+    }
+   ],
+   "original": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo. Se exceptúa de este desarrollo el módulo profesional de Formación en centros de trabajo, entendiendo que este módulo complementa los resultados de aprendizaje alcanzados en la totalidad de los módulos profesionales que conforman este curso de especialización.\nb) Son los que a continuación se relacionan:\n5011. Procesos productivos inteligentes.\n5012. Metrología e instrumentación inteligente.\n5013. Entornos conectados a red e Internet de las cosas.\n5014. Virtualización de máquinas y procesos productivos.\n5015. Formación en centros de trabajo.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este Real Decreto en cuanto a contenidos y duración. En caso de optar por la adaptación del currículo, se regirán por lo dispuesto en el artículo 6 bis, apartado 4, de la Ley Orgánica 2/2006, de 3 de mayo, de Educación."
   },
   {
    "ref": "Artículo 10",
@@ -118,13 +127,13 @@
    "ref": "Disposición final primera",
    "num": null,
    "titulo": "Modificación del Real Decreto 93/2019, 1 de marzo, por el que se establece el Curso de especialización en cultivos celulares y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 74/2018, de 19 de febrero, por el que se establece el título de Técnico en montaje de estructuras e instalación de sistemas aeronáuticos y se fijan los aspectos básicos del currículo",
-   "texto": "El artículo 13 del Real Decreto 93/2019, 1 de marzo, por el que se establece el Curso de especialización en cultivos celulares y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 74/2018, de 19 de febrero, por el que se establece el título de Técnico en montaje de estructuras e instalación de sistemas aeronáuticos y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:\n«Artículo 13. Requisitos de los centros que impartan los cursos de especialización.\nLos centros docentes que oferten estos cursos de especialización deberán cumplir, además de lo establecido en este real decreto, el requisito de impartir alguno de los títulos que dan acceso a los cursos y que figuran en el artículo 3 de este real decreto.»"
+   "texto": "El artículo 13 del Real Decreto 93/2019, 1 de marzo, por el que se establece el Curso de especialización en cultivos celulares y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 74/2018, de 19 de febrero, por el que se establece el título de Técnico en montaje de estructuras e instalación de sistemas aeronáuticos y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:"
   },
   {
    "ref": "Disposición final segunda",
    "num": null,
    "titulo": "Modificación del Real Decreto 94/2019, 1 de marzo, por el que se establece el Curso de especialización en Audiodescripción y subtitulación y se fijan los aspectos básicos del currículo",
-   "texto": "El artículo 13 del Real Decreto 94/2019, 1 de marzo, por el que se establece el Curso de especialización en Audiodescripción y subtitulación y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:\n«Artículo 13. Requisitos de los centros que impartan los cursos de especialización.\nLos centros docentes que oferten estos cursos de especialización deberán cumplir, además de lo establecido en este real decreto, el requisito de impartir alguno de los títulos que dan acceso a los cursos y que figuran en el artículo 3 de este real decreto.»"
+   "texto": "El artículo 13 del Real Decreto 94/2019, 1 de marzo, por el que se establece el Curso de especialización en Audiodescripción y subtitulación y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:"
   },
   {
    "ref": "Disposición final tercera",
@@ -172,7 +181,13 @@
    "fecha": "2021-05-07",
    "diario": "BOE núm. 109",
    "modo": "A",
-   "texto": "Disposición final sexta. Modificación del Real Decreto 481/2020, de 7 de abril, por el que se establece el Curso de especialización en fabricación inteligente y se fijan los aspectos básicos del currículo, y se modifican el Real Decreto 93/2019, de 1 de marzo, y el Real Decreto 94/2019, de 1 de marzo, por los que se establecen dos cursos de especialización y los aspectos básicos del currículo.\nEl artículo 9.2 del Real Decreto 481/2020, de 7 de abril, por el que se establece el Curso de especialización en fabricación inteligente y se fijan los aspectos básicos del currículo, y se modifican el Real Decreto 93/2019, de 1 de marzo, y el Real Decreto 94/2019, de 1 de marzo, por los que se establecen dos cursos de especialización y los aspectos básicos del currículo, queda redactado de la siguiente manera:\n«Artículo 9. Módulos profesionales.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.»",
+   "aplicado": {
+    "arts": [
+     "9"
+    ],
+    "mods": [],
+    "correcciones": 0
+   },
    "relacionadas": [
     {
      "id": "BOE-A-2024-10682",

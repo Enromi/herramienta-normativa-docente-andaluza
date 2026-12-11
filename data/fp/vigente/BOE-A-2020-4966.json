@@ -58,7 +58,16 @@
    "ref": "Artículo 9",
    "num": "9",
    "titulo": "Módulos profesionales",
-   "texto": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo. Se exceptúa de este desarrollo el módulo profesional de Formación en Centros de Trabajo, entendiendo que este módulo complementa los resultados de aprendizaje alcanzados en la totalidad de los módulos profesionales que conforman este curso de especialización.\nb) Son los que a continuación se relacionan:\n5016. Masas madre de cultivo y prefermentos.\n5017. Tecnología del frío aplicada a la panadería artesanal.\n5018. Panes artesanos de cereales tradicionales, especiales y pseudocereales.\n5019. Bollería artesanal y hojaldres.\n5020. Cata y maridaje de productos de panificación.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este Real Decreto en cuanto a contenidos y duración. En caso de optar por la adaptación del currículo, se regirán por lo dispuesto en el artículo 6 bis, apartado 4, de la Ley Orgánica 2/2006, de 3 de mayo, de Educación."
+   "texto": "2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.",
+   "cambios": [
+    {
+     "id": "BOE-A-2021-7555",
+     "norma": "Real Decreto 261/2021, de 13 de abril",
+     "fecha": "2021-05-07",
+     "tipo": "sustituye"
+    }
+   ],
+   "original": "1. Los módulos profesionales de este curso de especialización:\na) Quedan desarrollados en el anexo I de este real decreto, cumpliendo lo previsto en el artículo 10 apartado 3 del Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo. Se exceptúa de este desarrollo el módulo profesional de Formación en Centros de Trabajo, entendiendo que este módulo complementa los resultados de aprendizaje alcanzados en la totalidad de los módulos profesionales que conforman este curso de especialización.\nb) Son los que a continuación se relacionan:\n5016. Masas madre de cultivo y prefermentos.\n5017. Tecnología del frío aplicada a la panadería artesanal.\n5018. Panes artesanos de cereales tradicionales, especiales y pseudocereales.\n5019. Bollería artesanal y hojaldres.\n5020. Cata y maridaje de productos de panificación.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este Real Decreto en cuanto a contenidos y duración. En caso de optar por la adaptación del currículo, se regirán por lo dispuesto en el artículo 6 bis, apartado 4, de la Ley Orgánica 2/2006, de 3 de mayo, de Educación."
   },
   {
    "ref": "Artículo 10",
@@ -118,6 +127,18 @@
    "num": null,
    "titulo": "Modificación del Real Decreto 651/2017, de 23 de junio, por el que se establece el título de Técnico Superior en acondicionamiento físico y se fijan los aspectos básicos del currículo",
    "texto": "El anexo II del Real Decreto 651/2017, de 23 de junio, por el que se establece el título de Técnico Superior en Acondicionamiento físico y se fijan los aspectos básicos del currículo, queda redactado como sigue:"
+  },
+  {
+   "ref": "Disposición final segunda",
+   "num": null,
+   "titulo": "Título competencial",
+   "texto": "Este real decreto se dicta al amparo de las competencias que atribuye al Estado el artículo 149.1.30.ª de la Constitución para la regulación de las condiciones de obtención, expedición y homologación de los títulos académicos y profesionales y normas básicas para el desarrollo del artículo 27 de la Constitución, a fin de garantizar el cumplimiento de las obligaciones de los poderes públicos en esta materia."
+  },
+  {
+   "ref": "Disposición final tercera",
+   "num": null,
+   "titulo": "Entrada en vigor",
+   "texto": "Este real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».\nDado en Madrid, el 7 de abril de 2020."
   }
  ],
  "modulos": {
@@ -153,7 +174,13 @@
    "fecha": "2021-05-07",
    "diario": "BOE núm. 109",
    "modo": "A",
-   "texto": "Disposición final séptima. Modificación del Real Decreto 482/2020, de 7 de abril, por el que se establece el Curso de especialización en panadería y bollería artesanales y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 651/2017, de 23 de junio, por el que se establece el Título de Técnico Superior en Acondicionamiento Físico y se fijan los aspectos básicos del currículo.\nEl artículo 9.2 del Real Decreto 482/2020, de 7 de abril, por el que se establece el Curso de especialización en panadería y bollería artesanales y se fijan los aspectos básicos del currículo, y se modifica el Real Decreto 651/2017, de 23 de junio, por el que se establece el Título de Técnico Superior en Acondicionamiento Físico y se fijan los aspectos básicos del currículo, queda redactado de la siguiente manera:\n«Artículo 9. Módulos profesionales.\n2. Las administraciones educativas podrán implantar de manera íntegra el curso de especialización objeto de este real decreto en cuanto a diseño curricular y duración. En caso de optar por complementar el currículo básico en el marco de sus competencias se regirán por lo dispuesto en el artículo 6.3 y 6.4 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.»",
+   "aplicado": {
+    "arts": [
+     "9"
+    ],
+    "mods": [],
+    "correcciones": 0
+   },
    "relacionadas": [
     {
      "id": "BOE-A-2024-10682",
