@@ -1,1 +1,1 @@
-node scripts/sondeo_fp2.mjs censo; node scripts/sondeo_fp2.mjs BOE-A-2023-13221 BOE-A-2025-2039 BOE-A-2026-12038 BOE-A-2026-2122 BOE-A-2025-13147 BOE-A-2025-14086
+node scripts/sondeo_fp3.mjs
