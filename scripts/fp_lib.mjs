@@ -6,7 +6,7 @@
 //   · correcciones de errores («donde dice: «…», debe decir: «…»»).
 import * as cheerio from 'cheerio';
 
-export const limpiaT = s => s.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+export const limpiaT = s => s.replace(/[\u00a0\u2000-\u200b\u202f\u3000]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 const sinTildes = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 export const nrm = s => sinTildes(s).toLowerCase().replace(/[«»"“”'‘’]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -30,7 +30,7 @@ export function leeDiario(xml) {
 
 // «Real Decreto 686/2010, de 20 de mayo, …» → «686/2010»
 export const numeroRd = titulo => (titulo.match(/Real Decreto\s+(\d+\/\d{4})/i) || [])[1] || null;
-export const nombreCorto = titulo => (titulo.match(/^(.*?\d{4}(?:,? de \d+ de [a-záéíóú]+(?: de \d{4})?)?)/i) || [, titulo])[1];
+export const nombreCorto = titulo => (titulo.match(/^(.*?\d+\/\d{4},? de \d+ de [a-záéíóú]+)/i) || titulo.match(/^(.*?\bde \d+ de [a-záéíóú]+ de \d{4})/i) || titulo.match(/^(.*?\d+\/\d{4})/) || [, titulo.slice(0, 120)])[1];
 
 const codigo = c => (/^\d{2,3}$/.test(c) ? c.padStart(4, '0') : c.toUpperCase());
 const RE_MOD = /^M[óo]dulo\s+profesional\s*:\s*(.+?)\.?(?:\s+(?:Equivalencia en cr[ée]ditos ECTS:\s*\d+\.?\s*)?C[óo]digo\s*:?\s*([A-Z]{0,3}\d{2,5})\.?)?$/i;
@@ -148,7 +148,10 @@ export function seccionesPara(doc, num) {
           if (!q.bq && /^(Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve|Diez)\.\s/.test(q.t)) { cur = [q]; partes.push(cur); continue; }
           if (!cur) { cur = [q]; partes.push(cur); } else cur.push(q);
         }
-        const elegidas = partes.filter(pt => { const cab = pt[0].t; return reG.test(cab) || !reCualquiera.test(cab); });
+        // Un apartado vale si es del grupo del título, si nombra su real decreto o si no se dirige a nadie en concreto
+        // (ni a un grupo del artículo primero ni a otro real decreto: «Uno. En el Real Decreto 1685/2007, …»).
+        const otroRd = cab => /^\S+\.\s+(En|Se modifica)\b[^.]{0,40}Real(es)? Decretos?\s+\d+\/\d{4}/.test(cab) && !nombra(cab);
+        const elegidas = partes.filter(pt => { const cab = pt[0].t; return nombra(cab) || reG.test(cab) || (!reCualquiera.test(cab) && !otroRd(cab)); });
         if (elegidas.length) B.push(p, ...elegidas.flat());
       });
       return { modo: 'B', ps: B, anexo, grupo: clave };
@@ -162,7 +165,8 @@ export function seccionesPara(doc, num) {
 export function buscaFlexible(pajar, aguja) {
   const partes = aguja.trim().split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   if (!partes.length) return null;
-  const m = new RegExp(partes.join('\\s+')).exec(pajar);
+  // Entre palabras puede haber guiones o viñetas de lista al empezar línea («– Ubicación…»).
+  const m = new RegExp(partes.join('\\s+(?:[–•-]\\s+)?')).exec(pajar);
   return m ? [m.index, m.index + m[0].length] : null;
 }
 

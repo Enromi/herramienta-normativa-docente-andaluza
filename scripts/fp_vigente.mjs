@@ -118,12 +118,24 @@ async function vigente(id, { soloModulos = false } = {}) {
           else { const n = { ref: a.ref, num: a.num, titulo: a.titulo, texto: a.texto }; cambio(n, c); arts.push(n); }
           (e.aplicado ||= { arts: [], mods: [], correcciones: 0 }).arts.push(a.num);
         }
-        for (const [c, m] of Object.entries(modulosDe(sec.ps, { todo: true }))) {
+        // Si la norma solo modifica este real decreto, los módulos nuevos pueden venir en su propio anexo.
+        const unico = sec.modo === 'C' || (new RegExp(`Real Decreto\\s+${num.replace('/', '\\/')}\\b`).test(P.titulo) && (P.titulo.match(/Real Decreto\s+\d+\/\d{4}/g) || []).length <= 2);
+        const nuevos = { ...(unico && sec.modo === 'A' ? modulosDe(P.ps) : {}), ...modulosDe(sec.ps, { todo: true }) };
+        for (const [c, m] of Object.entries(nuevos)) {
           const x = mods[c];
           const ch = { id: P.id, norma: e.norma, fecha: P.fecha, tipo: x ? 'sustituye' : 'añade' };
           if (x) { if (nrm(x.texto) === nrm(m.texto)) continue; if (m.nombre !== x.nombre) x.nombre_anterior = x.nombre; x.nombre = m.nombre; x.texto = m.texto; cambio(x, ch); }
           else { mods[c] = { nombre: m.nombre, texto: m.texto }; cambio(mods[c], ch); }
           (e.aplicado ||= { arts: [], mods: [], correcciones: 0 }).mods.push(c);
+        }
+        // «… donde dice: «0444. Inglés», debe decir: «0156. Inglés»» dentro de la propia modificación.
+        for (const par of paresCorreccion(lineas(sec.ps))) {
+          const tx = textos();
+          const k = aplicaPar(tx, par, pistas(par.contexto, mods));
+          if (!k) continue;
+          vuelca({ [k]: tx[k] });
+          cambio(objeto(k), { id: P.id, norma: e.norma, fecha: P.fecha, tipo: 'corrige', dice: corta(par.dice, 600), debe: corta(par.debe, 600) });
+          (e.aplicado ||= { arts: [], mods: [], correcciones: 0 }).correcciones++;
         }
         // Lo que no se ha podido incorporar (apartados sueltos, tablas de anexos…) se enseña como texto.
         const resto = sec.ps.filter(q => !q.bq || q.tabla);
