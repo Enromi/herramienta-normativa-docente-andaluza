@@ -1,0 +1,47 @@
+{
+ "titulos": {
+  "medio-preimpresion-digital": {
+   "base": "BOE-A-2011-19535",
+   "via": "enlace de TodoFP"
+  },
+  "superior-gestion-forestal-y-del-medio-natural": {
+   "base": "BOE-A-2011-6236",
+   "via": "enlace de TodoFP"
+  },
+  "superior-prevencion-de-riesgos-profesionales": {
+   "base": "BOE-A-2024-20842",
+   "via": "enlace de TodoFP"
+  },
+  "medio-gestion-administrativa": {
+   "base": "BOE-A-2009-19148",
+   "via": "enlace de TodoFP (el enlazado BOE-A-2010-13995 modifica o corrige este)"
+  },
+  "medio-actividades-comerciales": {
+   "base": "BOE-A-2011-20275",
+   "via": "enlace de TodoFP"
+  },
+  "superior-acondicionamiento-fisico": {
+   "base": "BOE-A-2017-7981",
+   "via": "número y fecha del real decreto («Real Decreto 651/2017, de 23 de junio»)",
+   "corregido_de": "BOE-A-2020-4966"
+  },
+  "superior-educacion-infantil": {
+   "base": "BOE-A-2007-20201",
+   "via": "enlace de TodoFP"
+  },
+  "superior-desarrollo-de-aplicaciones-web": {
+   "base": "BOE-A-2010-9269",
+   "via": "enlace de TodoFP"
+  },
+  "basico-informatica-y-comunicaciones": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "ce-cultivos-celulares": {
+   "base": "BOE-A-2022-1056",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  }
+ },
+ "generado": "2026-12-11"
+}

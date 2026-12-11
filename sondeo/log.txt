@@ -1,0 +1,13 @@
+↺ superior-acondicionamiento-fisico: BOE-A-2020-4966 → BOE-A-2017-7981
+? ce-cultivos-celulares: No se ha podido comprobar que este real decreto sea el del título.
+✓ BOE-A-2011-19535 1586/2011: 5 normas posteriores, 10 partes con cambios aplicados
+✓ BOE-A-2009-19148 1631/2009: 4 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2011-6236 260/2011: 6 normas posteriores, 18 partes con cambios aplicados
+✓ BOE-A-2024-20842 958/2024: 2 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2017-7981 651/2017: 4 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2007-20201 1394/2007: 4 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2010-9269 686/2010: 5 normas posteriores, 11 partes con cambios aplicados
+✓ BOE-A-2011-20275 1688/2011: 4 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2022-1056 1153/2021: 3 normas posteriores, 0 partes con cambios aplicados
+✓ BOE-A-2014-2360 127/2014: 7 normas posteriores, 0 partes con cambios aplicados
+10 reales decretos (3 con cambios aplicados). Módulos: 179, 25 con redacción modificada o corregida. Correcciones aplicadas: 1; sin aplicar (se enseñan como texto): 6. Descargas: 43, fallos: 0.
