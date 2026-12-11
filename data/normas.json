@@ -1195,6 +1195,81 @@
   }
  },
  {
+  "id": "ley53-1984",
+  "corto": "Ley 53/1984 (incompatibilidades)",
+  "titulo": "Ley 53/1984, de 26 de diciembre, de Incompatibilidades del Personal al Servicio de las Administraciones Públicas",
+  "ambito": "Estatal",
+  "rango": "Ley",
+  "diario": "BOE núm. 4, de 04/01/1985",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-151",
+  "resumen": "Régimen de incompatibilidades del profesorado de la enseñanza pública: compatibilidad con un segundo puesto o con actividades privadas, autorización previa, límites de jornada y retribuciones, actividades exceptuadas (docencia ocasional, producción y creación literaria o artística, conferencias…).",
+  "puntos": [
+   {
+    "art": "Artículo 19",
+    "texto": "Actividades exceptuadas del régimen de incompatibilidades: administración del patrimonio personal, dirección de seminarios o conferencias no habituales, producción y creación literaria, artística o científica, entre otras.",
+    "temas": [
+     "profesorado"
+    ]
+   },
+   {
+    "art": "Artículos 11 a 15",
+    "texto": "Actividades privadas: requieren reconocimiento previo de compatibilidad y no pueden relacionarse con los asuntos del puesto público.",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-1985-151",
+   "debe_contener": "Ley 53/1984"
+  }
+ },
+ {
+  "id": "rd1364-2010",
+  "corto": "RD 1364/2010 (concurso de traslados docente)",
+  "titulo": "Real Decreto 1364/2010, de 29 de octubre, por el que se regula el concurso de traslados de ámbito estatal entre personal funcionario de los cuerpos docentes contemplados en la Ley Orgánica 2/2006, de 3 de mayo, de Educación y otros procedimientos de provisión de plazas a cubrir por los mismos",
+  "ambito": "Estatal",
+  "rango": "Real Decreto",
+  "diario": "BOE núm. 263, de 30/10/2010",
+  "etapas": [
+   "ESO",
+   "Bachillerato",
+   "FP"
+  ],
+  "temas": [
+   "profesorado"
+  ],
+  "estado": "vigente",
+  "verificado": true,
+  "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-16551",
+  "resumen": "Concursos de traslados de los cuerpos docentes: periodicidad, participación obligatoria y voluntaria, derechos preferentes, baremo de méritos (antigüedad, méritos académicos, formación, cargos) y adjudicación.",
+  "puntos": [
+   {
+    "art": "Anexos",
+    "texto": "Baremos de méritos de los concursos de traslados de los cuerpos docentes (antigüedad, pertenencia a cuerpos de catedráticos, méritos académicos, formación y cargos directivos y de coordinación).",
+    "temas": [
+     "profesorado"
+    ]
+   }
+  ],
+  "fuente": {
+   "tipo": "boe",
+   "id": "BOE-A-2010-16551",
+   "debe_contener": "Real Decreto 1364/2010"
+  }
+ },
+ {
   "id": "inst-moviles",
   "corto": "Instrucción 4/12/2023 (móviles)",
   "titulo": "Instrucción de 4 de diciembre de 2023, de la Viceconsejería de Desarrollo Educativo y Formación Profesional, sobre el uso de teléfonos móviles en los centros educativos de Andalucía",

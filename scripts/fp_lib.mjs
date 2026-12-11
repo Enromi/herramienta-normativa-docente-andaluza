@@ -147,9 +147,13 @@ export function seccionesPara(doc, num) {
       const clave = `${grupo.ap}${grupo.letra ? `.${grupo.letra})` : ''}`;
       const reG = new RegExp(`art[íi]culo primero\\.?\\s*${grupo.ap}${grupo.letra ? `\\.?\\s*${grupo.letra}\\)` : '(?![.\\s]*[a-h]\\))'}`, 'i');
       const reCualquiera = /art[íi]culo primero\.?\s*(Uno|Dos|Tres|Cuatro|Cinco|Seis)/i;
+      // «los reales decretos del artículo primero.Dos» (sin letra): todo el apartado, incluido el grupo del título.
+      const reTodoAp = new RegExp(`art[íi]culo primero\\.?\\s*${grupo.ap}(?![.\\s]*[a-h]\\))`, 'i');
       const B = [];
       cabs.forEach(([p, i], k) => {
         if (k <= i1 || !/^Art[íi]culo/i.test(p.t)) return;
+        // «Artículo noveno. Modificación del Real Decreto 1448/2018»: solo afecta a ese real decreto.
+        if (/Real Decreto\s+\d+\/\d{4}/.test(p.t) && !nombra(p.t)) return;
         const fin = k + 1 < cabs.length ? cabs[k + 1][1] : ps.length;
         const cuerpo = ps.slice(i + 1, fin).filter(q => !/anexo_num|firma/.test(q.c) || q.bq);
         // Apartados «Uno. En los reales decretos a que hace referencia el artículo primero.Dos.a), …»
@@ -161,7 +165,7 @@ export function seccionesPara(doc, num) {
         // Un apartado vale si es del grupo del título, si nombra su real decreto o si no se dirige a nadie en concreto
         // (ni a un grupo del artículo primero ni a otro real decreto: «Uno. En el Real Decreto 1685/2007, …»).
         const otroRd = cab => /^\S+\.\s+(En|Se modifica)\b[^.]{0,40}Real(es)? Decretos?\s+\d+\/\d{4}/.test(cab) && !nombra(cab);
-        const elegidas = partes.filter(pt => { const cab = pt[0].t; return nombra(cab) || reG.test(cab) || (!reCualquiera.test(cab) && !otroRd(cab)); });
+        const elegidas = partes.filter(pt => { const cab = pt[0].t; return nombra(cab) || reG.test(cab) || reTodoAp.test(cab) || (!reCualquiera.test(cab) && !otroRd(cab)); });
         if (elegidas.length) B.push(p, ...elegidas.flat());
       });
       return { modo: 'B', ps: B, anexo, grupo: clave };

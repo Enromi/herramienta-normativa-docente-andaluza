@@ -537,16 +537,24 @@ function diffPalabras(a, b) {
 }
 // Diferencias entre la redacción original y la vigente: líneas añadidas, suprimidas y cambiadas.
 function diffHtml(a, b) {
+  // Se comparan las líneas sin su letra o número de lista: un criterio que solo cambia de letra no es un cambio.
   const sp = s => s.split("\n").map(l => l.replace(/\s+/g, " ").trim());
-  const ops = diffOps(sp(a), sp(b));
+  const clave = l => l.replace(/^([a-zñ]|\d{1,2})[).]\s+/i, "");
+  const A = sp(a), B = sp(b);
+  const ops = diffOps(A.map(clave), B.map(clave));
   if (!ops) return `<p class="nota">El texto es demasiado largo para compararlo aquí.</p>`;
+  // Recupera el texto completo (con su letra) de cada línea.
+  let ia = 0, ib = 0;
+  const full = ops.map(([t]) => t === "=" ? ["=", B[ib++], ia++] : t === "-" ? ["-", A[ia++]] : ["+", B[ib++]]);
+  const VACIAS = new Set("se han ha de la el los las y en del un una a al que con por para sus su o e lo".split(" "));
+  const pal = x => clave(x).toLowerCase().split(" ").filter(w => !VACIAS.has(w));
+  const parecidas = (x, y) => { const px = new Set(pal(x)), py = pal(y); return py.length > 0 && py.filter(w => px.has(w)).length >= Math.max(2, Math.max(px.size, py.length) * 0.6); };
   const out = [];
-  const parecidas = (x, y) => { const px = new Set(x.toLowerCase().split(" ")), py = y.toLowerCase().split(" "); return py.filter(w => px.has(w)).length >= Math.max(3, py.length * 0.5); };
-  for (let k = 0; k < ops.length;) {
-    if (ops[k][0] === "=") { out.push(`<p class="eq">${E(ops[k][1])}</p>`); k++; continue; }
+  for (let k = 0; k < full.length;) {
+    if (full[k][0] === "=") { out.push(`<p class="eq">${E(full[k][1])}</p>`); k++; continue; }
     const del = [], ins = [];
-    while (k < ops.length && ops[k][0] === "-") del.push(ops[k++][1]);
-    while (k < ops.length && ops[k][0] === "+") ins.push(ops[k++][1]);
+    while (k < full.length && full[k][0] === "-") del.push(full[k++][1]);
+    while (k < full.length && full[k][0] === "+") ins.push(full[k++][1]);
     const n = Math.max(del.length, ins.length);
     for (let q = 0; q < n; q++) {
       const d = del[q], i = ins[q];
@@ -627,7 +635,7 @@ async function vTituloFP(id, mod) {
   ${V && nCambios ? `<p class="aviso ok"><b>Información actualizada.</b> El currículo y el articulado de esta página son la redacción vigente: el texto original del real decreto con las ${nCambios} modificaciones y correcciones de errores publicadas después ya aplicadas. Cada módulo o artículo cambiado lo indica y permite comparar con el texto original. <a href="#cambios-fp">Ver los cambios</a>.</p>` : ""}
   ${t.base_corregida ? `<p class="aviso inf">El enlace oficial de este título apuntaba a otro real decreto (${E(t.base_corregida)}); se usa el que establece el título.</p>` : ""}
   ${comp ? `<h2>Competencia general</h2>${avisoCambios(comp, "artículo")}<p>${E(comp.texto)}</p>` : t.competencia ? `<p>${E(t.competencia)}</p>` : ""}
-  ${t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${ent ? `${avisoCambios(ent, "artículo")}${ent.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}` : t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
+  ${ent?.cambios ? `<details class="puntosd"><summary>Entorno profesional y salidas (redacción vigente)</summary>${avisoCambios(ent, "artículo")}${ent.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}</details>` : t.salidas.length ? `<details class="puntosd"><summary>Salidas profesionales (${t.salidas.length})</summary><ul>${t.salidas.map(s => `<li>${E(s)}</li>`).join("")}</ul>${ent ? `${avisoCambios(ent, "artículo")}${ent.texto.split("\n").map(l => `<p>${E(l)}</p>`).join("")}` : t.entorno ? `<p>${E(t.entorno)}</p>` : ""}</details>` : ""}
   <h2>Módulos profesionales y horas en Andalucía</h2>
   <p class="nota">Pulsa un módulo para ver sus resultados de aprendizaje, criterios de evaluación y contenidos básicos según el real decreto estatal, en su redacción vigente. La orden andaluza mantiene esos resultados y criterios y desarrolla los contenidos y orientaciones: consúltala en la normativa de abajo.</p>
   ${cursos.map(c => `<h3>${E(c)} <small>(${total(c)} horas)</small></h3><div class="mods">${t.modulos.filter(m => m.curso === c).map(m => { const f = ficha(m.codigo); return `<details class="mod" id="m-${E(m.codigo)}"${mod === m.codigo ? " open" : ""}><summary><span class="cod">${E(m.codigo)}</span> <span>${E(m.nombre)}${f?.m?.cambios ? ` <span class="tag mod">Actualizado</span>` : ""}</span> <span class="h">${m.horas ?? "—"} h</span></summary>${modHtml(m)}</details>`; }).join("")}</div>`).join("")}

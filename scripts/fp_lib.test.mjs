@@ -46,6 +46,8 @@ test('modificación general por grupos (RD 500/2024)', () => {
     P('Uno. En los reales decretos a que hace referencia el artículo primero.Dos.a), se modifica el artículo 10:'), P('Texto del grupo a.'),
     P('Dos. En los reales decretos a que hace referencia el artículo primero.Dos.b), se modifica el artículo 10:'), P('Texto del grupo b.'),
     P('Artículo quinto. Modificación del artículo relativo al profesorado.', 'articulo'), P('Se modifica en todos los reales decretos.'),
+    P('Artículo sexto. Identificación.', 'articulo'), P('Uno. En los reales decretos del artículo primero.Dos, el artículo 2 queda así:'), P('Texto común del apartado Dos.'),
+    P('Artículo noveno. Modificación del Real Decreto 1448/2018, de 14 de diciembre.', 'articulo'), P('Se modifica el artículo 3 de ese real decreto.'),
     P('Anexo XIX', 'anexo_num'), P('Real Decreto 686/2010, de 20 de mayo', 'anexo_tit'), P('«ANEXO III', 'anexo_num', true), P('Especialidades del profesorado de DAW', 'anexo_tit', true)] };
   const s = seccionesPara(doc, '686/2010');
   assert.equal(s.modo, 'B');
@@ -53,6 +55,8 @@ test('modificación general por grupos (RD 500/2024)', () => {
   assert.match(t, /grupo b/);
   assert.doesNotMatch(t, /grupo a/);
   assert.match(t, /todos los reales decretos/);
+  assert.match(t, /Texto común del apartado Dos/);
+  assert.doesNotMatch(t, /1448\/2018/);
   assert.match(s.anexo.map(p => p.t).join('\n'), /profesorado de DAW/);
 });
 
