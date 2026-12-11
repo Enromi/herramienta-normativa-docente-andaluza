@@ -41,6 +41,914 @@
    "base": "BOE-A-2022-1056",
    "via": "enlace de TodoFP",
    "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-acceso-y-conservacion-en-instalaciones-deportivas": {
+   "base": "BOE-A-2018-2328",
+   "via": "enlace de TodoFP"
+  },
+  "programa-acceso-y-conservacion-en-instalaciones-deportivas": {
+   "base": "BOE-A-2018-2328",
+   "via": "enlace de TodoFP"
+  },
+  "medio-actividades-ecuestres": {
+   "base": "BOE-A-2017-7982",
+   "via": "enlace de TodoFP"
+  },
+  "superior-ensenanza-y-animacion-sociodeportiva": {
+   "base": "BOE-A-2017-8301",
+   "via": "enlace de TodoFP"
+  },
+  "programa-informatica-de-oficina": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-actividades-agropecuarias": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-aprovechamientos-forestales": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-administracion-y-finanzas": {
+   "base": "BOE-A-2011-19533",
+   "via": "enlace de TodoFP"
+  },
+  "superior-asistencia-a-la-direccion": {
+   "base": "BOE-A-2011-19531",
+   "via": "enlace de TodoFP"
+  },
+  "basico-servicios-administrativos": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "basico-agro-jardineria-y-composiciones-florales": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "basico-aprovechamientos-forestales": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "ce-insecticultura": {
+   "base": "BOE-A-2026-5871",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-jardineria-y-floristeria": {
+   "base": "BOE-A-2010-15357",
+   "via": "enlace de TodoFP"
+  },
+  "medio-guia-en-el-medio-natural-y-de-tiempo-libre": {
+   "base": "BOE-A-2020-2738",
+   "via": "enlace de TodoFP"
+  },
+  "programa-servicios-administrativos": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-artes-graficas": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "ce-floristeria-y-arte-floral": {
+   "base": "BOE-A-2024-21707",
+   "via": "enlace de TodoFP"
+  },
+  "superior-ganaderia-y-asistencia-en-sanidad-animal": {
+   "base": "BOE-A-2013-155",
+   "via": "enlace de TodoFP"
+  },
+  "medio-aprovechamiento-y-conservacion-del-medio-natural": {
+   "base": "BOE-A-2012-10863",
+   "via": "enlace de TodoFP"
+  },
+  "medio-produccion-agropecuaria": {
+   "base": "BOE-A-2009-19149",
+   "via": "enlace de TodoFP"
+  },
+  "programa-artes-graficas": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-actividades-agropecuarias": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "superior-comercio-internacional": {
+   "base": "BOE-A-2011-19439",
+   "via": "enlace de TodoFP"
+  },
+  "medio-impresion-grafica": {
+   "base": "BOE-A-2011-19539",
+   "via": "enlace de TodoFP"
+  },
+  "superior-paisajismo-y-medio-rural": {
+   "base": "BOE-A-2011-6235",
+   "via": "enlace de TodoFP"
+  },
+  "medio-produccion-agroecologica": {
+   "base": "BOE-A-2009-18476",
+   "via": "enlace de TodoFP"
+  },
+  "superior-marketing-y-publicidad": {
+   "base": "BOE-A-2011-19436",
+   "via": "enlace de TodoFP"
+  },
+  "ce-redaccion-de-contenidos-digitales-para-marketing-y-ventas": {
+   "base": "BOE-A-2024-3538",
+   "via": "enlace de TodoFP"
+  },
+  "medio-postimpresion-y-acabados-graficos": {
+   "base": "BOE-A-2011-19602",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-y-edicion-de-publicaciones-impresas-y-multimedia": {
+   "base": "BOE-A-2013-3703",
+   "via": "enlace de TodoFP"
+  },
+  "programa-agrojardineria-y-composiciones-florales": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-servicios-comerciales": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "ce-posicionamiento-en-buscadores-seo-sem-y-comunicacion-en-redes-socia": {
+   "base": "BOE-A-2024-3537",
+   "via": "enlace de TodoFP"
+  },
+  "superior-proyectos-de-edificacion": {
+   "base": "BOE-A-2010-9273",
+   "via": "enlace de TodoFP"
+  },
+  "superior-transporte-y-logistica": {
+   "base": "BOE-A-2011-19437",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-y-gestion-de-la-produccion-grafica": {
+   "base": "BOE-A-2013-3233",
+   "via": "enlace de TodoFP"
+  },
+  "basico-reforma-y-mantenimiento-de-edificios": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "ce-comercio-electronico": {
+   "base": "BOE-A-2024-12502",
+   "via": "enlace de TodoFP"
+  },
+  "medio-comercializacion-de-productos-alimentarios": {
+   "base": "BOE-A-2018-4748",
+   "via": "enlace de TodoFP"
+  },
+  "medio-construccion": {
+   "base": "BOE-A-2011-19440",
+   "via": "enlace de TodoFP"
+  },
+  "superior-gestion-de-ventas-y-espacios-comerciales": {
+   "base": "BOE-A-2011-19438",
+   "via": "enlace de TodoFP"
+  },
+  "medio-instalaciones-de-telecomunicaciones": {
+   "base": "BOE-A-2009-18404",
+   "via": "enlace de TodoFP"
+  },
+  "basico-servicios-comerciales": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "programa-reforma-y-mantenimiento-de-edificios": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-sistemas-electrotecnicos-y-automatizados": {
+   "base": "BOE-A-2010-15355",
+   "via": "enlace de TodoFP"
+  },
+  "medio-obras-de-interior-decoracion-y-rehabilitacion": {
+   "base": "BOE-A-2011-19604",
+   "via": "enlace de TodoFP"
+  },
+  "superior-proyectos-de-obra-civil": {
+   "base": "BOE-A-2011-6711",
+   "via": "enlace de TodoFP"
+  },
+  "programa-fabricacion-de-elementos-metalicos": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-instalaciones-electrotecnicas-y-mecanica": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-instalaciones-electricas-y-automaticas": {
+   "base": "BOE-A-2008-3957",
+   "via": "enlace de TodoFP"
+  },
+  "ce-instalacion-y-mantenimiento-de-sistemas-conectados-a-internet-iot": {
+   "base": "BOE-A-2022-5596",
+   "via": "enlace de TodoFP"
+  },
+  "ce-implementacion-de-redes-5g": {
+   "base": "BOE-A-2021-7556",
+   "via": "enlace de TodoFP"
+  },
+  "superior-electromedicina-clinica": {
+   "base": "BOE-A-2015-10728",
+   "via": "enlace de TodoFP"
+  },
+  "superior-organizacion-y-control-de-obras-de-construccion": {
+   "base": "BOE-A-2015-8804",
+   "via": "enlace de TodoFP"
+  },
+  "ce-auditoria-energetica": {
+   "base": "BOE-A-2022-18813",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mantenimiento-electronico": {
+   "base": "BOE-A-2011-19528",
+   "via": "enlace de TodoFP"
+  },
+  "superior-sistemas-de-telecomunicaciones-e-informaticos": {
+   "base": "BOE-A-2011-12724",
+   "via": "enlace de TodoFP"
+  },
+  "ce-ciberseguridad-en-entornos-de-las-tecnologias-de-operacion": {
+   "base": "BOE-A-2020-4962",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "ce-sistemas-de-senalizacion-y-telecomunicaciones-ferroviarias": {
+   "base": "BOE-A-2021-5947",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-automatizacion-y-robotica-industrial": {
+   "base": "BOE-A-2011-19530",
+   "via": "enlace de TodoFP"
+  },
+  "basico-instalaciones-electrotecnicas-y-mecanica": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "medio-mecanizado": {
+   "base": "BOE-A-2007-20203",
+   "via": "enlace de TodoFP"
+  },
+  "superior-eficiencia-energetica-y-energia-solar-termica": {
+   "base": "BOE-A-2008-12846",
+   "via": "enlace de TodoFP"
+  },
+  "superior-gestion-del-agua": {
+   "base": "BOE-A-2017-2309",
+   "via": "enlace de TodoFP"
+  },
+  "ce-robotica-colaborativa": {
+   "base": "BOE-A-2022-18596",
+   "via": "enlace de TodoFP"
+  },
+  "medio-redes-y-estaciones-de-tratamiento-de-aguas": {
+   "base": "BOE-A-2017-2310",
+   "via": "enlace de TodoFP"
+  },
+  "basico-electricidad-y-electronica": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "medio-conformado-por-moldeo-de-metales-y-polimeros": {
+   "base": "BOE-A-2011-6712",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-en-fabricacion-mecanica": {
+   "base": "BOE-A-2009-19147",
+   "via": "enlace de TodoFP"
+  },
+  "superior-programacion-de-la-produccion-en-moldeo-de-metales-y-polimero": {
+   "base": "BOE-A-2011-12723",
+   "via": "enlace de TodoFP"
+  },
+  "ce-materiales-compuestos-de-la-industria-aeroespacial": {
+   "base": "BOE-A-2022-1056",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-fabricacion-y-montaje": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "programa-fabricacion-y-montaje": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-soldadura-y-caldereria": {
+   "base": "BOE-A-2008-820",
+   "via": "enlace de TodoFP"
+  },
+  "superior-guia-informacion-y-asistencias-turisticas": {
+   "base": "BOE-A-2009-14261",
+   "via": "enlace de TodoFP"
+  },
+  "superior-energias-renovables": {
+   "base": "BOE-A-2011-6710",
+   "via": "enlace de TodoFP"
+  },
+  "ce-fabricacion-aditiva": {
+   "base": "BOE-A-2021-8974",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-cocina-y-restauracion": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-programacion-de-la-produccion-en-fabricacion-mecanica": {
+   "base": "BOE-A-2008-749",
+   "via": "enlace de TodoFP"
+  },
+  "superior-direccion-de-servicios-en-restauracion": {
+   "base": "BOE-A-2010-9271",
+   "via": "enlace de TodoFP"
+  },
+  "ce-turismo-micologico": {
+   "base": "BOE-A-2026-4674",
+   "via": "enlace de TodoFP"
+  },
+  "superior-direccion-de-cocina": {
+   "base": "BOE-A-2010-9270",
+   "via": "enlace de TodoFP"
+  },
+  "medio-servicios-en-restauracion": {
+   "base": "BOE-A-2008-901",
+   "via": "enlace de TodoFP"
+  },
+  "ce-panaderia-y-bolleria-artesanales": {
+   "base": "BOE-A-2020-4966",
+   "via": "enlace de TodoFP"
+  },
+  "basico-alojamiento-y-lavanderia": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "superior-construcciones-metalicas": {
+   "base": "BOE-A-2008-3867",
+   "via": "enlace de TodoFP"
+  },
+  "ce-maestria-de-corte-y-cata-de-jamon-y-paleta-curados": {
+   "base": "BOE-A-2026-3208",
+   "via": "enlace de TodoFP"
+  },
+  "superior-gestion-de-alojamientos-turisticos": {
+   "base": "BOE-A-2008-646",
+   "via": "enlace de TodoFP"
+  },
+  "superior-termalismo-y-bienestar": {
+   "base": "BOE-A-2020-341",
+   "via": "enlace de TodoFP"
+  },
+  "programa-actividades-de-panaderia-y-pasteleria": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-fabricacion-de-elementos-metalicos": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "programa-alojamiento-y-lavanderia": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-cocina-y-gastronomia": {
+   "base": "BOE-A-2007-20084",
+   "via": "enlace de TodoFP"
+  },
+  "superior-caracterizacion-y-maquillaje-profesional": {
+   "base": "BOE-A-2012-5180",
+   "via": "enlace de TodoFP"
+  },
+  "superior-produccion-de-audiovisuales-y-espectaculos": {
+   "base": "BOE-A-2011-19600",
+   "via": "enlace de TodoFP"
+  },
+  "basico-actividades-de-panaderia-y-pasteleria": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "medio-panaderia-reposteria-y-confiteria": {
+   "base": "BOE-A-2007-20204",
+   "via": "enlace de TodoFP"
+  },
+  "superior-estetica-integral-y-bienestar": {
+   "base": "BOE-A-2011-12722",
+   "via": "enlace de TodoFP"
+  },
+  "superior-agencias-de-viajes-y-gestion-de-eventos": {
+   "base": "BOE-A-2009-14260",
+   "via": "enlace de TodoFP"
+  },
+  "superior-animaciones-3d-juegos-y-entornos-interactivos": {
+   "base": "BOE-A-2011-19532",
+   "via": "enlace de TodoFP"
+  },
+  "superior-estilismo-y-direccion-de-peluqueria": {
+   "base": "BOE-A-2011-19352",
+   "via": "enlace de TodoFP"
+  },
+  "basico-cocina-y-restauracion": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "basico-peluqueria-y-estetica": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "ce-coordinacion-del-personal-en-reuniones-profesionales-congresos-feri": {
+   "base": "BOE-A-2024-18006",
+   "via": "enlace de TodoFP"
+  },
+  "superior-asesoria-de-imagen-personal-y-corporativa": {
+   "base": "BOE-A-2011-20273",
+   "via": "enlace de TodoFP"
+  },
+  "medio-elaboracion-de-productos-alimenticios": {
+   "base": "BOE-A-2010-8069",
+   "via": "enlace de TodoFP"
+  },
+  "medio-peluqueria-y-cosmetica-capilar": {
+   "base": "BOE-A-2011-19537",
+   "via": "enlace de TodoFP"
+  },
+  "superior-sonido-para-audiovisuales-y-espectaculos": {
+   "base": "BOE-A-2011-19601",
+   "via": "enlace de TodoFP"
+  },
+  "superior-realizacion-de-proyectos-audiovisuales-y-espectaculos": {
+   "base": "BOE-A-2011-19599",
+   "via": "enlace de TodoFP"
+  },
+  "superior-desarrollo-de-aplicaciones-multiplataforma": {
+   "base": "BOE-A-2010-8067",
+   "via": "enlace de TodoFP"
+  },
+  "medio-estetica-y-belleza": {
+   "base": "BOE-A-2011-6232",
+   "via": "enlace de TodoFP"
+  },
+  "ce-audiodescripcion-y-subtitulacion": {
+   "base": "BOE-A-2020-4965",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-video-disc-jockey-y-sonido": {
+   "base": "BOE-A-2012-5239",
+   "via": "enlace de TodoFP"
+  },
+  "programa-industrias-alimentarias": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-industrias-alimentarias": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "ce-tecnologia-y-gestion-quesera": {
+   "base": "BOE-A-2024-21708",
+   "via": "enlace de TodoFP"
+  },
+  "superior-procesos-y-calidad-en-la-industria-alimentaria": {
+   "base": "BOE-A-2010-8068",
+   "via": "enlace de TodoFP"
+  },
+  "superior-iluminacion-captacion-y-tratamiento-de-imagen": {
+   "base": "BOE-A-2011-20274",
+   "via": "enlace de TodoFP"
+  },
+  "ce-desarrollo-de-videojuegos-y-realidad-virtual": {
+   "base": "BOE-A-2021-7555",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-sistemas-microinformaticos-y-redes": {
+   "base": "BOE-A-2008-819",
+   "via": "enlace de TodoFP"
+  },
+  "medio-piedra-natural": {
+   "base": "BOE-A-2011-19536",
+   "via": "enlace de TodoFP"
+  },
+  "superior-vitivinicultura": {
+   "base": "BOE-A-2008-750",
+   "via": "enlace de TodoFP"
+  },
+  "ce-recursos-y-servicios-en-la-nube": {
+   "base": "BOE-A-2026-4673",
+   "via": "enlace de TodoFP"
+  },
+  "medio-aceites-de-oliva-y-vinos": {
+   "base": "BOE-A-2008-18993",
+   "via": "enlace de TodoFP"
+  },
+  "ce-desarrollo-de-aplicaciones-en-lenguaje-python": {
+   "base": "BOE-A-2024-12503",
+   "via": "enlace de TodoFP"
+  },
+  "ce-ciberseguridad-en-entornos-de-las-tecnologias-de-la-informacion": {
+   "base": "BOE-A-2020-4963",
+   "via": "enlace de TodoFP"
+  },
+  "superior-desarrollo-de-proyectos-de-instalaciones-termicas-y-de-fluido": {
+   "base": "BOE-A-2008-4141",
+   "via": "enlace de TodoFP"
+  },
+  "medio-excavaciones-y-sondeos": {
+   "base": "BOE-A-2011-19541",
+   "via": "enlace de TodoFP"
+  },
+  "basico-informatica-de-oficina": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "basico-carpinteria-y-mueble": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "ce-fabricacion-inteligente": {
+   "base": "BOE-A-2020-4965",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "ce-despliegue-de-productos-software-en-contenedores": {
+   "base": "BOE-A-2026-4672",
+   "via": "enlace de TodoFP"
+  },
+  "medio-instalaciones-frigorificas-y-de-climatizacion": {
+   "base": "BOE-A-2011-1957",
+   "via": "enlace de TodoFP"
+  },
+  "superior-administracion-de-sistemas-informaticos-en-red": {
+   "base": "BOE-A-2009-18355",
+   "via": "enlace de TodoFP"
+  },
+  "basico-actividades-maritimo-pesqueras": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP"
+  },
+  "basico-mantenimiento-de-viviendas": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "programa-carpinteria-y-mueble": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "ce-modelado-de-la-informacion-de-la-construccion-bim": {
+   "base": "BOE-A-2021-7557",
+   "via": "enlace de TodoFP"
+  },
+  "ce-digitalizacion-del-mantenimiento-industrial": {
+   "base": "BOE-A-2020-4964",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-instalaciones-de-produccion-de-calor": {
+   "base": "BOE-A-2011-1956",
+   "via": "enlace de TodoFP"
+  },
+  "programa-actividades-maritimo-pesqueras": {
+   "base": "BOE-A-2014-5591",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "ce-aprendizaje-automatico-gestion-de-datos-y-entrenamiento": {
+   "base": "BOE-A-2026-5869",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mantenimiento-de-instalaciones-termicas-y-de-fluidos": {
+   "base": "BOE-A-2008-4142",
+   "via": "enlace de TodoFP"
+  },
+  "ce-aprendizaje-automatico-instalacion-despliegue-y-explotacion-de-sist": {
+   "base": "BOE-A-2026-5870",
+   "via": "enlace de TodoFP"
+  },
+  "medio-cultivos-acuicolas": {
+   "base": "BOE-A-2011-6230",
+   "via": "enlace de TodoFP"
+  },
+  "ce-inteligencia-artificial-y-big-data": {
+   "base": "BOE-A-2021-7686",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-mantenimiento-de-embarcaciones-deportivas-y-de-recreo": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "superior-laboratorio-de-analisis-y-de-control-de-calidad": {
+   "base": "BOE-A-2007-20083",
+   "via": "enlace de TodoFP"
+  },
+  "medio-navegacion-y-pesca-de-litoral": {
+   "base": "BOE-A-2012-11209",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-y-amueblamiento": {
+   "base": "BOE-A-2011-19353",
+   "via": "enlace de TodoFP"
+  },
+  "medio-mantenimiento-y-control-de-la-maquinaria-de-buques-y-embarcacion": {
+   "base": "BOE-A-2012-10864",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mecatronica-industrial": {
+   "base": "BOE-A-2011-19351",
+   "via": "enlace de TodoFP"
+  },
+  "medio-operaciones-de-laboratorio": {
+   "base": "BOE-A-2012-5181",
+   "via": "enlace de TodoFP"
+  },
+  "medio-carpinteria-y-mueble": {
+   "base": "BOE-A-2010-15356",
+   "via": "enlace de TodoFP"
+  },
+  "medio-mantenimiento-electromecanico": {
+   "base": "BOE-A-2011-19538",
+   "via": "enlace de TodoFP"
+  },
+  "superior-transporte-maritimo-y-pesca-de-altura": {
+   "base": "BOE-A-2011-19606",
+   "via": "enlace de TodoFP"
+  },
+  "superior-fabricacion-de-productos-farmaceuticos-biotecnologicos-y-afin": {
+   "base": "BOE-A-2014-10872",
+   "via": "enlace de TodoFP"
+  },
+  "superior-acuicultura": {
+   "base": "BOE-A-2011-19534",
+   "via": "enlace de TodoFP"
+  },
+  "medio-emergencias-sanitarias": {
+   "base": "BOE-A-2007-20202",
+   "via": "enlace de TodoFP"
+  },
+  "medio-instalacion-y-amueblamiento": {
+   "base": "BOE-A-2011-12633",
+   "via": "enlace de TodoFP"
+  },
+  "superior-organizacion-del-mantenimiento-de-maquinaria-de-buques-y-emba": {
+   "base": "BOE-A-2012-10867",
+   "via": "enlace de TodoFP"
+  },
+  "superior-documentacion-y-administracion-sanitarias": {
+   "base": "BOE-A-2014-10065",
+   "via": "enlace de TodoFP"
+  },
+  "superior-radioterapia-y-dosimetria": {
+   "base": "BOE-A-2014-10069",
+   "via": "enlace de TodoFP"
+  },
+  "medio-operaciones-subacuaticas-e-hiperbaricas": {
+   "base": "BOE-A-2012-10865",
+   "via": "enlace de TodoFP"
+  },
+  "superior-ortoprotesis-y-productos-de-apoyo": {
+   "base": "BOE-A-2013-13162",
+   "via": "enlace de TodoFP"
+  },
+  "superior-quimica-y-salud-ambiental": {
+   "base": "BOE-A-2019-6882",
+   "via": "enlace de TodoFP"
+  },
+  "superior-protesis-dentales": {
+   "base": "BOE-A-2011-19603",
+   "via": "enlace de TodoFP"
+  },
+  "medio-planta-quimica": {
+   "base": "BOE-A-2008-3958",
+   "via": "enlace de TodoFP"
+  },
+  "superior-quimica-industrial": {
+   "base": "BOE-A-2008-3419",
+   "via": "enlace de TodoFP"
+  },
+  "medio-atencion-a-personas-en-situacion-de-dependencia": {
+   "base": "BOE-A-2011-19542",
+   "via": "enlace de TodoFP"
+  },
+  "superior-higiene-bucodental": {
+   "base": "BOE-A-2014-10066",
+   "via": "enlace de TodoFP"
+  },
+  "medio-emergencias-y-proteccion-civil": {
+   "base": "BOE-A-2013-13164",
+   "via": "enlace de TodoFP"
+  },
+  "superior-educacion-y-control-ambiental": {
+   "base": "BOE-A-2011-6709",
+   "via": "enlace de TodoFP"
+  },
+  "superior-imagen-para-el-diagnostico-y-medicina-nuclear": {
+   "base": "BOE-A-2014-10067",
+   "via": "enlace de TodoFP"
+  },
+  "medio-farmacia-y-parafarmacia": {
+   "base": "BOE-A-2008-818",
+   "via": "enlace de TodoFP"
+  },
+  "medio-confeccion-y-moda": {
+   "base": "BOE-A-2008-10638",
+   "via": "enlace de TodoFP"
+  },
+  "superior-integracion-social": {
+   "base": "BOE-A-2012-10866",
+   "via": "enlace de TodoFP"
+  },
+  "superior-anatomia-patologica-y-citodiagnostico": {
+   "base": "BOE-A-2014-10064",
+   "via": "enlace de TodoFP"
+  },
+  "superior-animacion-sociocultural-y-turistica": {
+   "base": "BOE-A-2011-20272",
+   "via": "enlace de TodoFP"
+  },
+  "programa-arreglo-y-reparacion-de-articulos-textiles-y-de-piel": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-prevencion-de-riesgos-profesionales-rd659-2023": {
+   "base": "BOE-A-2024-20842",
+   "via": "enlace de TodoFP"
+  },
+  "basico-arreglo-y-reparacion-de-articulos-textiles-y-de-piel": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "superior-laboratorio-clinico-y-biomedico": {
+   "base": "BOE-A-2014-10068",
+   "via": "enlace de TodoFP"
+  },
+  "superior-coordinacion-de-emergencias-y-proteccion-civil": {
+   "base": "BOE-A-2013-13163",
+   "via": "enlace de TodoFP"
+  },
+  "programa-actividades-domesticas-y-limpieza-de-edificios": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "programa-tapiceria-y-cortinaje": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "superior-promocion-de-igualdad-de-genero": {
+   "base": "BOE-A-2013-12146",
+   "via": "enlace de TodoFP"
+  },
+  "superior-audiologia-protesica": {
+   "base": "BOE-A-2008-645",
+   "via": "enlace de TodoFP"
+  },
+  "ce-aeronaves-pilotadas-de-forma-remota-drones": {
+   "base": "BOE-A-2022-9846",
+   "via": "enlace de TodoFP"
+  },
+  "superior-patronaje-y-moda": {
+   "base": "BOE-A-2008-10619",
+   "via": "enlace de TodoFP"
+  },
+  "basico-actividades-domesticas-y-limpieza-de-edificios": {
+   "base": "BOE-A-2015-9462",
+   "via": "enlace de TodoFP"
+  },
+  "basico-tapiceria-y-cortinaje": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "medio-conduccion-de-vehiculos-de-transporte-por-carretera": {
+   "base": "BOE-A-2012-5238",
+   "via": "enlace de TodoFP"
+  },
+  "medio-mantenimiento-de-material-rodante-ferroviario": {
+   "base": "BOE-A-2012-11210",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-y-produccion-de-calzado-y-complementos": {
+   "base": "BOE-A-2010-9272",
+   "via": "enlace de TodoFP"
+  },
+  "superior-formacion-para-la-movilidad-segura-y-sostenible": {
+   "base": "BOE-A-2021-4569",
+   "via": "enlace de TodoFP"
+  },
+  "medio-electromecanica-de-maquinaria": {
+   "base": "BOE-A-2011-6231",
+   "via": "enlace de TodoFP"
+  },
+  "medio-calzado-y-complementos-de-moda": {
+   "base": "BOE-A-2011-6233",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mantenimiento-aeromecanico-de-helicopteros-con-motor-de-turbi": {
+   "base": "BOE-A-2019-547",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mediacion-comunicativa": {
+   "base": "BOE-A-2014-10871",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mantenimiento-de-sistemas-electronicos-y-avionicos-en-aeronav": {
+   "base": "BOE-A-2019-548",
+   "via": "enlace de TodoFP"
+  },
+  "ce-mantenimiento-y-seguridad-en-sistemas-de-vehiculos-hibridos-y-elect": {
+   "base": "BOE-A-2022-2057",
+   "via": "enlace de TodoFP"
+  },
+  "programa-mantenimiento-de-vehiculos": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "basico-mantenimiento-de-vehiculos": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "superior-diseno-tecnico-en-textil-y-piel": {
+   "base": "BOE-A-2011-19529",
+   "via": "enlace de TodoFP"
+  },
+  "medio-carroceria": {
+   "base": "BOE-A-2008-3524",
+   "via": "enlace de TodoFP"
+  },
+  "superior-desarrollo-y-fabricacion-de-productos-ceramicos": {
+   "base": "BOE-A-2008-18992",
+   "via": "enlace de TodoFP"
+  },
+  "superior-automocion": {
+   "base": "BOE-A-2008-18991",
+   "via": "enlace de TodoFP"
+  },
+  "basico-vidrieria-y-alfareria": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP"
+  },
+  "ce-inspeccion-tecnica-y-peritacion-de-siniestros-en-vehiculos": {
+   "base": "BOE-A-2024-21706",
+   "via": "enlace de TodoFP"
+  },
+  "ce-mantenimiento-avanzado-de-sistemas-de-material-rodante-ferroviario": {
+   "base": "BOE-A-2021-5948",
+   "via": "enlace de TodoFP"
+  },
+  "superior-vestuario-a-medida-y-de-espectaculos": {
+   "base": "BOE-A-2011-19598",
+   "via": "enlace de TodoFP"
+  },
+  "medio-montaje-de-estructuras-e-instalacion-de-sistemas-aeronauticos": {
+   "base": "BOE-A-2018-2329",
+   "via": "enlace de TodoFP"
+  },
+  "superior-mantenimiento-aeromecanico-de-aviones-con-motor-de-turbina": {
+   "base": "BOE-A-2019-545",
+   "via": "enlace de TodoFP"
+  },
+  "programa-vidrieria-y-alfareria": {
+   "base": "BOE-A-2014-2360",
+   "via": "enlace de TodoFP",
+   "aviso": "No se ha podido comprobar que este real decreto sea el del título."
+  },
+  "medio-electromecanica-de-vehiculos-automoviles": {
+   "base": "BOE-A-2010-8119",
+   "via": "enlace de TodoFP"
+  },
+  "ce-mantenimiento-de-vehiculos-hibridos-y-electricos": {
+   "base": "BOE-A-2021-7687",
+   "via": "enlace de TodoFP"
+  },
+  "medio-fabricacion-de-productos-ceramicos": {
+   "base": "BOE-A-2010-8120",
+   "via": "enlace de TodoFP"
   }
  },
  "generado": "2026-12-11"
