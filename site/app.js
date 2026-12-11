@@ -126,15 +126,16 @@ const GUIAS = [
     ] },
 ];
 const EJEMPLOS = ["¿Con cuántas suspensas se promociona en ESO?", "Título de Bachiller con una materia suspensa", "¿Cuándo prescribe una conducta contraria?", "¿Cuántas veces se puede repetir?", "Uso del móvil en el instituto", "Plazo del recurso de alzada"];
-const SIN = { repetir: "permanecer permanencia", repite: "permanecer", repeticion: "permanencia permanecer", veces: "vez", suspensa: "negativa superada", suspensas: "negativa superadas", suspenso: "negativa superada", suspensos: "negativa superadas", suspender: "negativa superar", suspenas: "negativa superadas", aprobar: "superar", aprobado: "superar", expulsion: "suspension asistencia", expulsar: "suspension asistencia", sancion: "correcciones disciplinarias", sanciones: "correcciones disciplinarias", falta: "conductas", faltas: "conductas", nota: "calificaciones", notas: "calificaciones", bullying: "acoso", jornada: "horario jornada", reclamar: "reclamacion recurso", dual: "empresa dual", practicas: "empresa", fct: "empresa", nee: "necesidades diversidad", pmar: "diversificacion", ratio: "alumnos unidad", ratios: "alumnos unidad", director: "direccion", directora: "direccion", repetidor: "permanecer", pendiente: "pendientes refuerzo", pendientes: "refuerzo", movil: "moviles telefonos", moviles: "telefonos", acosar: "acoso", ciberacoso: "acoso", expediente: "procedimiento", graduado: "titulo graduado", titular: "titulo", titulacion: "titulo", examen: "pruebas evaluacion", examenes: "pruebas evaluacion", recuperacion: "extraordinaria recuperacion", septiembre: "extraordinaria", junio: "ordinaria final", horario: "horario lectivo", guardia: "guardias horario", guardias: "horario", baja: "licencias permisos", permiso: "permisos licencias", vacaciones: "permisos", matricula: "admision matricula", plazas: "admision plazas", colegio: "centro", instituto: "institutos centro", padres: "familias", madres: "familias", tutor: "tutoria tutores", tutora: "tutoria tutores", orientador: "orientacion", adaptacion: "adaptaciones curriculares", adaptaciones: "curriculares", altas: "altas capacidades", dislexia: "dificultades aprendizaje", tdah: "necesidades especificas", empresa: "empresa formacion", erasmus: "movilidad", optativa: "optativas materias", optativas: "materias", ambitos: "ambito diversificacion", programacion: "programaciones didacticas", programaciones: "didacticas", recurso: "recurso alzada", plazo: "plazos", plazos: "plazo", clase: "unidad aula", clases: "unidades aula", aula: "unidad", profesor: "profesorado", profesores: "profesorado", profesora: "profesorado", alumnos: "alumnado", alumno: "alumnado" };
-const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos cuanto cuanta como cuando donde es son hay mi mis su sus lo le les si no mas ya muy esta este esto estos estas ese esa sera seran sobre entre puede pueden puedo podria tengo tiene tienen debo debe deben hacer hago hace quiero saber dice dicen algun alguna algunos todo toda todos ser estar pasa ocurre tambien segun norma normativa ley relacionada relacionadas relacionado relacionados relativa relativas relativo relativos referente referentes respecto dime decir explica explicame indica indicame existen existe todas aparece aparecen".split(" "));
+const SIN = { repetir: "permanecer permanencia", repite: "permanecer", repeticion: "permanencia permanecer", veces: "vez", suspensa: "negativa superada", suspensas: "negativa superadas", suspenso: "negativa superada", suspensos: "negativa superadas", suspender: "negativa superar", suspenas: "negativa superadas", aprobar: "superar", aprobado: "superar", expulsion: "suspension asistencia", expulsar: "suspension asistencia", sancion: "correcciones disciplinarias", sanciones: "correcciones disciplinarias", falta: "conductas", faltas: "conductas", nota: "calificaciones", notas: "calificaciones", bullying: "acoso", jornada: "horario jornada", reclamar: "reclamacion recurso", dual: "empresa dual", practicas: "empresa", fct: "empresa", nee: "necesidades diversidad", pmar: "diversificacion", ratio: "alumnos unidad", ratios: "alumnos unidad", director: "direccion", directora: "direccion", repetidor: "permanecer", pendiente: "pendientes refuerzo", pendientes: "refuerzo", movil: "moviles telefonos", moviles: "telefonos", acosar: "acoso", ciberacoso: "acoso", expediente: "procedimiento", graduado: "titulo graduado", titular: "titulo", titulacion: "titulo", examen: "pruebas evaluacion", examenes: "pruebas evaluacion", recuperacion: "extraordinaria recuperacion", septiembre: "extraordinaria", junio: "ordinaria final", horario: "horario lectivo", guardia: "guardias horario", guardias: "horario", baja: "licencias permisos", permiso: "permisos licencias", vacaciones: "permisos", matricula: "admision matricula", plazas: "admision plazas", colegio: "centro", instituto: "institutos centro", padres: "familias", madres: "familias", tutor: "tutoria tutores", tutora: "tutoria tutores", orientador: "orientacion", adaptacion: "adaptaciones curriculares", adaptaciones: "curriculares", altas: "altas capacidades", dislexia: "dificultades aprendizaje", tdah: "necesidades especificas", empresa: "empresa formacion", erasmus: "movilidad", optativa: "optativas materias", optativas: "materias", ambitos: "ambito diversificacion", programacion: "programaciones didacticas", programaciones: "didacticas", recurso: "recurso alzada", plazo: "plazos", plazos: "plazo", clase: "unidad aula", clases: "unidades aula", aula: "unidad", profesor: "profesorado", profesores: "profesorado", profesora: "profesorado", alumnos: "alumnado", alumno: "alumnado", pedir: "soliciten solicitar", piden: "soliciten solicitar", pide: "solicite solicitar", academia: "actividades privadas compatibilidad", academias: "actividades privadas compatibilidad", compatibilizar: "compatibilidad", incompatibilidad: "compatibilidad incompatibilidades", incompatibilidades: "compatibilidad", pluriempleo: "compatibilidad segundo puesto", trabajar: "actividad" };
+const STOP = new Set("el la los las de del en un una unos unas y o a al que se con por para cual cuales cuantas cuantos cuanto cuanta como cuando donde es son hay mi mis su sus lo le les si no mas ya muy esta este esto estos estas ese esa sera seran sobre entre puede pueden puedo podria tengo tiene tienen debo debe deben hacer hago hace quiero saber dice dicen algun alguna algunos todo toda todos ser estar pasa ocurre tambien segun norma normativa ley relacionada relacionadas relacionado relacionados relativa relativas relativo relativos referente referentes respecto dime decir explica explicame indica indicame existen existe todas aparece aparecen numero".split(" "));
 
 // ---------- Utilidades ----------
 const $ = s => document.querySelector(s);
 const N = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // Raíz aproximada: quita sufijos comunes y corta a 7 letras (prescripción ≈ prescribirán).
-const raiz = w => { if (w.length < 5) return w; const c = w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, ""); return (c.length >= 4 ? c : w).slice(0, 7); };
+// El género también se iguala en palabras largas: «público» ≈ «públicas», «privado» ≈ «privadas» (no en las cortas: plazo ≠ plaza).
+const raiz = w => { if (w.length < 5) return w; let c = w.replace(/(aciones|amientos|imientos|ciones|mente|idades|idad|acion|cion|ando|iendo|ados|idos|adas|idas|ada|ido|ado|ida|es|s)$/, ""); if (c.length >= 6) c = c.replace(/[oa]$/, ""); return (c.length >= 4 ? c : w).slice(0, 7); };
 const toks = s => N(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w));
 const slug = r => N(r).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const fecha8 = s => String(s || "").slice(0, 8).replace(/^(\d{4})(\d{2})(\d{2})$/, "$3/$2/$1");
@@ -237,6 +238,19 @@ function materiasDe(q) {
     return toda || parte ? { m, w: toda ? 1 : .7 } : null;
   }).filter(Boolean);
 }
+const supletoria = n => /supletori/.test(N(n.corto));
+// Normas que la pregunta nombra por su número («Decreto 167/2003») o por su nombre («proyecto de ley de ratios», «LOPIVI»).
+const NOMBRE_GEN = new Set("orden decreto real ley proyecto organica educacion andalucia centros docentes alumnado profesorado".split(" "));
+function normasNombradas(q) {
+  const nq = N(q), pq = new Set(toks(q).filter(t => !NOMBRE_GEN.has(t))), nums = nq.match(/\d+\/\d{4}/g) || [];
+  return D.filter(n => {
+    const c = N(`${n.corto} ${n.titulo}`);
+    if (nums.some(x => c.includes(x))) return true;
+    const sig = new Set(toks(n.corto).filter(t => !NOMBRE_GEN.has(t) && !/^\d/.test(t)));
+    if (sig.size === 1 && [...sig][0].length <= 7 && pq.has([...sig][0]) && /^[A-ZÁÉÍÓÚ]{3,}$/.test(n.corto.split(/[ (]/)[0])) return true;
+    return [...sig].filter(t => pq.has(t)).length >= 2;
+  });
+}
 // Etapas que nombra la pregunta («ESO y Bachillerato» nombra las dos).
 const etapasDe = ts => [ts.some(t => t === "eso" || t === "secundaria") && "ESO", ts.some(t => t.startsWith("bachiller")) && "Bachillerato", ts.some(t => t === "fp" || t === "ciclo" || t === "ciclos") && "FP"].filter(Boolean);
 const ETAPA_W = new Set(["eso", "secundaria", "bachillerato", "bachiller", "fp"]);
@@ -270,6 +284,16 @@ function buscaArticulos(ts, q = ULTQ, max = 10) {
   const k = peso.reduce((a, b) => a + b, 0);
   // Etapas mencionadas en la pregunta: dan prioridad a las normas de esas etapas.
   const ets = etapasDe(ts);
+  // Lo que dice la propia norma (título, resumen, temas y puntos clave) da contexto a sus artículos: en la Ley de
+  // incompatibilidades un artículo sobre «actividades privadas» trata del profesorado aunque no lo nombre.
+  // Cada palabra de la pregunta que aparece en la ficha de la norma cuenta como medio cubierta.
+  const fichas = new Map();
+  const ficha = id => { if (!fichas.has(id)) { const n = porId(id); fichas.set(id, n ? N(`${n.titulo} ${n.corto} ${n.resumen || ""} ${(n.temas || []).join(" ")} ${(n.puntos || []).map(p => p.texto).join(" ")}`) : ""); } return fichas.get(id); };
+  if (!soloEtapa) {
+    const enArt = new Map();
+    gs.forEach((g, gi) => { if (esEtapa[gi]) return; const dentro = new Set(); g.forEach(t => claves(t).forEach(k => (IDX.get(k) || []).forEach(([i]) => dentro.add(i)))); enArt.set(gi, dentro); });
+    sc.forEach((_, i) => { const f = ficha(A[i].n); enArt.forEach((dentro, gi) => { if (!dentro.has(i) && gs[gi].some(r => f.includes(r))) cubre.set(i, (cubre.get(i) || 0) + peso[gi] * .5); }); });
+  }
   // Un artículo de una norma propia de la etapa trata de esa etapa aunque no la nombre («Orden de ESO», artículo 5):
   // cuenta como si cubriera la palabra de etapa.
   if (!soloEtapa) gs.forEach((g, gi) => {
@@ -285,8 +309,14 @@ function buscaArticulos(ts, q = ULTQ, max = 10) {
     const fEt = ets.length ? (comunes ? (n.etapas.length <= ets.length ? 1.5 : 1.1) : .6) : 1;
     // Título del artículo: más peso cuanto más de él coincide con la pregunta («Título de Bachiller» frente a «Obtención del título de Bachiller desde otras enseñanzas»).
     const tTok = toks(a.t).length || 1;
-    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt };
-  });
+    // Normas solo supletorias en Andalucía (RD 732/1995) y artículos que solo modifican otra norma («Modificación de la
+    // Orden…»: su contenido ya figura, como redacción vigente, en el artículo modificado) bajan.
+    // En las normas que el BOE consolida, esos artículos modificadores ya están incorporados al texto de la norma
+    // modificada y su redacción puede estar superada (LO 3/2007 modificando la antigua Ley 30/1984): no se usan.
+    if (/^modificaci/.test(tt) && n.texto?.consolidado) return null;
+    const fSup = supletoria(n) ? .5 : 1, fMod = /^modificaci/.test(tt) ? .6 : 1;
+    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt * fSup * fMod };
+  }).filter(Boolean);
   // Artículos que recogen las materias nombradas: suben aunque solo las citen una vez en una lista larga. Más aún
   // los que ordenan la etapa o el curso («Organización del cuarto curso»), que es donde se dice dónde se cursa cada una.
   if (mats.length) {
@@ -879,15 +909,21 @@ function recorte(x, q, max = MAX_IA) {
 }
 function textoParaIA(a, q = ULTQ) {
   const nuevos = pendientes(a).filter(m => m.nuevo);
-  if (!nuevos.length) return recorte(a.x, q);
+  // Reforma ya publicada que entra en vigor más adelante: se añade la redacción futura (sin las notas del BOE).
+  const fut = futuros(a).filter(m => m.nuevo).map(m => `\nREDACCIÓN QUE REGIRÁ DESDE ${m.desde} (${m.por}): ${recorte(m.nuevo.split(/\nTéngase en cuenta|\nRedacción anterior/)[0], q, 700)}`).join("");
+  if (!nuevos.length) return recorte(a.x, q, MAX_IA - fut.length) + fut;
   const vig = nuevos.map(m => `REDACCIÓN VIGENTE (${m.por}): ${m.nuevo}`).join("\n");
   return recorte(vig, q, 1500) + `\nTEXTO ORIGINAL (sustituido en lo modificado): ${recorte(a.x, q, Math.max(500, MAX_IA - Math.min(vig.length, 1500)))}`;
 }
 // Conversación con el asistente: la primera pregunta usa los artículos de la búsqueda; las de seguimiento
 // buscan de nuevo (pregunta nueva + contexto de la anterior), conservan los artículos citados y envían el historial.
 let CONV = null;
-const fragArt = (h, q = ULTQ) => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a, q), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), k: { tipo: "art", n: n.id, r: h.a.r } }; };
-const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: !["tramitacion", "derogada"].includes(h.n.estado), k: { tipo: "punto", n: h.n.id, i: h.i } });
+// Norma derogada entera (no solo un artículo): el asistente debe saberlo y decir qué norma la sustituye.
+const derogadaIA = n => n.estado === "derogada" ? `NORMA DEROGADA${n.derogada_por ? ` por ${n.derogada_por}` : ""}: no está en vigor; menciónalo y remite a la norma que la deroga.` : supletoria(n) ? `NORMA SOLO SUPLETORIA EN ANDALUCÍA: ${n.resumen} Úsala solo si ningún otro fragmento regula lo preguntado.` : "";
+// Ficha de una norma que la pregunta nombra: su resumen y su estado (en tramitación, derogada…).
+const fragFicha = n => ({ norma: n.corto, ref: "Ficha de la norma (resumen)", texto: `${n.titulo}. ${n.resumen || ""}${n.puntos?.length ? " Puntos clave: " + n.puntos.map(p => `${p.art}: ${p.texto}`).join(" ") : ""}`.slice(0, MAX_IA), estado: derogadaIA(n), url: `#/norma/${n.id}`, oficial: n.enlace, vigente: !["tramitacion", "derogada"].includes(n.estado), derogada: n.estado === "derogada", k: { tipo: "ficha", n: n.id } });
+const fragArt = (h, q = ULTQ) => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a, q), estado: [derogadaIA(n), estadoParaIA(h.a)].filter(Boolean).join(" "), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), derogada: n.estado === "derogada", k: { tipo: "art", n: n.id, r: h.a.r } }; };
+const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, estado: derogadaIA(h.n), url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: !["tramitacion", "derogada"].includes(h.n.estado), derogada: h.n.estado === "derogada", k: { tipo: "punto", n: h.n.id, i: h.i } });
 const claveFrag = f => JSON.stringify(f.k);
 function formatea(txt, ti, fr) {
   const linea = l => E(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => fr[+k - 1] ? `<a class="cita" href="${E(fr[+k - 1].url)}" data-cita="${ti}-${+k - 1}" title="${E(fr[+k - 1].norma + " · " + fr[+k - 1].ref)}">[${k}]</a>` : m);
@@ -908,7 +944,7 @@ function pintaConv() {
     t.fr.forEach((f, i) => { CITAS[`${ti}-${i}`] = f; });
     const usados = `<ol>${t.fr.map((f, i) => `<li><a href="${E(f.url)}" data-cita="${ti}-${i}">${E(f.norma)} · ${E(f.ref)}</a></li>`).join("")}</ol>`;
     return `<div class="turno">${ti ? `<p class="preg"><span>Tu pregunta</span>${E(t.q)}</p>` : ""}
-      ${t.cargando ? `<p class="nota">Redactando una respuesta con los artículos encontrados…</p>` : t.error ? `<p class="warn">${E(t.error)} <button class="btn" type="button" data-reintentar="${ti}">Reintentar</button></p>` : formatea(t.resp, ti, t.fr)}
+      ${t.cargando ? `<p class="nota">Redactando una respuesta con los artículos encontrados…</p>` : t.error ? `<p class="warn">${E(t.error)} <button class="btn" type="button" data-reintentar="${ti}">Reintentar</button></p>` : formatea(t.resp, ti, t.fr) + (() => { const up = actualizaciones(t.fr, t.resp); return up.length ? `<div class="actualiz"><b>Actualizaciones</b><ul>${up.map(x => `<li>${E(x)}</li>`).join("")}</ul></div>` : ""; })()}
       ${t.cargando || t.error ? "" : ti === ult ? `<div class="usados"><h4>Artículos usados (${t.fr.length})</h4>${usados}</div>` : `<details class="usados"><summary>Artículos usados (${t.fr.length})</summary>${usados}</details>`}</div>`;
   }).join("") + (CONV.turnos[ult].cargando ? "" : `<form class="seguir" id="seguir"><label for="q2">¿Quieres aclarar algo o preguntar más sobre esto?</label><div><input id="q2" class="field" type="text" autocomplete="off" placeholder="Por ejemplo: ¿y si el alumno tiene adaptaciones?" maxlength="300"><button class="btn pri" type="submit">Preguntar</button></div></form>`) + `<p class="nota">Redactada por IA solo con los artículos citados. Puede contener errores: pulsa cada cita para comprobarla.</p>`;
   try { sessionStorage.setItem("nd-conv:" + N(CONV.q), JSON.stringify({ ...CONV, turnos: CONV.turnos.filter(t => t.resp) })); } catch {}
@@ -926,11 +962,34 @@ async function pideTurno(ti) {
   t.cargando = false;
   if (CONV === conv) { pintaConv(); if (ti) document.querySelectorAll("#ia .turno")[ti]?.scrollIntoView({ block: "start", behavior: "smooth" }); }
 }
+// Lo que se envía al asistente con la primera pregunta: fichas de las normas que nombra (hasta 2), artículos y puntos clave.
+function fragmentosDe(q, ar, pu) {
+  const fichas = normasNombradas(q).filter(n => !n.texto || n.estado !== "vigente").slice(0, 2).map(fragFicha);
+  return [...fichas, ...ar.map(h => fragArt(h, q)), ...pu.map(fragPunto)].slice(0, 10);
+}
+// Actualizaciones de los artículos citados, que la web añade siempre debajo de la respuesta: qué norma los modificó,
+// qué reforma entra en vigor más adelante y qué normas están derogadas. Se omite lo que la respuesta ya nombra.
+function actualizaciones(fr, resp) {
+  const citados = [...new Set([...String(resp).matchAll(/\[(\d+)\]/g)].map(m => +m[1] - 1))].map(i => fr[i]).filter(Boolean);
+  const nr = N(resp), ya = por => { const id = N(por).match(/\d+\/\d{4}|\d{1,2} de [a-z]+ de \d{4}/); return id && nr.includes(id[0]); };
+  const hace3 = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10), out = [];
+  for (const f of citados) {
+    const n = porId(f.k?.n); if (!n) continue;
+    if (n.estado === "derogada" && n.derogada_por && !ya(n.derogada_por)) out.push(`${n.corto} está derogado por ${n.derogada_por}.`);
+    if (n.estado === "tramitacion") out.push(`${n.corto} está en tramitación: no está en vigor.`);
+    const a = f.k.tipo === "art" && A.find(x => x.n === f.k.n && x.r === f.k.r); if (!a) continue;
+    const v = vigenteDe(a);
+    if (v && v.desde && v.desde >= hace3 && !ya(v.por)) out.push(`${a.r} (${n.corto}): redacción vigente dada por ${v.por}${v.desde ? ` desde el ${fechaES(v.desde)}` : ""}.`);
+    for (const m of pendientes(a)) if (!ya(m.por)) out.push(`${a.r} (${n.corto}): ${m.tipo === "deroga" ? "derogado" : "modificado"} por ${m.por}${m.desde ? ` desde el ${fechaES(m.desde)}` : ""}${m.nuevo ? "" : "; consulta la nueva redacción en esa norma"}.`);
+    for (const m of futuros(a)) if (!ya(m.por)) out.push(`${a.r} (${n.corto}): cambiará el ${fechaES(m.desde)} por ${m.por}.`);
+  }
+  return [...new Set(out)];
+}
 function pregunta() {
   if (!$("#ia") || !ULT) return;
   let guardada = null; try { guardada = JSON.parse(sessionStorage.getItem("nd-conv:" + N(ULT.q))); } catch {}
   if (guardada?.turnos?.length) { CONV = guardada; return pintaConv(); }
-  CONV = { q: ULT.q, turnos: [{ q: ULT.q, fr: [...ULT.ar.map(h => fragArt(h, ULT.q)), ...ULT.pu.map(fragPunto)].slice(0, 10) }] };
+  CONV = { q: ULT.q, turnos: [{ q: ULT.q, fr: fragmentosDe(ULT.q, ULT.ar, ULT.pu) }] };
   pideTurno(0);
 }
 function seguimiento(q2) {
@@ -950,7 +1009,7 @@ function seguimiento(q2) {
 }
 
 // ---------- Arranque ----------
-if (/[?&]debug\b/.test(location.search)) window.__nd = { buscaArticulos, grupos, claves, cercania, articulos, terms, materiasDe, fragArt };
+if (/[?&]debug\b/.test(location.search)) window.__nd = { buscaArticulos, buscaPuntos, grupos, claves, cercania, articulos, terms, materiasDe, fragArt, fragPunto, porId, fragmentosDe, actualizaciones, normasNombradas };
 Promise.all([fetch("data/corpus.json").then(r => r.json()), fetch("data/version.json").then(r => r.json()).catch(() => null)])
   .then(([d, v]) => {
     D = d; ruta(); articulos();

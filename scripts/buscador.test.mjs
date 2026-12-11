@@ -2,21 +2,10 @@
 // Carga la aplicación con un DOM mínimo simulado y comprueba que preguntas reales encuentran sus artículos.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { cargaWeb } from './web_sim.mjs';
 
-const raiz = new URL('../site/', import.meta.url);
-const el = () => new Proxy(function () {}, { get: (t, k) => k === 'hidden' ? true : ['textContent', 'innerHTML', 'value'].includes(k) ? '' : el(), set: () => true, apply: () => el() });
-globalThis.document = { querySelector: () => el(), querySelectorAll: () => [], addEventListener() {}, body: { classList: { add() {}, remove() {}, toggle() {} } }, contains: () => false, createElement: () => el(), title: '' };
-globalThis.window = globalThis;
-globalThis.location = { search: '?debug', hash: '', protocol: 'file:' };
-globalThis.addEventListener = () => {}; globalThis.scrollTo = () => {};
-const mem = {}; globalThis.localStorage = globalThis.sessionStorage = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; }, removeItem() {} };
-Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true });
-globalThis.fetch = async u => { const p = new URL(u, raiz); return { ok: existsSync(p), json: async () => JSON.parse(readFileSync(p, 'utf8')) }; };
-(0, eval)(readFileSync(new URL('app.js', raiz), 'utf8'));
-await new Promise(r => setTimeout(r, 50));
-const nd = window.__nd;
-await nd.articulos();
+const nd = await cargaWeb();
 const busca = q => nd.buscaArticulos(nd.terms(q), q).map(h => `${h.a.n} ${h.a.r}`);
 
 test('materias de Tecnología en ESO y Bachillerato: los artículos que ordenan cada curso', () => {
@@ -48,4 +37,17 @@ test('preguntas habituales siguen encontrando su artículo principal', () => {
     const r = busca(q).slice(0, n);
     for (const k of esperados) assert.ok(r.includes(k), `«${q}»: falta ${k} entre los ${n} primeros: ${r.join(' | ')}`);
   }
+});
+
+// Banco de preguntas del asistente (evaluacion/casos.json): los artículos que cada respuesta necesita deben llegar al asistente.
+test('banco de preguntas: el asistente recibe los artículos necesarios', () => {
+  const { casos } = JSON.parse(readFileSync(new URL('../evaluacion/casos.json', import.meta.url), 'utf8'));
+  const fallos = [];
+  for (const c of casos) {
+    const llegan = new Set(nd.fragmentos(c.q).filter(f => f.k?.tipo === 'art').map(f => `${f.k.n}|${f.k.r}`));
+    for (const e of c.articulos || []) { const alt = [].concat(e); if (!alt.some(k => llegan.has(k))) fallos.push(`${c.id}: falta ${alt.join(' o ')}`); }
+    const fr = nd.fragmentos(c.q).filter(f => f.k?.tipo === 'ficha').map(f => f.k.n);
+    for (const id of c.fichas || []) if (!fr.includes(id)) fallos.push(`${c.id}: falta la ficha de ${id}`);
+  }
+  assert.deepEqual(fallos, []);
 });
