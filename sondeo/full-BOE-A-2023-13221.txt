@@ -1,0 +1,901 @@
+# BOE-A-2023-13221 Real Decreto 405/2023, de 29 de mayo, por el que se actualizan los títulos de la formación profesional del sistema educativo de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma y Técnico Superior en Desarrollo de Aplicaciones Web, de la familia profesional Informática y Comunicaciones, y se fijan sus enseñanzas mínimas. 20230603
+[parrafo] La Ley Orgánica 2/2006, de 3 de mayo, de Educación, modificada por la Ley Orgánica 3/2020, de 29 de diciembre, dispone en su artículo 39.6 que el Gobierno, previa consulta a las Comunidades Autónomas, establecerá las titulaciones correspondientes a los estudio
+[parrafo] La Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional, establece en su título I, capítulo II, sección 1.ª el Catálogo Nacional de Estándares de Competencia y en su título II, capítulo II, sección 4.ª, los ciclos format
+[parrafo] El Real Decreto 1147/2011, de 29 de julio, por el que se establece la ordenación general de la formación profesional del sistema educativo, en el artículo 33 define el catálogo de títulos de formación profesional e indica que el Ministerio de Educación y Forma
+[parrafo] Desde el Instituto Nacional de las Cualificaciones, organismo competente para ello, se ha realizado la actualización de determinadas cualificaciones profesionales adaptándolas a nuevos entornos profesionales y ello implica la consiguiente actualización de aque
+[parrafo_2] Familia profesional Informática y Comunicaciones:
+[parrafo_2] Título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma.
+[parrafo] Título de Técnico Superior en Desarrollo de Aplicaciones Web.
+[parrafo_2] El artículo 1 del Real Decreto 498/2020, de 28 de abril, por el que se desarrolla la estructura orgánica básica del Ministerio de Educación y Formación Profesional establece que el Ministerio de Educación y Formación Profesional es el Departamento de la Admini
+[parrafo] Asimismo, cabe mencionar que este real decreto se ajusta a los principios de buena regulación contenidos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, entre ellos los principios de necesidad, efica
+[parrafo] En la tramitación de este real decreto se han cumplido los trámites establecidos en la Ley 50/ 1997, de 27 de noviembre, del Gobierno, en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.
+[parrafo] Este real decreto se dicta al amparo de las competencias que atribuye al Estado el artículo 149.1.30.ª, primer inciso, de la Constitución Española, que atribuye al Estado la competencia para la regulación de las condiciones de obtención, expedición y homologac
+[parrafo] En el proceso de elaboración de este real decreto han sido consultadas las comunidades autónomas y han emitido informe el Consejo General de la Formación Profesional, el Consejo Escolar del Estado y el Ministerio de Política Territorial.
+[parrafo] Este real decreto se enmarca en el Componente 20 (Plan Estratégico de Impulso de la Formación), como parte de la Reforma 01: Plan de Modernización de la Formación Profesional. Proyecto 01. Renovación del Catálogo de Títulos en Sectores Estratégicos, pertenecie
+[parrafo] En su virtud, a propuesta de la Ministra de Educación y Formación Profesional, y previa deliberación del Consejo de Ministros en su reunión del día 29 de mayo de 2023,
+[centro_redonda] DISPONGO:
+[articulo] Artículo primero. Objeto.
+[parrafo] Este real decreto tiene por objeto actualizar, procediéndose a la sustitución del articulado y anexos correspondientes, determinados títulos de formación profesional de la familia profesional Informática y Comunicaciones.
+[parrafo] Los títulos de formación profesional que se actualizan son:
+[parrafo_2] 1. Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, establecido por el Real Decreto 450/2010, de 16 de abril, por el que se establece el título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma y se fijan sus enseñanzas mínimas.
+[parrafo] 2. Técnico Superior en Desarrollo de Aplicaciones Web, establecido por Real Decreto 686/2010, de 20 de mayo, por el que se establece el título de Técnico Superior en Desarrollo de Aplicaciones Web y se fijan sus enseñanzas mínimas.
+[articulo] Artículo segundo. Actualización del Real Decreto 450/2010, de 16 de abril, por el que se establece el título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma y se fijan sus enseñanzas mínimas.
+[parrafo] El Real Decreto 450/2010, de 16 de abril, por el que se establece el título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma y se fijan sus enseñanzas mínimas se modifica en los siguientes términos:
+[parrafo_2] Uno. El artículo 2 queda redactado del siguiente modo:
+[articulo|BQ] «Artículo 2. Identificación.
+[parrafo|BQ] El título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma queda identificado por los siguientes elementos:
+[parrafo_2|BQ] Denominación: Desarrollo de Aplicaciones Multiplataforma.
+[parrafo|BQ] Nivel: Formación Profesional de Grado Superior.
+[parrafo|BQ] Duración: 2000 horas.
+[parrafo|BQ] Equivalencia en créditos ECTS: 120.
+[parrafo|BQ] Familia profesional: Informática y Comunicaciones.
+[parrafo|BQ] Ramas de conocimiento: Ciencias. Ingeniería y Arquitectura.
+[parrafo|BQ] Referente en la Clasificación Internacional Normalizada de la Educación: P-5.5.4.
+[parrafo|BQ] Nivel del Marco Español de Cualificaciones para la Educación Superior: Nivel 1 Técnico Superior.»
+[parrafo_2] Dos. El artículo 5 queda redactado como sigue:
+[articulo|BQ] «Artículo 5. Competencias profesionales, personales y sociales.
+[parrafo|BQ] Las competencias profesionales, personales y sociales de este título son las que se relacionan a continuación:
+[parrafo_2|BQ] a) Configurar y explotar sistemas informáticos, adaptando la configuración lógica del sistema según las necesidades de uso y los criterios establecidos.
+[parrafo|BQ] b) Aplicar técnicas y procedimientos relacionados con la seguridad en sistemas, servicios y aplicaciones, cumpliendo el plan de seguridad.
+[parrafo|BQ] c) Gestionar bases de datos, interpretando su diseño lógico y verificando integridad, consistencia, seguridad y accesibilidad de los datos.
+[parrafo|BQ] d) Gestionar entornos de desarrollo adaptando su configuración en cada caso para permitir el desarrollo y despliegue de aplicaciones.
+[parrafo|BQ] e) Desarrollar aplicaciones multiplataforma con acceso a bases de datos utilizando lenguajes, librerías y herramientas adecuados a las especificaciones.
+[parrafo|BQ] f) Desarrollar aplicaciones implementando un sistema completo de formularios e informes que permitan gestionar de forma integral la información almacenada.
+[parrafo|BQ] g) Integrar contenidos gráficos y componentes multimedia en aplicaciones multiplataforma, empleando herramientas específicas y cumpliendo los requerimientos establecidos.
+[parrafo|BQ] h) Desarrollar interfaces gráficos de usuario interactivos y con la usabilidad adecuada, empleando componentes visuales estándar o implementando componentes visuales específicos.
+[parrafo|BQ] i) Participar en el desarrollo de juegos y aplicaciones en el ámbito del entretenimiento y la educación empleando técnicas, motores y entornos de desarrollo específicos.
+[parrafo|BQ] j) Desarrollar aplicaciones para teléfonos móviles, tabletas y otros dispositivos inteligentes empleando técnicas y entornos de desarrollo específicos.
+[parrafo|BQ] k) Crear ayudas generales y sensibles al contexto, empleando herramientas específicas e integrándolas en sus correspondientes aplicaciones.
+[parrafo|BQ] l) Crear tutoriales, manuales de usuario, de instalación, de configuración y de administración, empleando herramientas específicas.
+[parrafo|BQ] m) Empaquetar aplicaciones para su distribución preparando paquetes auto instalables con asistentes incorporados.
+[parrafo|BQ] n) Desarrollar aplicaciones multiproceso y multihilo empleando librerías y técnicas de programación específicas.
+[parrafo|BQ] ñ) Desarrollar aplicaciones capaces de ofrecer servicios en red empleando mecanismos de comunicación.
+[parrafo|BQ] o) Participar en la implantación de sistemas ERP-CRM evaluando la utilidad de cada uno de sus módulos.
+[parrafo|BQ] p) Gestionar la información almacenada en sistemas ERP-CRM garantizando su integridad.
+[parrafo|BQ] q) Desarrollar componentes personalizados para un sistema ERP-CRM atendiendo a los requerimientos.
+[parrafo|BQ] r) Realizar planes de pruebas verificando el funcionamiento de los componentes software desarrollados, según las especificaciones.
+[parrafo|BQ] s) Desplegar y distribuir aplicaciones en distintos ámbitos de implantación verificando su comportamiento y realizando las modificaciones necesarias.
+[parrafo|BQ] t) Establecer vidas eficaces de relación profesional y comunicación con sus superiores, compañeros y subordinados, respetando la autonomía y competencias de las distintas personas.
+[parrafo|BQ] u) Liderar situaciones colectivas que se puedan producir, mediando en conflictos personales y laborales, contribuyendo al establecimiento de un ambiente de trabajo agradable, actuando en todo momento de forma respetuosa y tolerante.
+[parrafo|BQ] v) Gestionar su carrera profesional, analizando las oportunidades de empleo, autoempleo y de aprendizaje.
+[parrafo|BQ] w) Mantener el espíritu de innovación y actualización en el ámbito de su trabajo para adaptarse a los cambios tecnológicos y organizativos de su entorno profesional.
+[parrafo|BQ] x) Crear y gestionar una pequeña empresa, realizando un estudio de viabilidad de productos, de planificación de la producción y de comercialización.
+[parrafo|BQ] y) Participar de forma activa en la vida económica, social y cultural, con una actitud crítica y responsable.»
+[parrafo_2] Tres. El artículo 6 queda redactado como sigue:
+[articulo|BQ] «Artículo 6. Relación de cualificaciones y unidades de competencia del Catálogo Nacional de Cualificaciones Profesionales incluidas en el título.
+[parrafo|BQ] 1. Cualificaciones profesionales completas:
+[parrafo_2|BQ] a) Programación en lenguajes estructurados de aplicaciones de gestión IFC155_3 (Real Decreto 1087/2005, de 16 de septiembre, modificada por Orden PRE/1636/2015, de 23 de julio, actualizada por Orden PCI/479/2019, de 12 de abril, modificada por Real Decreto 150
+[parrafo_2|BQ] UC0223_3: Configurar y explotar sistemas informáticos.
+[parrafo|BQ] UC0226_3: Programar bases de datos relacionales.
+[parrafo|BQ] UC0494_3: Desarrollar componentes software en lenguajes de programación estructurada.
+[parrafo_2|BQ] b) Programación con lenguajes orientados a objetos y bases de datos relacionales IFC080_3 (Real Decreto 295/2004, de 20 de febrero, modificada parcialmente por Orden PRE/1636/2015, de 23 de julio, modificada parcialmente por Orden PCI/479/2019, de 12 de abril,
+[parrafo_2|BQ] UC0223_3: Configurar y explotar sistemas informáticos.
+[parrafo|BQ] UC0226_3: Programar bases de datos relacionales.
+[parrafo|BQ] UC0227_3: Desarrollar componentes software en lenguajes de programación orientados a objetos.
+[parrafo_2|BQ] 2. Cualificaciones profesionales incompletas:
+[parrafo_2|BQ] a) Administración y programación en sistemas de planificación de recursos empresariales y de gestión de relaciones con clientes IFC363_3 (Real Decreto 1701/2007, de 14 de diciembre, actualizada por Orden PRE/1636/2015, de 23 de julio):
+[parrafo_2|BQ] UC1213_3: Instalar y configurar sistemas de planificación de recursos empresariales y de gestión de relaciones con clientes.
+[parrafo_2|BQ] b) Programación de sistemas informáticos IFC303_3 (Real Decreto 1201/2007, de 14 de septiembre, actualizada por orden PRE/1636/2015, de 23 de julio, actualizada por Real Decreto 616/2020, de 30 de junio):
+[parrafo_2|BQ] UC0964_3: Crear elementos software para la gestión del sistema y sus recursos.»
+[parrafo_2] Cuatro. El artículo 8 queda redactado como sigue:
+[articulo|BQ] «Artículo 8. Prospectiva del título en el sector o sectores.
+[parrafo|BQ] Las administraciones educativas tendrán en cuenta, al desarrollar el currículo correspondiente, las siguientes consideraciones:
+[parrafo_2|BQ] a) Dirigirnos hacia una sociedad del conocimiento, en la que el recurso básico es el saber, y donde la voluntad de aplicar conocimiento se dirige a generar más conocimiento, obliga a realizar un elevado esfuerzo de sistematización y organización de la informac
+[parrafo|BQ] b) En esta línea, el desarrollo de plataformas multidisciplinares adquiere cada vez más importancia, y en estas plataformas el modelo para compartir y organizar la información contenida de forma segura es fundamental.
+[parrafo|BQ] c) Cada vez es más necesario para las empresas el acceso a información contenida en bases de datos mediante aplicaciones que, además, permitan gestionar de forma integral la información almacenada.
+[parrafo|BQ] d) La formación adquiere cada vez más importancia en sociedades altamente desarrolladas, y los rápidos avances y cambios tecnológicos del sector hacen que se demanden profesionales con una actitud favorable hacia la autoformación.
+[parrafo|BQ] e) Una característica fundamental de este perfil contemplaría la integración de contenidos gráficos y componentes multimedia en aplicaciones desarrolladas en diferentes plataformas, así como el desarrollo de interfaces gráficos de usuario interactivos.
+[parrafo|BQ] f) Igualmente, en el desarrollo de aplicaciones no debe olvidarse la importancia que ha adquirido, y que aumenta constantemente, el concepto de usabilidad, y que fomenta el empleo adecuado de los componentes visuales.
+[parrafo|BQ] g) El perfil profesional de este título evoluciona hacia una mayor integración de los sistemas de gestión e intercambio de información basados en diferentes plataformas y tecnologías, siendo preciso que cada vez sean más estables y seguros.
+[parrafo|BQ] h) Otra característica cada vez más importante para este perfil se basa en asegurar la integridad, consistencia y accesibilidad de los datos.
+[parrafo|BQ] i) Asegurar la funcionalidad y rentabilidad del sistema informático, sirviendo de apoyo al resto de departamentos de una organización, es un aspecto cada vez más relevante para este perfil profesional.
+[parrafo|BQ] j) Las tareas de tratamiento y transferencia de datos e información deberán realizarse conforme a la normativa legal que regula tales aspectos.
+[parrafo|BQ] k) La tele-operación, asistencia técnica remota y asistencia «on line» se configuran como un elemento imprescindible en la respuesta a la demanda de asistencia técnica.
+[parrafo|BQ] l) El consumo generalizado de dispositivos inteligentes, el auge de la inteligencia artificial (IA) y la realidad aumentada (RA) con la consiguiente demanda de soluciones específicas, implica la necesaria reorientación de los desarrolladores hacia las nuevas t
+[parrafo|BQ] m) De la misma forma, el consumo de aplicaciones para el entretenimiento y toda la cultura dirigida hacia el ocio electrónico, hace necesario el empleo de técnicas y entornos de desarrollo muy especializados y específicos.»
+[parrafo_2] Cinco. El artículo 9 queda redactado como sigue:
+[articulo|BQ] «Artículo 9. Objetivos generales.
+[parrafo|BQ] Los objetivos generales de este ciclo formativo son los siguientes:
+[parrafo_2|BQ] a) Ajustar la configuración lógica del sistema analizando las necesidades y criterios establecidos para configurar y explotar sistemas informáticos.
+[parrafo|BQ] b) Identificar las necesidades de seguridad analizando vulnerabilidades y verificando el plan preestablecido para aplicar técnicas y procedimientos relacionados con la seguridad en el sistema.
+[parrafo|BQ] c) Interpretar el diseño lógico de bases de datos, analizando y cumpliendo las especificaciones relativas a su aplicación, para gestionar bases de datos.
+[parrafo|BQ] d) Instalar y configurar módulos y complementos, evaluando su funcionalidad, para gestionar entornos de desarrollo.
+[parrafo|BQ] e) Seleccionar y emplear lenguajes, herramientas y librerías, interpretando las especificaciones para desarrollar aplicaciones multiplataforma con acceso a bases de datos.
+[parrafo|BQ] f) Gestionar la información almacenada, planificando e implementando sistemas de formularios e informes para desarrollar aplicaciones de gestión.
+[parrafo|BQ] g) Seleccionar y utilizar herramientas específicas, lenguajes y librerías, evaluando sus posibilidades y siguiendo un manual de estilo, para manipular e integrar en aplicaciones multiplataforma contenidos gráficos y componentes multimedia.
+[parrafo|BQ] h) Emplear herramientas de desarrollo, lenguajes y componentes visuales, siguiendo las especificaciones y verificando interactividad y usabilidad, para desarrollar interfaces gráficos de usuario en aplicaciones multiplataforma.
+[parrafo|BQ] i) Seleccionar y emplear técnicas, motores y entornos de desarrollo, evaluando sus posibilidades, para participar en el desarrollo de juegos y aplicaciones en el ámbito del entretenimiento.
+[parrafo|BQ] j) Seleccionar y emplear técnicas, lenguajes y entornos de desarrollo, evaluando sus posibilidades, para desarrollar aplicaciones en teléfonos móviles, tabletas y otros dispositivos inteligentes.
+[parrafo|BQ] k) Valorar y emplear herramientas específicas, atendiendo a la estructura de los contenidos, para crear ayudas generales y sensibles al contexto.
+[parrafo|BQ] l) Valorar y emplear herramientas específicas, atendiendo a la estructura de los contenidos, para crear tutoriales, manuales de usuario y otros documentos asociados a una aplicación.
+[parrafo|BQ] m) Seleccionar y emplear técnicas y herramientas, evaluando la utilidad de los asistentes de instalación generados, para empaquetar aplicaciones.
+[parrafo|BQ] n) Analizar y aplicar técnicas y librerías específicas, simulando diferentes escenarios, para desarrollar aplicaciones capaces de ofrecer servicios en red.
+[parrafo|BQ] ñ) Analizar y aplicar técnicas y librerías de programación, evaluando su funcionalidad para desarrollar aplicaciones multiproceso y multihilo.
+[parrafo|BQ] o) Reconocer la estructura de los sistemas ERP-CRM, identificando la utilidad de cada uno de sus módulos, para participar en su implantación.
+[parrafo|BQ] p) Realizar consultas, analizando y evaluando su alcance, para gestionar la información almacenada en sistemas ERP-CRM.
+[parrafo|BQ] q) Seleccionar y emplear lenguajes y herramientas, atendiendo a los requerimientos, para desarrollar componentes personalizados en sistemas ERP-CRM.
+[parrafo|BQ] r) Verificar los componentes software desarrollados, analizando las especificaciones, para completar un plan de pruebas.
+[parrafo|BQ] s) Establecer procedimientos, verificando su funcionalidad, para desplegar y distribuir aplicaciones.
+[parrafo|BQ] t) Describir los roles de cada uno de los componentes del grupo de trabajo, identificando en cada caso la responsabilidad asociada, para establecer las relaciones profesionales más convenientes.
+[parrafo|BQ] u) Identificar formas de intervención ante conflictos de tipo personal y laboral, teniendo en cuenta las decisiones más convenientes, para garantizar un entorno de trabajo satisfactorio.
+[parrafo|BQ] v) Identificar y valorar las oportunidades de promoción profesional y de aprendizaje, analizando el contexto del sector, para elegir el itinerario laboral y formativo más conveniente.
+[parrafo|BQ] w) Identificar los cambios tecnológicos, organizativos, económicos y laborales en su actividad, analizando sus implicaciones en el ámbito de trabajo, para mantener el espíritu de innovación.
+[parrafo|BQ] x) Reconocer las oportunidades de negocio, identificando y analizando demandas del mercado para crear y gestionar una pequeña empresa.
+[parrafo|BQ] y) Reconocer sus derechos y deberes como agente activo en la sociedad, analizando el marco legal que regula las condiciones sociales y laborales para participar como ciudadano democrático.»
+[parrafo_2] Seis. Se modifica el anexo I en los siguientes términos:
+[anexo_num|BQ] «ANEXO I
+[anexo_tit|BQ] Módulos Profesionales
+[parrafo_2|BQ] El módulo profesional 0483. Sistemas informáticos queda redactado como sigue:
+[parrafo_2|BQ] Módulo Profesional: Sistemas informáticos.
+[parrafo|BQ] Equivalencia en créditos ECTS: 10.
+[parrafo|BQ] Código: 0483.
+[parrafo_2|BQ] Resultados de aprendizaje y criterios de evaluación.
+[parrafo_2|BQ] 1. Evalúa sistemas informáticos, identificando sus componentes y características.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han reconocido los componentes físicos de un sistema informático y sus mecanismos de interconexión.
+[parrafo|BQ] b) Se han clasificado los tipos de memorias, señalando sus características e identifcando sus prestaciones y la función que desarrollan en el conjunto del sistema.
+[parrafo|BQ] c) Se ha verificado el proceso de puesta en marcha de un equipo.
+[parrafo|BQ] d) Se han clasificado, instalado y configurado diferentes tipos de dispositivos periféricos.
+[parrafo|BQ] e) Se han identificado los tipos de redes y sistemas de comunicación.
+[parrafo|BQ] f) Se han identificado los componentes de una red informática.
+[parrafo|BQ] g) Se han interpretado mapas físicos y lógicos de una red informática.
+[parrafo|BQ] h) Se han reconocido las normas de seguridad y prevención de riesgos laborales en el uso de los sistemas informáticos.
+[parrafo_2|BQ] 2. Instala sistemas operativos planificando el proceso e interpretando documentación técnica.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los elementos funcionales de un sistema informático.
+[parrafo|BQ] b) Se han analizado las características, funciones y arquitectura de un sistema operativo.
+[parrafo|BQ] c) Se han comparado sistemas operativos en base a sus requisitos, características, campos de aplicación y licencias de uso.
+[parrafo|BQ] d) Se ha planificado el proceso de la instalación de sistemas operativos.
+[parrafo|BQ] e) Se han instalado y actualizado sistemas operativos libres y propietarios.
+[parrafo|BQ] f) Se han aplicado técnicas de actualización y recuperación del sistema.
+[parrafo|BQ] g) Se han utilizado tecnologías de virtualización para instalar y probar sistemas operativos.
+[parrafo|BQ] h) Se han instalado, desinstalado y actualizado aplicaciones.
+[parrafo|BQ] i) Se han documentado los procesos realizados.
+[parrafo_2|BQ] 3. Gestiona la información del sistema identificando las estructuras de almacenamiento y aplicando medidas para asegurar la integridad de los datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han comparado sistemas de archivos.
+[parrafo|BQ] b) Se ha identificado la estructura y función de los directorios del sistema operativo.
+[parrafo|BQ] c) Se han utilizado herramientas en entorno gráfico y comandos para localizar información en el sistema de archivos.
+[parrafo|BQ] d) Se han creado diferentes tipos de particiones y unidades lógicas.
+[parrafo|BQ] e) Se han realizado y restaurado copias de seguridad.
+[parrafo|BQ] f) Se han planificado y automatizado tareas.
+[parrafo|BQ] g) Se han instalado y evaluado utilidades relacionadas con la gestión de información.
+[parrafo_2|BQ] 4. Gestiona sistemas operativos utilizando comandos y herramientas gráficas y evaluando las necesidades del sistema.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han configurado cuentas de usuario locales y grupos.
+[parrafo|BQ] b) Se ha asegurado el acceso al sistema mediante el uso de directivas de cuenta y directivas de contraseñas.
+[parrafo|BQ] c) Se han identificado, arrancado y detenido servicios y procesos.
+[parrafo|BQ] d) Se ha protegido el acceso a la información mediante el uso de permisos locales y listas de control de acceso.
+[parrafo|BQ] e) Se han utilizado comandos para realizar las tareas básicas de configuración y administración del sistema.
+[parrafo|BQ] f) Se ha monitorizado el sistema.
+[parrafo|BQ] g) Se han instalado y evaluado utilidades para el mantenimiento y optimización del sistema.
+[parrafo|BQ] h) Se han evaluado las necesidades del sistema informático en relación con el desarrollo de aplicaciones.
+[parrafo_2|BQ] 5. Interconecta sistemas en red configurando dispositivos y protocolos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha configurado el protocolo TCP/IP.
+[parrafo|BQ] b) Se han configurado redes de área local cableadas.
+[parrafo|BQ] c) Se han configurado redes de área local inalámbricas.
+[parrafo|BQ] d) Se han utilizado dispositivos de interconexión de redes.
+[parrafo|BQ] e) Se ha configurado el acceso a redes de área extensa.
+[parrafo|BQ] f) Se han gestionado puertos de comunicaciones.
+[parrafo|BQ] g) Se ha verificado el funcionamiento de la red mediante el uso de comandos y herramientas básicas.
+[parrafo|BQ] h) Se han aplicado protocolos seguros de comunicaciones.
+[parrafo_2|BQ] 6. Opera sistemas en red gestionando sus recursos e identificando las restricciones de seguridad existentes.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha configurado el acceso a recursos locales y recursos de red.
+[parrafo|BQ] b) Se han identificado y configurado los derechos de usuario y directivas de seguridad.
+[parrafo|BQ] c) Se han explotado servidores de ficheros, servidores de impresión y servidores de aplicaciones.
+[parrafo|BQ] d) Se ha accedido a los servidores utilizando técnicas de conexión remota.
+[parrafo|BQ] e) Se ha evaluado la necesidad de proteger los recursos y el sistema.
+[parrafo|BQ] f) Se han instalado y evaluado utilidades de seguridad básica.
+[parrafo|BQ] g) Se han configurado y explotado dominios.
+[parrafo_2|BQ] 7. Elabora documentación valorando y utilizando aplicaciones informáticas de propósito general.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha clasificado software en función de su licencia y propósito.
+[parrafo|BQ] b) Se han analizado las necesidades específicas de software asociadas al uso de sistemas informáticos en diferentes entornos productivos.
+[parrafo|BQ] c) Se han realizado tareas de documentación mediante el uso de herramientas ofimáticas y de trabajo colaborativo.
+[parrafo|BQ] d) Se han utilizado sistemas de correo y mensajería electrónica.
+[parrafo|BQ] e) Se han utilizado los servicios de transferencia de ficheros.
+[parrafo|BQ] f) Se han utilizado métodos de búsqueda de documentación técnica mediante el uso de servicios de Internet.
+[parrafo|BQ] g) Se han utilizado herramientas de propósito general.
+[parrafo_2|BQ] Duración: 100 horas.
+[parrafo_2|BQ] Contenidos básicos:
+[parrafo_2|BQ] Explotación de sistemas microinformáticos:
+[parrafo_2|BQ] − Placas base. Formatos.
+[parrafo|BQ] − Estructura y componentes: procesador (Set de Instrucciones, Registros, Contador, Unidad Aritmético-Lógica, Interrupciones); memoria interna, tipos y características (RAM, xPROM y otras); interfaces de entrada/salida; discos Periféricos. Adaptadores para la c
+[parrafo|BQ] − Normas de seguridad y prevención de riesgos laborales.
+[parrafo|BQ] − Características de las redes. Ventajas e inconvenientes.
+[parrafo|BQ] − Tipos de redes.
+[parrafo|BQ] − Componentes de una red informática.
+[parrafo|BQ] − Topologías de red.
+[parrafo|BQ] − Tipos de cableado. Conectores.
+[parrafo|BQ] − Mapa físico y lógico de una red local.
+[parrafo_2|BQ] Instalación de sistemas operativos:
+[parrafo_2|BQ] − Evolución histórica y clasificación.
+[parrafo|BQ] − Funciones de un sistema operativo.
+[parrafo|BQ] − Tipos de sistemas operativos.
+[parrafo|BQ] − Tipos de aplicaciones.
+[parrafo|BQ] − Licencias y tipos de licencias.
+[parrafo|BQ] − Procedimiento de instalación.
+[parrafo|BQ] − Gestores de arranque. Configuración y reparación.
+[parrafo|BQ] − Tecnologías de virtualización. Tipos.
+[parrafo|BQ] − Consideraciones previas a la instalación de sistemas operativos libres y propietarios.
+[parrafo|BQ] − Instalación de sistemas operativos libres y propietarios. Requisitos, versiones y licencias.
+[parrafo|BQ] − Instalación / desinstalación de aplicaciones. Requisitos, versiones y licencias.
+[parrafo|BQ] − Actualización y recuperación de sistemas operativos y aplicaciones.
+[parrafo|BQ] − Documentación de la instalación y de las incidencias detectadas.
+[parrafo_2|BQ] Gestión de la información:
+[parrafo_2|BQ] − Gestión de sistemas de archivos mediante comandos y entornos gráficos.
+[parrafo|BQ] − Estructura de directorios de sistemas operativos libres y propietarios.
+[parrafo|BQ] − Búsqueda de información del sistema mediante comandos y herramientas gráficas.
+[parrafo|BQ] − Identificación del software instalado mediante comandos y herramientas gráficas.
+[parrafo|BQ] − Realización y restauración de copias de seguridad.
+[parrafo|BQ] − Herramientas de administración de discos. Particiones y volúmenes. Desfragmentación y chequeo. Cifrado.
+[parrafo|BQ] − Tareas automáticas. Planificación.
+[parrafo_2|BQ] Configuración de sistemas operativos:
+[parrafo_2|BQ] − Configuración de usuarios y grupos.
+[parrafo|BQ] − Seguridad de cuentas de usuario.
+[parrafo|BQ] − Seguridad de contraseñas.
+[parrafo|BQ] − Acceso a recursos. Permisos locales. Listas de control de acceso.
+[parrafo|BQ] − Servicios y procesos.
+[parrafo|BQ] − Comandos de sistemas operativos libres y propietarios.
+[parrafo|BQ] − Herramientas de monitorización del sistema. Registros y logs.
+[parrafo_2|BQ] Conexión de sistemas en red:
+[parrafo_2|BQ] − Configuración del protocolo TCP/IP en un cliente de red. Direcciones IP. Máscaras de subred. Puertas de enlace. Servidores de nombres de dominio. IPv4. IPv6. Configuración estática. Configuración dinámica automática.
+[parrafo|BQ] − Ficheros de configuración de red.
+[parrafo|BQ] − Gestión de puertos.
+[parrafo|BQ] − Resolución de problemas de conectividad en sistemas operativos en red. Herramientas de diagnóstico.
+[parrafo|BQ] − Herramientas gráficas y comandos utilizados en sistemas operativos libres y propietarios.
+[parrafo|BQ] − Monitorización de redes.
+[parrafo|BQ] − Protocolos TCP/IP.
+[parrafo|BQ] − Configuración de los adaptadores de red en sistemas operativos libres y propietarios.
+[parrafo|BQ] − Interconexión de redes: adaptadores de red y dispositivos de interconexión. Enrutamiento.
+[parrafo|BQ] − Redes cableadas. Tipos y características. Adaptadores de red. Conmutadores, enrutadores, entre otros. Seguridad.
+[parrafo|BQ] − Redes inalámbricas. Tipos y características. Adaptadores. Dispositivos de interconexión. Seguridad.
+[parrafo|BQ] − Seguridad de comunicaciones.
+[parrafo|BQ] − Tecnologías de acceso a redes de área extensa.
+[parrafo_2|BQ] Gestión de recursos en una red:
+[parrafo_2|BQ] − Permisos y derechos. Permisos de red. Permisos locales. Herencia. Listas de control de acceso.
+[parrafo|BQ] − Configuración de recursos compartidos. Permisos de acceso y directivas de seguridad.
+[parrafo|BQ] − Requisitos de seguridad del sistema y de los datos.
+[parrafo|BQ] − Servidores de ficheros.
+[parrafo|BQ] − Servidores de impresión.
+[parrafo|BQ] − Servidores de aplicaciones.
+[parrafo|BQ] − Técnicas de conexión remota.
+[parrafo|BQ] − Cortafuegos.
+[parrafo|BQ] − Implantación y explotación de dominios.
+[parrafo_2|BQ] Explotación de aplicaciones informáticas de propósito general:
+[parrafo_2|BQ] − Software: tipos, requisitos, licencias.
+[parrafo|BQ] − Herramientas ofimáticas y de trabajo colaborativo.
+[parrafo|BQ] − Utilidades de propósito general: antimalware, correo, transferencia de ficheros, recuperación de datos, mantenimiento del sistema, entre otros.
+[parrafo_2|BQ] Orientaciones pedagógicas.
+[parrafo_2|BQ] Este módulo profesional contiene la formación necesaria para desempeñar la función de explotación de sistemas informáticos.
+[parrafo|BQ] La función de explotación de sistemas informáticos incluye aspectos como:
+[parrafo_2|BQ] − La instalación, configuración básica y explotación de sistemas operativos.
+[parrafo|BQ] − La gestión de la información del sistema.
+[parrafo|BQ] − La configuración básica y gestión de redes de área local.
+[parrafo|BQ] − La instalación, mantenimiento y explotación de aplicaciones a partir de documentación técnica.
+[parrafo_2|BQ] Las actividades profesionales asociadas a esta función se aplican en la explotación de sistemas informáticos en relación al desarrollo de aplicaciones.
+[parrafo|BQ] La formación del módulo contribuye a alcanzar los objetivos generales a), b), t), u), v), w) y x) del ciclo formativo y las competencias profesionales, personales y sociales a), b), l), t), u), v), w), x) e y) del título.
+[parrafo|BQ] Las líneas de actuación en el proceso de enseñanza-aprendizaje que permiten alcanzar los objetivos del módulo están relacionadas con:
+[parrafo_2|BQ] − La identificación del hardware.
+[parrafo|BQ] − El análisis de los cambios y novedades que se producen en los sistemas informáticos: hardware, sistemas operativos, redes y aplicaciones.
+[parrafo|BQ] − La utilización de tecnologías de virtualización para simular sistemas.
+[parrafo|BQ] − La correcta interpretación de documentación técnica.
+[parrafo|BQ] − La instalación y actualización de sistemas operativos.
+[parrafo|BQ] − La gestión de la información del sistema mediante comandos y herramientas gráficas.
+[parrafo|BQ] − La gestión de redes locales.
+[parrafo|BQ] − La instalación y configuración de aplicaciones.
+[parrafo|BQ] − La verificación de la seguridad de acceso al sistema.
+[parrafo|BQ] − La elaboración de documentación técnica.
+[parrafo_2|BQ] El módulo profesional 0484. Bases de datos queda redactado como sigue:
+[parrafo_2|BQ] Módulo Profesional: Bases de datos.
+[parrafo|BQ] Equivalencia en créditos ECTS: 12.
+[parrafo|BQ] Código: 0484.
+[parrafo_2|BQ] Resultados de aprendizaje y criterios de evaluación.
+[parrafo_2|BQ] 1. Reconoce los elementos de las bases de datos analizando sus funciones y valorando la utilidad de los sistemas gestores.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han analizado los sistemas lógicos de almacenamiento y sus características.
+[parrafo|BQ] b) Se han identificado los distintos tipos de bases de datos según el modelo de datos utilizado.
+[parrafo|BQ] c) Se han identificado los distintos tipos de bases de datos en función de la ubicación de la información.
+[parrafo|BQ] d) Se ha evaluado la utilidad de un sistema gestor de bases de datos.
+[parrafo|BQ] e) Se ha reconocido la función de cada uno de los elementos de un sistema gestor de bases de datos.
+[parrafo|BQ] f) Se han clasificado los sistemas gestores de bases de datos.
+[parrafo|BQ] g) Se ha reconocido la utilidad de las bases de datos distribuidas.
+[parrafo|BQ] h) Se han analizado las políticas de fragmentación de la información.
+[parrafo|BQ] i) Se ha identificado la legislación vigente sobre protección de datos.
+[parrafo|BQ] j) Se han reconocido los conceptos de Big Data y de la inteligencia de negocios.
+[parrafo_2|BQ] 2. Crea bases de datos definiendo su estructura y las características de sus elementos según el modelo relacional.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha analizado el formato de almacenamiento de la información.
+[parrafo|BQ] b) Se han creado las tablas y las relaciones entre ellas.
+[parrafo|BQ] c) Se han seleccionado los tipos de datos adecuados.
+[parrafo|BQ] d) Se han definido los campos clave en las tablas.
+[parrafo|BQ] e) Se han implantado las restricciones reflejadas en el diseño lógico.
+[parrafo|BQ] f) Se han creado vistas.
+[parrafo|BQ] g) Se han creado los usuarios y se les han asignado privilegios.
+[parrafo|BQ] h) Se han utilizado asistentes, herramientas gráficas y los lenguajes de definición y control de datos.
+[parrafo_2|BQ] 3. Consulta la información almacenada en una base de datos empleando asistentes, herramientas gráficas y el lenguaje de manipulación de datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las herramientas y sentencias para realizar consultas.
+[parrafo|BQ] b) Se han realizado consultas simples sobre una tabla.
+[parrafo|BQ] c) Se han realizado consultas sobre el contenido de varias tablas mediante composiciones internas.
+[parrafo|BQ] d) Se han realizado consultas sobre el contenido de varias tablas mediante composiciones externas.
+[parrafo|BQ] e) Se han realizado consultas resumen.
+[parrafo|BQ] f) Se han realizado consultas con subconsultas.
+[parrafo|BQ] g) Se han realizado consultas que implican múltiples selecciones.
+[parrafo|BQ] h) Se han aplicado criterios de optimización de consultas.
+[parrafo_2|BQ] 4. Modifica la información almacenada en la base de datos utilizando asistentes, herramientas gráficas y el lenguaje de manipulación de datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las herramientas y sentencias para modificar el contenido de la base de datos.
+[parrafo|BQ] b) Se han insertado, borrado y actualizado datos en las tablas.
+[parrafo|BQ] c) Se ha incluido en una tabla la información resultante de la ejecución de una consulta.
+[parrafo|BQ] d) Se han diseñado guiones de sentencias para llevar a cabo tareas complejas.
+[parrafo|BQ] e) Se ha reconocido el funcionamiento de las transacciones.
+[parrafo|BQ] f) Se han anulado parcial o totalmente los cambios producidos por una transacción.
+[parrafo|BQ] g) Se han identificado los efectos de las distintas políticas de bloqueo de registros.
+[parrafo|BQ] h) Se han adoptado medidas para mantener la integridad y consistencia de la información.
+[parrafo_2|BQ] 5. Desarrolla procedimientos almacenados evaluando y utilizando las sentencias del lenguaje incorporado en el sistema gestor de bases de datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las diversas formas de automatizar tareas.
+[parrafo|BQ] b) Se han reconocido los métodos de ejecución de guiones.
+[parrafo|BQ] c) Se han identificado las herramientas disponibles para editar guiones.
+[parrafo|BQ] d) Se han definido y utilizado guiones para automatizar tareas.
+[parrafo|BQ] e) Se ha hecho uso de las funciones proporcionadas por el sistema gestor.
+[parrafo|BQ] f) Se han definido procedimientos y funciones de usuario.
+[parrafo|BQ] g) Se han utilizado estructuras de control de flujo.
+[parrafo|BQ] h) Se han definido eventos y disparadores.
+[parrafo|BQ] i) Se han utilizado cursores.
+[parrafo|BQ] j) Se han utilizado excepciones.
+[parrafo_2|BQ] 6. Diseña modelos relacionales normalizados interpretando diagramas entidad/relación.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han utilizado herramientas gráficas para representar el diseño lógico.
+[parrafo|BQ] b) Se han identificado las tablas del diseño lógico.
+[parrafo|BQ] c) Se han identificado los campos que forman parte de las tablas del diseño lógico.
+[parrafo|BQ] d) Se han analizado las relaciones entre las tablas del diseño lógico.
+[parrafo|BQ] e) Se han identificado los campos clave.
+[parrafo|BQ] f) Se han aplicado reglas de integridad.
+[parrafo|BQ] g) Se han aplicado reglas de normalización.
+[parrafo|BQ] h) Se han analizado y documentado las restricciones que no pueden plasmarse en el diseño lógico.
+[parrafo_2|BQ] 7. Gestiona la información almacenada en bases de datos no relacionales, evaluando y utilizando las posibilidades que proporciona el sistema gestor.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han caracterizado las bases de datos no relacionales.
+[parrafo|BQ] b) Se han evaluado los principales tipos de bases de datos no relacionales.
+[parrafo|BQ] c) Se han identificado los elementos utilizados en estas bases de datos.
+[parrafo|BQ] d) Se han identificado distintas formas de gestión de la información según el tipo de base de datos no relacionales.
+[parrafo|BQ] e) Se han utilizado las herramientas del sistema gestor para la gestión de la información almacenada.
+[parrafo_2|BQ] Duración: 105 horas.
+[parrafo_2|BQ] Contenidos básicos:
+[parrafo_2|BQ] Almacenamiento de la información:
+[parrafo_2|BQ] − Ficheros (planos, indexados, acceso directo, entre otros).
+[parrafo|BQ] − Bases de datos. Conceptos, usos y tipos según el modelo de datos, la ubicación de la información.
+[parrafo|BQ] − Sistemas gestores de base de datos: Funciones, componentes y tipos.
+[parrafo|BQ] − Bases de datos centralizadas y bases de datos distribuidas. Técnicas de fragmentación.
+[parrafo|BQ] − Legislación sobre protección de datos.
+[parrafo|BQ] − Big Data: introducción, análisis de datos, inteligencia de negocios.
+[parrafo_2|BQ] Bases de datos relacionales:
+[parrafo_2|BQ] − Modelo de datos.
+[parrafo|BQ] − Terminología del modelo relacional.
+[parrafo|BQ] − Tipos de datos.
+[parrafo|BQ] − Claves primarias.
+[parrafo|BQ] − Restricciones de validación.
+[parrafo|BQ] − Índices. Características.
+[parrafo|BQ] − El valor NULL.
+[parrafo|BQ] − Claves ajenas.
+[parrafo|BQ] − Vistas.
+[parrafo|BQ] − Usuarios. Privilegios.
+[parrafo|BQ] − Lenguaje de descripción de datos (DDL).
+[parrafo|BQ] − Lenguaje de control de datos (DCL).
+[parrafo_2|BQ] Realización de consultas:
+[parrafo_2|BQ] − Proyección, selección y ordenación de registros.
+[parrafo|BQ] − Operadores. Operadores de comparación. Operadores lógicos.
+[parrafo|BQ] − Consultas de resumen.
+[parrafo|BQ] − Agrupamiento de registros.
+[parrafo|BQ] − Composiciones internas.
+[parrafo|BQ] − Composiciones externas.
+[parrafo|BQ] − Subconsultas
+[parrafo|BQ] − Combinación de múltiples selecciones.
+[parrafo|BQ] − Optimización de consultas.
+[parrafo_2|BQ] Tratamiento de datos:
+[parrafo_2|BQ] − Inserción, borrado y modificación de registros.
+[parrafo|BQ] − Integridad referencial.
+[parrafo|BQ] − Subconsultas y composiciones en órdenes de edición.
+[parrafo|BQ] − Transacciones.
+[parrafo|BQ] − Políticas de bloqueo. Concurrencia.
+[parrafo_2|BQ] Programación de bases de datos:
+[parrafo_2|BQ] − Introducción. Lenguaje de programación.
+[parrafo|BQ] − Variables del sistema y variables de usuario.
+[parrafo|BQ] − Funciones.
+[parrafo|BQ] − Estructuras de control de flujo.
+[parrafo|BQ] − Procedimientos almacenados. Funciones de usuario.
+[parrafo|BQ] − Eventos y disparadores.
+[parrafo|BQ] − Excepciones.
+[parrafo|BQ] − Cursores.
+[parrafo_2|BQ] Interpretación de Diagramas Entidad/Relación:
+[parrafo_2|BQ] − El modelo E/R. Entidades y relaciones. Cardinalidades. Debilidad.
+[parrafo|BQ] − El modelo E/R ampliado. Generalización y especialización. Agregación.
+[parrafo|BQ] − Paso del diagrama E/R al modelo relacional.
+[parrafo|BQ] − Restricciones semánticas del modelo relacional.
+[parrafo|BQ] − Normalización de modelos relacionales.
+[parrafo_2|BQ] Uso de bases de datos no relacionales:
+[parrafo_2|BQ] − Características de las bases de datos no relacionales.
+[parrafo|BQ] − Tipos de bases de datos no relacionales.
+[parrafo|BQ] − Elementos de las bases de datos no relacionales.
+[parrafo|BQ] − Sistemas gestores de bases de datos no relacionales.
+[parrafo|BQ] − Herramientas de los sistemas gestores de bases de datos no relacionales para la gestión de la información almacenada.
+[parrafo_2|BQ] Orientaciones pedagógicas.
+[parrafo_2|BQ] Este módulo profesional contiene la formación necesaria para desempeñar la función de programación de bases de datos.
+[parrafo|BQ] La función de programación de bases de datos incluye aspectos como:
+[parrafo_2|BQ] − La planificación y realización del diseño lógico y físico de una base de datos.
+[parrafo|BQ] − La normalización de esquemas.
+[parrafo|BQ] − La inserción y manipulación de datos.
+[parrafo|BQ] − La planificación y realización de consultas.
+[parrafo|BQ] − La programación de procedimientos almacenados.
+[parrafo_2|BQ] Las actividades profesionales asociadas a esta función se aplican en:
+[parrafo_2|BQ] − La gestión de la información almacenada en bases de datos.
+[parrafo|BQ] − El desarrollo de aplicaciones que acceden a bases de datos.
+[parrafo|BQ] La formación del módulo contribuye a alcanzar los objetivos generales c), e), f), p) y t) del ciclo formativo y las competencias b), c), e), p) y t) del título.
+[parrafo|BQ] Las líneas de actuación en el proceso de enseñanza-aprendizaje que permiten alcanzar los objetivos del módulo versarán sobre:
+[parrafo_2|BQ] − La interpretación de diseños lógicos de bases de datos.
+[parrafo|BQ] − La realización del diseño físico de una base de datos a partir de un diseño lógico.
+[parrafo|BQ] − La implementación y normalización de bases de datos.
+[parrafo|BQ] − La realización de operaciones de consulta y modificación sobre los datos almacenados.
+[parrafo|BQ] − La programación de procedimientos almacenados.
+[parrafo|BQ] − La utilización de bases de datos no relacionales.
+[parrafo_2|BQ] El módulo profesional 0485. Programación queda redactado como sigue:
+[parrafo_2|BQ] Módulo profesional: Programación.
+[parrafo|BQ] Equivalencia en créditos ECTS: 14.
+[parrafo|BQ] Código: 0485.
+[parrafo_2|BQ] Resultados de aprendizaje y criterios de evaluación.
+[parrafo_2|BQ] 1. Reconoce la estructura de un programa informático, identificando y relacionando los elementos propios del lenguaje de programación utilizado.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los bloques que componen la estructura de un programa informático.
+[parrafo|BQ] b) Se han creado proyectos de desarrollo de aplicaciones.
+[parrafo|BQ] c) Se han utilizado entornos integrados de desarrollo.
+[parrafo|BQ] d) Se han identificado los distintos tipos de variables y la utilidad específica de cada uno.
+[parrafo|BQ] e) Se ha modificado el código de un programa para crear y utilizar variables.
+[parrafo|BQ] f) Se han creado y utilizado constantes y literales.
+[parrafo|BQ] g) Se han clasificado, reconocido y utilizado en expresiones los operadores del lenguaje.
+[parrafo|BQ] h) Se ha comprobado el funcionamiento de las conversiones de tipo explícitas e implícitas.
+[parrafo|BQ] i) Se han introducido comentarios en el código.
+[parrafo_2|BQ] 2. Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los fundamentos de la programación orientada a objetos.
+[parrafo|BQ] b) Se han escrito programas simples.
+[parrafo|BQ] c) Se han instanciado objetos a partir de clases predefinidas.
+[parrafo|BQ] d) Se han utilizado métodos y propiedades de los objetos.
+[parrafo|BQ] e) Se han escrito llamadas a métodos estáticos.
+[parrafo|BQ] f) Se han utilizado parámetros en la llamada a métodos.
+[parrafo|BQ] g) Se han incorporado y utilizado librerías de objetos.
+[parrafo|BQ] h) Se han utilizado constructores.
+[parrafo|BQ] i) Se ha utilizado el entorno integrado de desarrollo en la creación y compilación de programas simples.
+[parrafo_2|BQ] 3. Escribe y depura código, analizando y utilizando las estructuras de control del lenguaje.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha escrito y probado código que haga uso de estructuras de selección.
+[parrafo|BQ] b) Se han utilizado estructuras de repetición.
+[parrafo|BQ] c) Se han reconocido las posibilidades de las sentencias de salto.
+[parrafo|BQ] d) Se ha escrito código utilizando control de excepciones.
+[parrafo|BQ] e) Se han creado programas ejecutables utilizando diferentes estructuras de control.
+[parrafo|BQ] f) Se han probado y depurado los programas.
+[parrafo|BQ] g) Se ha comentado y documentado el código.
+[parrafo|BQ] h) Se han creado excepciones.
+[parrafo|BQ] i) Se han utilizado aserciones para la detección y corrección de errores durante la fase de desarrollo.
+[parrafo_2|BQ] 4. Desarrolla programas organizados en clases analizando y aplicando los principios de la programación orientada a objetos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha reconocido la sintaxis, estructura y componentes típicos de una clase.
+[parrafo|BQ] b) Se han definido clases.
+[parrafo|BQ] c) Se han definido propiedades y métodos.
+[parrafo|BQ] d) Se han creado constructores.
+[parrafo|BQ] e) Se han desarrollado programas que instancien y utilicen objetos de las clases creadas anteriormente.
+[parrafo|BQ] f) Se han utilizado mecanismos para controlar la visibilidad de las clases y de sus miembros.
+[parrafo|BQ] g) Se han definido y utilizado clases heredadas.
+[parrafo|BQ] h) Se han creado y utilizado métodos estáticos.
+[parrafo|BQ] i) Se han creado y utilizado conjuntos y librerías de clases.
+[parrafo_2|BQ] 5. Realiza operaciones de entrada y salida de información, utilizando procedimientos específicos del lenguaje y librerías de clases.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha utilizado la consola para realizar operaciones de entrada y salida de información.
+[parrafo|BQ] b) Se han aplicado formatos en la visualización de la información.
+[parrafo|BQ] c) Se han reconocido las posibilidades de entrada / salida del lenguaje y las librerías asociadas.
+[parrafo|BQ] d) Se han utilizado ficheros para almacenar y recuperar información.
+[parrafo|BQ] e) Se han creado programas que utilicen diversos métodos de acceso al contenido de los ficheros.
+[parrafo|BQ] f) Se han utilizado las herramientas del entorno de desarrollo para crear interfaces gráficos de usuario simples.
+[parrafo|BQ] g) Se han programado controladores de eventos.
+[parrafo|BQ] h) Se han escrito programas que utilicen interfaces gráficos para la entrada y salida de información.
+[parrafo_2|BQ] 6. Escribe programas que manipulen información seleccionando y utilizando tipos avanzados de datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han escrito programas que utilicen matrices (arrays).
+[parrafo|BQ] b) Se han reconocido las librerías de clases relacionadas con tipos de datos avanzados.
+[parrafo|BQ] c) Se han utilizado listas para almacenar y procesar información.
+[parrafo|BQ] d) Se han utilizado iteradores para recorrer los elementos de las listas.
+[parrafo|BQ] e) Se han reconocido las características y ventajas de cada una de las colecciones de datos disponibles.
+[parrafo|BQ] f) Se han creado clases y métodos genéricos.
+[parrafo|BQ] g) Se han utilizado expresiones regulares en la búsqueda de patrones en cadenas de texto.
+[parrafo|BQ] h) Se han identificado las clases relacionadas con el tratamiento de documentos escritos en diferentes lenguajes de intercambio de datos.
+[parrafo|BQ] i) Se han realizado programas que realicen manipulaciones sobre documentos escritos en diferentes lenguajes de intercambio de datos.
+[parrafo|BQ] j) Se han utilizado operaciones agregadas para el manejo de información almacenada en colecciones.
+[parrafo_2|BQ] 7. Desarrolla programas aplicando características avanzadas de los lenguajes orientados a objetos y del entorno de programación.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los conceptos de herencia, superclase y subclase.
+[parrafo|BQ] b) Se han utilizado modificadores para bloquear y forzar la herencia de clases y métodos.
+[parrafo|BQ] c) Se ha reconocido la incidencia de los constructores en la herencia.
+[parrafo|BQ] d) Se han creado clases heredadas que sobrescriben la implementación de métodos de la superclase.
+[parrafo|BQ] e) Se han diseñado y aplicado jerarquías de clases.
+[parrafo|BQ] f) Se han probado y depurado las jerarquías de clases.
+[parrafo|BQ] g) Se han realizado programas que implementen y utilicen jerarquías de clases.
+[parrafo|BQ] h) Se ha comentado y documentado el código.
+[parrafo|BQ] i) Se han identificado y evaluado los escenarios de uso de interfaces.
+[parrafo|BQ] j) Se han identificado y evaluado los escenarios de utilización de la herencia y la composición.
+[parrafo_2|BQ] 8. Utiliza bases de datos orientadas a objetos, analizando sus características y aplicando técnicas para mantener la persistencia de la información.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las características de las bases de datos orientadas a objetos.
+[parrafo|BQ] b) Se ha analizado su aplicación en el desarrollo de aplicaciones mediante lenguajes orientados a objetos.
+[parrafo|BQ] c) Se han instalado sistemas gestores de bases de datos orientados a objetos.
+[parrafo|BQ] d) Se han clasificado y analizado los distintos métodos soportados por los sistemas gestores para la gestión de la información almacenada.
+[parrafo|BQ] e) Se han creado bases de datos y las estructuras necesarias para el almacenamiento de objetos.
+[parrafo|BQ] f) Se han programado aplicaciones que almacenen objetos en las bases de datos creadas.
+[parrafo|BQ] g) Se han realizado programas para recuperar, actualizar y eliminar objetos de las bases de datos.
+[parrafo|BQ] h) Se han realizado programas para almacenar y gestionar tipos de datos estructurados, compuestos y relacionados.
+[parrafo_2|BQ] 9. Gestiona información almacenada en bases de datos manteniendo la integridad y consistencia de los datos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las características y métodos de acceso a sistemas gestores de bases de datos.
+[parrafo|BQ] b) Se han programado conexiones con bases de datos.
+[parrafo|BQ] c) Se ha escrito un código para almacenar información en bases de datos.
+[parrafo|BQ] d) Se han creado programas para recuperar y mostrar información almacenada en bases de datos.
+[parrafo|BQ] e) Se han efectuado borrados y modificaciones sobre la información almacenada.
+[parrafo|BQ] f) Se han creado aplicaciones que muestren la información almacenada en bases de datos.
+[parrafo|BQ] g) Se han creado aplicaciones para gestionar la información presente en bases de datos.
+[parrafo_2|BQ] Duración: 135 horas.
+[parrafo_2|BQ] Contenidos básicos:
+[parrafo_2|BQ] Identificación de los elementos de un programa informático:
+[parrafo_2|BQ] − Estructura y bloques fundamentales.
+[parrafo|BQ] − Variables.
+[parrafo|BQ] − Tipos de datos.
+[parrafo|BQ] − Literales.
+[parrafo|BQ] − Constantes.
+[parrafo|BQ] − Operadores y expresiones.
+[parrafo|BQ] − Conversiones de tipo.
+[parrafo|BQ] − Comentarios.
+[parrafo_2|BQ] Utilización de objetos:
+[parrafo_2|BQ] − Características de los objetos.
+[parrafo|BQ] − Instanciación de objetos.
+[parrafo|BQ] − Utilización de métodos. Parámetros.
+[parrafo|BQ] − Utilización de propiedades.
+[parrafo|BQ] − Utilización de métodos estáticos.
+[parrafo|BQ] − Constructores.
+[parrafo|BQ] − Destrucción de objetos y liberación de memoria.
+[parrafo_2|BQ] Uso de estructuras de control:
+[parrafo_2|BQ] − Estructuras de selección.
+[parrafo|BQ] − Estructuras de repetición.
+[parrafo|BQ] − Estructuras de salto.
+[parrafo|BQ] − Control de excepciones.
+[parrafo|BQ] − Aserciones.
+[parrafo|BQ] − Prueba, depuración y documentación de la aplicación.
+[parrafo_2|BQ] Desarrollo de clases:
+[parrafo_2|BQ] − Concepto de clase.
+[parrafo|BQ] − Estructura y miembros de una clase. Visibilidad.
+[parrafo|BQ] − Creación de propiedades.
+[parrafo|BQ] − Creación de métodos.
+[parrafo|BQ] − Creación de constructores.
+[parrafo|BQ] − Utilización de clases y objetos.
+[parrafo|BQ] − Utilización de clases heredadas.
+[parrafo_2|BQ] Lectura y escritura de información:
+[parrafo_2|BQ] − Flujos. Tipos: bytes y caracteres. Clases relacionadas.
+[parrafo|BQ] − Ficheros de datos. Registros.
+[parrafo|BQ] − Apertura y cierre de ficheros. Modos de acceso. Escritura y lectura de información en ficheros.
+[parrafo|BQ] − Utilización de los sistemas de ficheros.
+[parrafo|BQ] − Creación y eliminación de ficheros y directorios.
+[parrafo|BQ] − Entrada desde teclado. Salida a pantalla. Formatos de visualización.
+[parrafo|BQ] − Interfaces gráficas.
+[parrafo|BQ] − Concepto de evento.
+[parrafo|BQ] − Creación de controladores de eventos.
+[parrafo_2|BQ] Aplicación de las estructuras de almacenamiento:
+[parrafo_2|BQ] − Estructuras estáticas y dinámicas.
+[parrafo|BQ] − Creación de matrices (arrays).
+[parrafo|BQ] − Matrices (arrays) multidimensionales.
+[parrafo|BQ] − Genericidad.
+[parrafo|BQ] − Cadenas de caracteres. Expresiones regulares.
+[parrafo|BQ] − Colecciones: Listas, Conjuntos y Diccionarios.
+[parrafo|BQ] − Operaciones agregadas: filtrado, reducción y recolección.
+[parrafo_2|BQ] Utilización avanzada de clases:
+[parrafo_2|BQ] − Composición de clases.
+[parrafo|BQ] − Herencia y polimorfismo.
+[parrafo|BQ] − Jerarquía de clases: Superclases y subclases.
+[parrafo|BQ] − Clases y métodos abstractos y finales.
+[parrafo|BQ] − Interfaces.
+[parrafo|BQ] − Sobreescritura de métodos.
+[parrafo|BQ] − Constructores y herencia.
+[parrafo_2|BQ] Mantenimiento de la persistencia de los objetos:
+[parrafo_2|BQ] − Bases de datos orientadas a objetos.
+[parrafo|BQ] − Características de las bases de datos orientadas a objetos.
+[parrafo|BQ] − Instalación del gestor de bases de datos.
+[parrafo|BQ] − Creación de bases de datos.
+[parrafo|BQ] − Mecanismos de consulta.
+[parrafo|BQ] − El lenguaje de consultas: sintaxis, expresiones, operadores.
+[parrafo|BQ] − Recuperación, modificación y borrado de información.
+[parrafo|BQ] − Tipos de datos objeto; atributos y métodos.
+[parrafo|BQ] − Tipos de datos colección.
+[parrafo_2|BQ] Gestión de bases de datos:
+[parrafo_2|BQ] − Acceso a bases de datos. Estándares. Características.
+[parrafo|BQ] − Establecimiento de conexiones.
+[parrafo|BQ] − Almacenamiento, recuperación, actualización y eliminación de información en bases de datos.
+[parrafo_2|BQ] Orientaciones pedagógicas.
+[parrafo_2|BQ] Este módulo profesional contiene parte de la formación necesaria para desempeñar la función de programación de aplicaciones de propósito general en lenguajes orientados a objetos.
+[parrafo|BQ] La función de programación de aplicaciones de propósito general en lenguajes orientados a objetos incluye aspectos como:
+[parrafo_2|BQ] – El desarrollo de programas organizados en clases aplicando los principios de la programación orientada a objetos.
+[parrafo|BQ] – La utilización de interfaces para la interacción de la aplicación con el usuario.
+[parrafo|BQ] – La identificación, análisis e integración de librerías para incorporar funcionalidades específicas a los programas desarrollados.
+[parrafo|BQ] – El almacenamiento y recuperación de información en sistemas gestores de bases de datos.
+[parrafo_2|BQ] Las actividades profesionales asociadas a esta función se aplican en el desarrollo y la adaptación de programas informáticos de propósito general en lenguajes orientados a objetos.
+[parrafo|BQ] La formación del módulo contribuye a alcanzar los objetivos generales e), j), q) y w) del ciclo formativo y las competencias e), j), t) y w) del título.
+[parrafo|BQ] Las líneas de actuación en el proceso de enseñanza-aprendizaje que permiten alcanzar los objetivos del módulo versarán sobre:
+[parrafo_2|BQ] – La interpretación y aplicación de los principios de la programación orientada a objetos.
+[parrafo|BQ] – La evaluación, selección y utilización de herramientas y lenguajes de programación orientados a objetos.
+[parrafo|BQ] – La utilización de las características específicas de lenguajes y entornos de programación en el desarrollo de aplicaciones informáticas.
+[parrafo|BQ] – La identificación de las funcionalidades aportadas por los sistemas gestores de bases de datos y su incorporación a las aplicaciones desarrolladas.
+[parrafo|BQ] – La prueba, depuración y documentación de las aplicaciones desarrolladas.
+[parrafo_2|BQ] El módulo profesional 0373. Lenguajes de marcas y sistemas de gestión de información queda redactado como sigue:
+[parrafo_2|BQ] Módulo Profesional: Lenguajes de marcas y sistemas de gestión de información.
+[parrafo|BQ] Equivalencia en créditos ECTS: 7.
+[parrafo|BQ] Código: 0373.
+[parrafo_2|BQ] Resultados de aprendizaje y criterios de evaluación.
+[parrafo_2|BQ] 1. Reconoce las características de lenguajes de marcas analizando e interpretando fragmentos de código.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado las características generales de los lenguajes de marcas.
+[parrafo|BQ] b) Se han reconocido las ventajas que proporcionan en el tratamiento de la información.
+[parrafo|BQ] c) Se han clasificado los lenguajes de marcas e identificado los más relevantes.
+[parrafo|BQ] d) Se han diferenciado sus ámbitos de aplicación.
+[parrafo|BQ] e) Se han reconocido la necesidad y los ámbitos específicos de aplicación de un lenguaje de marcas de propósito general.
+[parrafo|BQ] f) Se han analizado las características propias de diferentes lenguajes de marcas.
+[parrafo|BQ] g) Se ha identificado la estructura de un documento y sus reglas sintácticas.
+[parrafo|BQ] h) Se ha contrastado la necesidad de crear documentos bien formados y la influencia en su procesamiento.
+[parrafo|BQ] i) Se han identificado las ventajas que aportan los espacios de nombres.
+[parrafo_2|BQ] 2. Utiliza lenguajes de marcas para la transmisión y presentación de información a través de la web analizando la estructura de los documentos e identificando sus elementos.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado y clasificado los lenguajes de marcas relacionados con la web y sus diferentes versiones y estándares.
+[parrafo|BQ] b) Se ha analizado la estructura de un documento HTML e identificado las secciones que lo componen.
+[parrafo|BQ] c) Se ha reconocido la funcionalidad de las principales etiquetas y los atributos del lenguaje HTML.
+[parrafo|BQ] d) Se han establecido las semejanzas y diferencias entre las diferentes versiones de HTML.
+[parrafo|BQ] e) Se han utilizado herramientas en la creación de documentos web.
+[parrafo|BQ] f) Se han identificado las ventajas que aporta la utilización de hojas de estilo.
+[parrafo|BQ] g) Se han aplicado hojas de estilo.
+[parrafo|BQ] h) Se han validado documentos HTML y CSS.
+[parrafo|BQ] i) Se han identificado las tecnologías en que se basa la sindicación de contenidos.
+[parrafo|BQ] j) Se han reconocido los ámbitos de aplicación de la sindicación de contenidos.
+[parrafo_2|BQ] 3. Accede y manipula documentos web utilizando lenguajes de script de cliente.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado y clasificado los lenguajes de script de cliente relacionados con la web y sus diferentes versiones y estándares.
+[parrafo|BQ] b) Se ha identificado la sintaxis básica de los lenguajes de script de cliente.
+[parrafo|BQ] c) Se han utilizado métodos para la selección y acceso de los diferentes elementos de un documento web.
+[parrafo|BQ] d) Se han creado y modificado elementos de documentos web.
+[parrafo|BQ] e) Se han eliminado elementos de documentos web.
+[parrafo|BQ] f) Se han realizado modificaciones sobre los estilos de un documento web.
+[parrafo_2|BQ] 4. Establece mecanismos de validación de documentos para el intercambio de información utilizando métodos para definir su sintaxis y estructura.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha establecido la necesidad de describir la información transmitida en los documentos y sus reglas.
+[parrafo|BQ] b) Se han identificado las tecnologías relacionadas con la definición de documentos.
+[parrafo|BQ] c) Se ha analizado la estructura y sintaxis específica utilizada en la descripción.
+[parrafo|BQ] d) Se han creado descripciones de documentos.
+[parrafo|BQ] e) Se han utilizado descripciones en la elaboración y validación de documentos.
+[parrafo|BQ] f) Se han asociado las descripciones con los documentos.
+[parrafo|BQ] g) Se han utilizado herramientas específicas.
+[parrafo_2|BQ] 5. Realiza conversiones sobre documentos para el intercambio de información utilizando técnicas, lenguajes y herramientas de procesamiento.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha identificado la necesidad de la conversión de documentos para el intercambio de la información.
+[parrafo|BQ] b) Se han establecido ámbitos de aplicación.
+[parrafo|BQ] c) Se han analizado las tecnologías implicadas y su modo de funcionamiento.
+[parrafo|BQ] d) Se ha descrito la sintaxis específica utilizada en la conversión y adaptación de documentos para el intercambio de información.
+[parrafo|BQ] e) Se han creado especificaciones de conversión.
+[parrafo|BQ] f) Se han identificado y caracterizado herramientas específicas relacionadas con la conversión de documentos para el intercambio de información.
+[parrafo|BQ] g) Se han realizado conversiones sobre documentos para el intercambio de información.
+[parrafo_2|BQ] 6. Gestiona la información en formatos de intercambio de datos analizando y utilizando tecnologías de almacenamiento y lenguajes de consulta.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los principales métodos de almacenamiento de la información utilizados en documentos de intercambio de datos.
+[parrafo|BQ] b) Se han identificado las ventajas e inconvenientes de almacenar información en formatos de intercambio de datos.
+[parrafo|BQ] c) Se han establecido tecnologías eficientes de almacenamiento de información en función de sus características.
+[parrafo|BQ] d) Se han identificado lenguajes y herramientas para el tratamiento y almacenamiento de información y su inclusión en documentos de intercambio de datos.
+[parrafo|BQ] e) Se han utilizado lenguajes de consulta y manipulación en documentos de intercambio de datos.
+[parrafo|BQ] f) Se han utilizado sistemas gestores de bases de datos relacionales en el almacenamiento de información en formatos de intercambio de datos.
+[parrafo|BQ] g) Se han utilizado técnicas específicas para crear documentos de intercambio de datos a partir de información almacenada en bases de datos relacionales.
+[parrafo|BQ] h) Se han identificado las características de los sistemas.
+[parrafo|BQ] i) Se han utilizado herramientas para gestionar la información almacenada en bases de datos nativas.
+[parrafo_2|BQ] 7. Opera sistemas empresariales de gestión de información realizando tareas de importación, integración, aseguramiento y extracción de la información.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los principales sistemas de gestión empresarial.
+[parrafo|BQ] b) Se han reconocido las ventajas de los sistemas de gestión de información empresariales.
+[parrafo|BQ] c) Se han evaluado las características de las principales aplicaciones de gestión empresarial.
+[parrafo|BQ] d) Se han instalado aplicaciones de gestión de la información empresarial.
+[parrafo|BQ] e) Se han configurado y administrado las aplicaciones.
+[parrafo|BQ] f) Se han establecido y verificado mecanismos de acceso seguro a la información.
+[parrafo|BQ] g) Se han generado informes.
+[parrafo|BQ] h) Se han realizado procedimientos de extracción de información para su tratamiento e incorporación a diversos sistemas.
+[parrafo|BQ] i) Se han elaborado documentos relativos a la explotación de la aplicación.
+[parrafo_2|BQ] Duración: 70 horas.
+[parrafo_2|BQ] Contenidos básicos:
+[parrafo_2|BQ] Reconocimiento de las características de lenguajes de marcas:
+[parrafo_2|BQ] − Clasificación.
+[parrafo|BQ] − Características y ámbitos de aplicación.
+[parrafo|BQ] − Estructura y sintaxis.
+[parrafo|BQ] − Herramientas de edición.
+[parrafo|BQ] − Elaboración de documentos bien formados.
+[parrafo|BQ] − Utilización de espacios de nombres.
+[parrafo_2|BQ] Utilización de lenguajes de marcas en entornos web:
+[parrafo_2|BQ] − Estándares web. Versiones. Clasificación.
+[parrafo|BQ] − Estructura de un documento HTML.
+[parrafo|BQ] − Identificación de etiquetas y atributos de HTML.
+[parrafo|BQ] − Herramientas de diseño web.
+[parrafo|BQ] − Hojas de estilo (CSS).
+[parrafo|BQ] − Validación de documentos HTML y CSS.
+[parrafo|BQ] − Lenguajes de marcas para la sindicación de contenidos.
+[parrafo_2|BQ] Manipulación de documentos Web:
+[parrafo_2|BQ] − Lenguajes de script de cliente. Características y sintaxis básica. Estándares.
+[parrafo|BQ] − Selección y acceso a elementos.
+[parrafo|BQ] − Creación y modificación de elementos.
+[parrafo|BQ] − Eliminación de elementos.
+[parrafo|BQ] − Manipulación de estilos.
+[parrafo_2|BQ] Definición de esquemas y vocabularios en lenguajes de marcas:
+[parrafo_2|BQ] − Tecnologías para la definición de documentos. Estructura y sintaxis.
+[parrafo|BQ] − Creación de descripciones de documentos.
+[parrafo|BQ] − Asociación de descripciones con documentos. Validación.
+[parrafo|BQ] − Herramientas de creación y validación.
+[parrafo_2|BQ] Conversión y adaptación de documentos para el intercambio de información:
+[parrafo_2|BQ] − Tecnologías de transformación de documentos. Estándares. Ámbitos de aplicación.
+[parrafo|BQ] − Descripción de la estructura y de la sintaxis.
+[parrafo|BQ] − Creación y utilización de plantillas. Herramientas y depuración.
+[parrafo|BQ] − Conversión entre diferentes formatos de documentos.
+[parrafo_2|BQ] Almacenamiento de información:
+[parrafo_2|BQ] − Sistemas de almacenamiento de información. Características. Tecnologías.
+[parrafo|BQ] − Lenguajes de consulta y manipulación en documentos.
+[parrafo|BQ] − Consulta y manipulación de información.
+[parrafo|BQ] − Importación y exportación de bases de datos relacionales en diferentes formatos.
+[parrafo|BQ] − Herramientas de tratamiento y almacenamiento de información en sistemas nativos.
+[parrafo|BQ] − Almacenamiento y manipulación de información en sistemas nativos.
+[parrafo_2|BQ] Sistemas de gestión empresarial:
+[parrafo_2|BQ] − Aplicaciones de gestión empresarial. Tipos. Características.
+[parrafo|BQ] − Instalación.
+[parrafo|BQ] − Administración y configuración.
+[parrafo|BQ] − Integración de módulos.
+[parrafo|BQ] − Mecanismos de acceso seguro a la información. Roles y privilegios.
+[parrafo|BQ] − Elaboración de informes.
+[parrafo|BQ] − Exportación de información.
+[parrafo|BQ] − Elaboración de documentación.
+[parrafo_2|BQ] Orientaciones pedagógicas.
+[parrafo_2|BQ] Este módulo profesional contiene la formación necesaria para desempeñar la función de gestión y explotación de sistemas de información.
+[parrafo|BQ] La gestión y explotación de sistemas de información incluye aspectos como:
+[parrafo_2|BQ] − La utilización de lenguajes de marcado en el tratamiento y transmisión de la información.
+[parrafo|BQ] − La caracterización de la información transmitida y almacenada.
+[parrafo|BQ] − La adaptación de la información a las tecnologías utilizadas en su presentación, transmisión y almacenamiento.
+[parrafo|BQ] − El almacenamiento y recuperación de la información.
+[parrafo|BQ] − La implantación y adaptación de sistemas de gestión empresarial.
+[parrafo_2|BQ] Las actividades profesionales asociadas a esta función se aplican en:
+[parrafo_2|BQ] − El almacenamiento y transmisión de la información.
+[parrafo|BQ] − La utilización de tecnologías web para la publicación y difusión de información.
+[parrafo|BQ] − La explotación de sistemas empresariales de gestión de información.
+[parrafo|BQ] La formación del módulo contribuye a alcanzar los objetivos generales h), o), p), t) y w) del ciclo formativo y las competencias profesionales, personales y sociales h), o), p), t) y w) del título.
+[parrafo|BQ] Las líneas de actuación en el proceso de enseñanza-aprendizaje que permiten alcanzar los objetivos del módulo versarán sobre:
+[parrafo_2|BQ] − La caracterización y transmisión de la información utilizando lenguajes de marcado.
+[parrafo|BQ] − La publicación y difusión de información en la web.
+[parrafo|BQ] − La utilización de técnicas de transformación y adaptación de la información.
+[parrafo|BQ] − El almacenamiento de la información.
+[parrafo|BQ] − La gestión de información en sistemas específicos orientados a entornos empresariales.
+[parrafo_2|BQ] El módulo profesional 0487. Entornos de desarrollo queda redactado como sigue:
+[parrafo_2|BQ] Módulo profesional: Entornos de desarrollo.
+[parrafo|BQ] Equivalencia en créditos ECTS: 6.
+[parrafo|BQ] Código: 0487.
+[parrafo_2|BQ] Resultados de aprendizaje y criterios de evaluación.
+[parrafo_2|BQ] 1. Reconoce los elementos y herramientas que intervienen en el desarrollo de un programa informático, analizando sus características y las fases en las que actúan hasta llegar a su puesta en funcionamiento.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se ha reconocido la relación de los programas con los componentes del sistema informático: memoria, procesador, periféricos, entre otros.
+[parrafo|BQ] b) Se han identificado las fases de desarrollo de una aplicación informática.
+[parrafo|BQ] c) Se han diferenciado los conceptos de código fuente, objeto y ejecutable.
+[parrafo|BQ] d) Se han reconocido las características de la generación de código intermedio para su ejecución en máquinas virtuales.
+[parrafo|BQ] e) Se han clasificado los lenguajes de programación, identificando sus características.
+[parrafo|BQ] f) Se ha evaluado la funcionalidad ofrecida por las herramientas utilizadas en el desarrollo de software.
+[parrafo|BQ] g) Se han identificado las características y escenarios de uso de las metodologías ágiles de desarrollo de software.
+[parrafo_2|BQ] 2. Evalúa entornos integrados de desarrollo analizando sus características para editar código fuente y generar ejecutables.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han instalado entornos de desarrollo, propietarios y libres.
+[parrafo|BQ] b) Se han añadido y eliminado módulos en el entorno de desarrollo.
+[parrafo|BQ] c) Se ha personalizado y automatizado el entorno de desarrollo.
+[parrafo|BQ] d) Se ha configurado el sistema de actualización del entorno de desarrollo.
+[parrafo|BQ] e) Se han generado ejecutables a partir de código fuente de diferentes lenguajes en un mismo entorno de desarrollo.
+[parrafo|BQ] f) Se han generado ejecutables a partir de un mismo código fuente con varios entornos de desarrollo.
+[parrafo|BQ] g) Se han identificado las características comunes y específicas de diversos entornos de desarrollo.
+[parrafo_2|BQ] 3. Verifica el funcionamiento de programas diseñando y realizando pruebas.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los diferentes tipos de pruebas.
+[parrafo|BQ] b) Se han definido casos de prueba.
+[parrafo|BQ] c) Se han identificado las herramientas de depuración y prueba de aplicaciones ofrecidas por el entorno de desarrollo.
+[parrafo|BQ] d) Se han utilizado herramientas de depuración para definir puntos de ruptura y seguimiento.
+[parrafo|BQ] e) Se han utilizado las herramientas de depuración para examinar y modificar el comportamiento de un programa en tiempo de ejecución.
+[parrafo|BQ] f) Se han efectuado pruebas unitarias de clases y funciones.
+[parrafo|BQ] g) Se han implementado pruebas automáticas.
+[parrafo|BQ] h) Se han documentado las incidencias detectadas.
+[parrafo|BQ] i) Se han utilizado dobles de prueba para aislar los componentes durante las pruebas.
+[parrafo_2|BQ] 4. Optimiza código empleando las herramientas disponibles en el entorno de desarrollo.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los patrones de refactorización más usuales.
+[parrafo|BQ] b) Se han elaborado las pruebas asociadas a la refactorización.
+[parrafo|BQ] c) Se ha revisado el código fuente usando un analizador de código.
+[parrafo|BQ] d) Se han identificado las posibilidades de configuración de un analizador de código.
+[parrafo|BQ] e) Se han aplicado patrones de refactorización con las herramientas que proporciona el entorno de desarrollo.
+[parrafo|BQ] f) Se ha realizado el control de versiones integrado en el entorno de desarrollo.
+[parrafo|BQ] g) Se han utilizado herramientas del entorno de desarrollo para documentar las clases.
+[parrafo|BQ] h) Se han utilizado repositorios remotos para el desarrollo de código colaborativo.
+[parrafo|BQ] i) Se han utilizado herramientas para la integración continua del código.
+[parrafo_2|BQ] 5. Genera diagramas de clases valorando su importancia en el desarrollo de aplicaciones y empleando herramientas específicas.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los conceptos básicos de la programación orientada a objetos.
+[parrafo|BQ] b) Se han utilizado herramientas para la elaboración de diagramas de clases.
+[parrafo|BQ] c) Se ha interpretado el significado de diagramas de clases.
+[parrafo|BQ] d) Se han trazado diagramas de clases a partir de las especificaciones de las mismas.
+[parrafo|BQ] e) Se ha generado código a partir de un diagrama de clases.
+[parrafo|BQ] f) Se ha generado un diagrama de clases mediante ingeniería inversa.
+[parrafo_2|BQ] 6. Genera diagramas de comportamiento valorando su importancia en el desarrollo de aplicaciones y empleando herramientas específicas.
+[parrafo_2|BQ] Criterios de evaluación:
+[parrafo_2|BQ] a) Se han identificado los distintos tipos de diagramas de comportamiento.
+[parrafo|BQ] b) Se ha reconocido el significado de los diagramas de casos de uso.
+[parrafo|BQ] c) Se han interpretado diagramas de interacción.
+[parrafo|BQ] d) Se han elaborado diagramas de interacción sencillos.
+[parrafo|BQ] e) Se ha interpretado el significado de diagramas de actividades.
+[parrafo|BQ] f) Se han elaborado diagramas de actividades sencillos.
+[parrafo|BQ] g) Se han interpretado diagramas de estados.
+[parrafo|BQ] h) Se han planteado diagramas de estados sencillos.
+[parrafo_2|BQ] Duración: 50 horas.
+[parrafo_2|BQ] Contenidos básicos:
+[parrafo_2|BQ] Desarrollo de software:
+[parrafo_2|BQ] − Concepto de programa informático.
+[parrafo|BQ] − Código fuente, código objeto y código ejecutable; tecnologías de virtualización.
+[parrafo|BQ] − Tipos de lenguajes de programación. Paradigmas.
+[parrafo|BQ] − Características de los lenguajes más difundidos.
+[parrafo|BQ] − Fases del desarrollo de una aplicación: análisis, diseño, codificación, pruebas, documentación, explotación y mantenimiento, entre otras.
+[parrafo|BQ] − Proceso de obtención de código ejecutable a partir del código fuente; herramientas implicadas.
+[parrafo|BQ] − Metodologías ágiles. Técnicas. Características.
+[parrafo_2|BQ] Instalación y uso de entornos de desarrollo:
+[parrafo_2|BQ] − Funciones de un entorno de desarrollo.
+[parrafo|BQ] − Instalación de un entorno de desarrollo.
+[parrafo|BQ] − Uso básico de un entorno de desarrollo.
+[parrafo|BQ] − Personalización del entorno de desarrollo: temas, estilos de codificación, módulos y extensiones, entre otras.
+[parrafo|BQ] − Edición de programas.
+[parrafo|BQ] − Generación de ejecutables en distintos entornos.
+[parrafo|BQ] − Herramientas y automatización.
+[parrafo_2|BQ] Diseño y realización de pruebas:
+[parrafo_2|BQ] − Planificación de Pruebas.
+[parrafo|BQ] − Tipos de pruebas: Funcionales, estructurales y regresión, entre otras.
+[parrafo|BQ] − Procedimientos y casos de prueba.
+[parrafo|BQ] − Pruebas de Código: Cubrimiento, valores límite y clases de equivalencia, entre otras.
+[parrafo|BQ] − Pruebas unitarias; herramientas de automatización.
+[parrafo|BQ] − Documentación de las incidencias.
+[parrafo|BQ] − Dobles de prueba. Tipos. Características.
+[parrafo_2|BQ] Optimización y documentación:
+[parrafo_2|BQ] − Refactorización. Concepto. Limitaciones. Patrones de refactorización más usuales. Refactorización y pruebas. Herramientas de ayuda a la refactorización.
+[parrafo|BQ] − Analizadores de código.
+[parrafo|BQ] − Control de versiones. Estructura de las herramientas de control de versiones.
+[parrafo_2|BQ] Repositorio. Herramientas de control de versiones. Uso integrado en el entorno de desarrollo:
+[parrafo_2|BQ] − Repositorios remotos.
+[parrafo|BQ] − Documentación. Uso de comentarios. Alternativas.
+[parrafo|BQ] − Integración continua. Herramientas.
+[parrafo_2|BQ] Elaboración de diagramas de clases:
+[parrafo_2|BQ] − Clases. Atributos, métodos y visibilidad.
+[parrafo|BQ] − Objetos. Instanciación.
+[parrafo|BQ] − Relaciones. Asociación, navegabilidad y multiplicidad. Herencia, composición, agregación. Realización y dependencia.
+[parrafo|BQ] − Notación de los diagramas de clases.
+[parrafo|BQ] − Herramientas.
+[parrafo|BQ] − Generación automática de código. Ingeniería inversa.
+[parrafo_2|BQ] Elaboración de diagramas de comportamiento:
+[parrafo_2|BQ] − Tipos. Campo de aplicación.
+[parrafo|BQ] − Diagrama de casos de uso. Actores, escenario, relación de comunicación.
+[parrafo|BQ] − Diagrama de secuencia. Línea de vida de un objeto, activación, envío de mensajes.
+[parrafo|BQ] − Diagrama de comunicación. Objetos, mensajes.
+[parrafo|BQ] − Diagrama de actividad. Diagrama de estados.
+[parrafo_2|BQ] Orientaciones pedagógicas.
+[parrafo_2|BQ] Este módulo profesional contiene parte de la formación necesaria para desempeñar la función de desarrollador de aplicaciones.
+[parrafo|BQ] La función de desarrollador de aplicaciones incluye aspectos como:
+[parrafo_2|BQ] − La utilización de las herramientas software disponibles.
+[parrafo|BQ] − La elaboración de documentación interna y técnica de la aplicación.
+[parrafo|BQ] − El diseño, la elaboración y ejecución de pruebas.
+[parrafo|BQ] − La optimización de código.
+[parrafo_2|BQ] Las actividades profesionales asociadas a esta función se aplican en el desarrollo de aplicaciones.
+[parrafo|BQ] La formación del módulo contribuye a alcanzar los objetivos generales d), e), h), i), j), ñ) y o) del ciclo formativo y las competencias profesionales, personales y sociales d), f), h), i) y j), m) y n) del título.
+[parrafo|BQ] Las líneas de actuación en el proceso de enseñanza-aprendizaje que permiten alcanzar los objetivos del módulo están relacionados con:
+[parrafo_2|BQ] − La interpretación de documentación técnica.
+[parrafo|BQ] − La instalación, configuración y personalización de diversos entornos de desarrollo.

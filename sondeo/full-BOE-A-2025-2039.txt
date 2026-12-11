@@ -1,0 +1,361 @@
+# BOE-A-2025-2039 Real Decreto 69/2025, de 4 de febrero, por el que se desarrollan los elementos integrantes y los instrumentos de gestión del Sistema Nacional de Formación Profesional, y se modifica el Real Decreto 375/1999, de 5 de marzo, por el que se crea el Instituto Nacional de las Cualificaciones. 20250205
+[parrafo] La Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional, pretende una transformación global del Sistema de Formación Profesional, a través de un sistema único e integrado de formación profesional, con la finalidad de reg
+[parrafo] La función del Sistema de Formación Profesional es el desarrollo personal y profesional de la persona, la mejora continuada de su cualificación a lo largo de toda la vida y la garantía de la satisfacción de las necesidades formativas del sistema productivo y d
+[parrafo] El artículo 5 de la Ley Orgánica 3/2022, de 31 de marzo, establece que el Sistema de Formación Profesional está compuesto por el conjunto articulado de actuaciones dirigidas a identificar las competencias profesionales del mercado laboral, asegurar las ofertas
+[parrafo] El marco jurídico establecido en la Ley Orgánica 3/2022, de 31 de marzo, requiere el correspondiente desarrollo reglamentario para facilitar, de manera predecible, la progresiva adaptación del Sistema de Formación Profesional a las exigencias y las necesidades
+[parrafo] En este marco, parte de los objetivos de dicha ley orgánica han sido desarrollados por el Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional, con la salvedad de los aspectos relacionados con los e
+[parrafo] La Ley Orgánica 3/2022, de 31 de marzo, define en el capítulo II del título I los elementos integrantes del Sistema de Formación Profesional.
+[parrafo] En primer lugar, crea, por modificación del actual Catálogo Nacional de Cualificaciones Profesionales, un Catálogo Nacional de Estándares de Competencias Profesionales, adaptando la denominación con el significado que tiene en los países de la Unión Europea y 
+[parrafo] En segundo lugar, crea, de manera independiente, el Catálogo Modular de Formación Profesional, para dotar de agilidad a los cambios y adaptaciones permanentes que requiere una formación actualizada.
+[parrafo] En tercer lugar, como elemento innovador, establece un Catálogo Nacional de Ofertas de Formación Profesional que incluye, por vez primera, todas aquellas que pueden cursarse en nuestro país en el marco de la formación profesional, desde las más amplias a las m
+[parrafo] En cuarto lugar, se definen los elementos básicos del currículo de formación profesional.
+[parrafo] Por su parte, en el capítulo III del título I, se crean y regulan los Instrumentos de Gestión del Sistema de Formación Profesional, aportando la necesaria seguridad jurídica a los registros oficiales que forman parte de estos instrumentos, que son el Registro 
+[parrafo] Con base a lo establecido en la disposición final octava de la Ley Orgánica 3/2022, de 31 de marzo, y al amparo de lo establecido en el artículo 113.1.a) de dicha ley, corresponde al Gobierno la aprobación de las normas reglamentarias del Sistema de Formación 
+[parrafo] Igualmente, esta norma adapta el Real Decreto 375/1999, de 5 de marzo, por el que se crea el Instituto Nacional de las Cualificaciones, a los cambios derivados de la Ley Orgánica 3/2022, de 31 de marzo, en lo que atañe a la creación y fines, a las funciones y 
+[parrafo] Este real decreto se ajusta a los principios de buena regulación contenidos en el artículo 129 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, principios de necesidad, eficacia, proporcionalidad, seg
+[parrafo] En la tramitación de este real decreto se han cumplido los trámites establecidos en la Ley 50/1997, de 27 de noviembre, del Gobierno y en la Ley 39/2015, de 1 de octubre. Han sido consultadas las comunidades autónomas, ha emitido dictamen el Consejo Escolar de
+[parrafo] El presente real decreto se dicta en virtud de las competencias exclusivas que se atribuyen al Estado en el artículo 149.1.1.ª, 7.ª y 30.ª de la Constitución Española, que se refieren respectivamente a la competencia para la regulación de las condiciones básic
+[parrafo] En su virtud, a propuesta conjunta de la Ministra de Educación, Formación Profesional y Deportes y del Ministro para la Transformación Digital y de la Función Pública, de acuerdo con el Consejo de Estado, y previa deliberación del Consejo de Ministros en su re
+[centro_redonda] DISPONGO:
+[titulo_num] TÍTULO PRELIMINAR
+[titulo_tit] Disposiciones generales
+[articulo] Artículo 1. Objeto.
+[parrafo] El objeto de este real decreto es desarrollar la estructura, organización y contenido de los elementos integrantes y los instrumentos de gestión del Sistema Nacional de Formación Profesional, según lo establecido en el artículo 7 de la Ley Orgánica 3/2022, de 
+[parrafo_2] a) Son elementos integrantes del Sistema Nacional de Formación Profesional:
+[parrafo_2] 1.º El Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] 2.º El Catálogo Modular de Formación Profesional.
+[parrafo] 3.º El Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 4.º Los elementos básicos del currículo.
+[parrafo_2] b) Son instrumentos de gestión del sistema:
+[parrafo_2] 1.º El Registro Estatal de Formación Profesional.
+[parrafo] 2.º El Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales.
+[parrafo] 3.º El Registro General de Centros de Formación Profesional.
+[articulo] Artículo 2. Ámbito de aplicación.
+[parrafo] Todos los elementos integrantes del Sistema Nacional de Formación Profesional y sus instrumentos de gestión tienen validez y son de aplicación en todo el territorio nacional.
+[titulo_num] TÍTULO I
+[titulo_tit] Elementos integrantes del Sistema de Formación Profesional
+[capitulo_num] CAPÍTULO I
+[capitulo_tit] Catálogo Nacional de Estándares de Competencias Profesionales
+[articulo] Artículo 3. Naturaleza del Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] 1. El Catálogo Nacional de Estándares de Competencias Profesionales (CNECP) es el instrumento del Sistema Nacional de Formación Profesional que ordena los estándares de competencias profesionales identificados en el sistema productivo español, en función de la
+[parrafo] 2. La inclusión de los estándares de competencias profesionales en el Catálogo Nacional de Estándares de Competencias Profesionales no supondrá regulación de ejercicio profesional ni afectará al contenido de las relaciones laborales.
+[parrafo] 3. El Catálogo Nacional de Estándares de Competencias Profesionales tendrá naturaleza virtual, en forma de repositorio digital a través de una aplicación informática gestionada por el Ministerio de Educación, Formación Profesional y Deportes, que cumplirá con 
+[articulo] Artículo 4. Finalidad y funciones del Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] 1. Sobre la base de la observación y el análisis permanente del sistema productivo y las demandas de las empresas y la sociedad, el Catálogo Nacional de Estándares de Competencias Profesionales:
+[parrafo_2] a) Identificará, clasificará y ordenará las competencias propias del mercado laboral significativas para la economía productiva con validez en todo el territorio nacional. El catálogo podrá, asimismo, recoger aquellos perfiles profesionales que, por su específ
+[parrafo] b) Operará como referencia obligada para la acreditación de competencias profesionales adquiridas por experiencia laboral u otras vías no formales o informales.
+[parrafo] c) Proporcionará la base para el diseño de los módulos profesionales y la creación de ofertas de formación profesional, basadas en itinerarios acumulables y acreditables a lo largo de la vida, así como para la movilidad en un mercado de trabajo internacional s
+[parrafo_2] 2. Se promoverá la utilización del Catálogo como herramienta de empleabilidad de las personas, facilitando la mejor visión del conjunto de sus competencias y de sus potencialidades. A su vez, las personas empleadoras podrán utilizarlo en la búsqueda y definici
+[articulo] Artículo 5. Contenido y organización del Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] 1. El Catálogo Nacional de Estándares de Competencias Profesionales recoge y ordena el conjunto de estándares de competencias profesionales identificados en el sistema productivo y de prestación de servicios.
+[parrafo] 2. Los estándares de competencias profesionales quedarán asignados a los niveles de competencia profesional 1, 2 y 3, en función de los criterios y descriptores que se establecen en el anexo I del presente real decreto, y que atienden a los criterios y descrip
+[parrafo] 3. Los descriptores previstos en el anexo I se establecen sin perjuicio de los que se contemplan en el Real Decreto 272/2022, de 12 de abril, por el que se establece el Marco Español de Cualificaciones para el Aprendizaje Permanente, para las ofertas formativa
+[parrafo] 4. Cada estándar de competencias profesionales quedará adscrito, a efectos orientativos y de organización, a una familia profesional de las que se recogen en el anexo III de este real decreto, atendiendo a criterios de afinidad competencial.
+[parrafo] 5. Excepcionalmente, un mismo estándar podrá vincularse a más de una familia profesional y tener carácter transversal cuando se refiera a competencias coparticipadas entre más de una familia profesional.
+[parrafo] 6. Cuando el estándar de competencias profesionales responda a múltiples desempeños profesionales vinculados al sistema de Formación Profesional quedará asociado a la familia profesional Actividades y Competencias Transversales.
+[articulo] Artículo 6. Estándares de competencias profesionales.
+[parrafo] 1. Los estándares de competencias profesionales (ECP) se definen como el conjunto detallado de elementos de competencia que describen el desempeño de las actividades y las tareas asociadas al ejercicio de una determinada actividad profesional con el estándar d
+[parrafo] 2. Los estándares de competencias profesionales constituyen la unidad básica para el diseño de la formación y para la acreditación de competencias profesionales adquiridas por experiencia laboral u otras vías no formales e informales. Para dar respuesta a amba
+[parrafo_2] a) Datos de identificación: figurarán la denominación oficial, la familia profesional a la que se adscribe, el nivel y un código alfanumérico que lo identifique inequívocamente.
+[parrafo] b) Competencia profesional: describirá el conjunto de conocimientos y destrezas que permiten el ejercicio de la actividad profesional conforme a las exigencias de la producción y el empleo.
+[parrafo] c) Elementos de la Competencia (EC): describirán las realizaciones profesionales que caracterizan el comportamiento esperado de un trabajador o trabajadora incluidas en los estándares de competencias profesionales, así como los Indicadores de Calidad (IC) que 
+[parrafo] d) Contexto profesional: en el que se incluirán, con carácter orientativo, el ámbito profesional, los sectores productivos, y las ocupaciones y puestos de trabajo más relevantes, así como las especificaciones generalistas sobre los medios de producción, e info
+[articulo] Artículo 7. Actualización del Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] 1. El Catálogo Nacional de Estándares de Competencias Profesionales se actualizará de manera continua, de forma que refleje en todo momento la realidad de los sistemas productivos y de prestación de servicios. La actualización de dicho catálogo podrá efectuars
+[parrafo] 2. El Instituto Nacional de las Cualificaciones, de acuerdo con lo establecido en el Real Decreto 375/1999, de 5 de marzo, por el que se crea el Instituto Nacional de las Cualificaciones, es el órgano competente para el diseño y actualización de los estándares
+[parrafo] 3. El Gobierno, previa consulta al Consejo General de Formación Profesional y en los términos previstos en la normativa vigente, aprobará los estándares de competencias profesionales que proceda incluir o suprimir en el Catálogo Nacional de Estándares de Compe
+[parrafo] 4. Tanto las administraciones autonómicas competentes como las asociaciones empresariales y sindicales podrán elevar propuestas al Instituto Nacional de las Cualificaciones para la actualización del Catálogo Nacional de Estándares de Competencias Profesionales
+[articulo] Artículo 8. Tipología de actualización del Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] A los efectos previstos en el artículo 7, se establece la siguiente tipología de actualización del Catálogo Nacional de Estándares de Competencias Profesionales:
+[parrafo_2] 1. La actualización del Catálogo por establecimiento, fusión o escisión de uno o varios estándares de competencias profesionales implica la incorporación al Catálogo de un nuevo estándar, bien por la detección de una nueva ocupación no recogida previamente en 
+[parrafo] 2. La actualización del Catálogo por modificación de un estándar ya incluido puede implicar alguno de los siguientes supuestos, siempre que no deriven en un cambio en la nivelación, de acuerdo con los criterios establecidos en el artículo 5.2 del presente real
+[parrafo_2] a) Actualización de la redacción de la competencia profesional.
+[parrafo] b) Cambios que afecten a los datos de identificación recogidos en el artículo 6.2.a), excepto la nivelación y el código alfanumérico.
+[parrafo] c) Modificaciones del contexto profesional que permitan completar y clarificar cualesquiera de los aspectos establecidos en el artículo 6.2.d).
+[parrafo] d) Inclusión, modificación o supresión de elementos de competencia incluidos en los estándares de competencias profesionales.
+[parrafo] e) Inclusión o supresión de ocupaciones y puestos de trabajo relevantes.
+[parrafo] f) Inclusión, modificación o supresión de los indicadores de calidad incluidos en los elementos de la competencia.
+[parrafo_2] 3. La actualización del Catálogo Nacional de Estándares de Competencias Profesionales se podrá realizar mediante orden dictada por la persona titular del Ministerio de Educación, Formación Profesional y Deportes en los supuestos contemplados en el apartado 2.
+[capitulo_num] CAPÍTULO II
+[capitulo_tit] Catálogo Modular de Formación Profesional
+[articulo] Artículo 9. Naturaleza del Catálogo Modular de Formación Profesional.
+[parrafo] El Catálogo Modular de Formación Profesional es el instrumento del Sistema Nacional de Formación Profesional que ordena los módulos profesionales de formación profesional asociados a los estándares de competencias profesionales.
+[articulo] Artículo 10. Funciones del Catálogo Modular de Formación Profesional.
+[parrafo] El Catálogo Modular de Formación Profesional tendrá las siguientes funciones:
+[parrafo_2] a) Determinar los módulos profesionales vinculados a los estándares de competencias profesionales recogidos en el Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo] b) Operar como referencia obligada para el diseño de las ofertas del Catálogo Nacional de Ofertas de Formación Profesional.
+[articulo] Artículo 11. Contenido y organización del Catálogo Modular de Formación Profesional.
+[parrafo] 1. El Catálogo Modular de Formación Profesional recogerá la totalidad de módulos profesionales vinculados a estándares de competencias profesionales que estén incluidos en el currículo básico de una oferta de grado B, C, D o E. No forman parte, por consiguient
+[parrafo] 2. Estará organizado por niveles y familias profesionales, en función del estándar de competencias profesionales con el que esté total o parcialmente vinculado. A estos efectos, se entiende como «parcialmente» vinculado aquel módulo profesional que no acredita
+[parrafo] 3. Los módulos profesionales incluidos deberán detallar, al menos, la denominación, la referencia al estándar de competencias profesionales, los resultados de aprendizaje y los criterios de evaluación, así como una identificación numérica inequívoca.
+[parrafo] 4. La publicación de cualquier oferta de Formación Profesional que incluya módulos profesionales vinculados a estándares de competencias profesionales supondrá la incorporación de oficio de dichos módulos al Catálogo Modular de Formación Profesional.
+[parrafo] 5. El Catálogo Modular de Formación Profesional tendrá naturaleza virtual, en forma de repositorio digital a través de una aplicación informática gestionada por el Ministerio de Educación, Formación Profesional y Deportes, que cumplirá con los requisitos de di
+[parrafo] 6. La incorporación de módulos profesionales al Catálogo Modular de Formación Profesional es competencia exclusiva del Ministerio de Educación, Formación Profesional y Deportes, sin perjuicio de que tanto las administraciones autonómicas competentes como las a
+[capitulo_num] CAPÍTULO III
+[capitulo_tit] Catálogo Nacional de Ofertas de Formación Profesional
+[articulo] Artículo 12. Naturaleza del Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 1. El Catálogo Nacional de Ofertas de Formación Profesional es el instrumento del Sistema Nacional de Formación Profesional que contiene las ofertas de formación profesional reconocidas y acreditables en el marco del Sistema de Formación Profesional.
+[parrafo] 2. Las ofertas del Sistema de Formación Profesional se organizarán en una dimensión vertical definitoria, de forma escalonada, de la serie ascendente de Grados descriptiva de la amplitud de cada oferta formativa diseñada a partir del estándar de competencias p
+[parrafo_2] a) Grado A: conducente a una Acreditación parcial de competencia (niveles 1, 2 o 3).
+[parrafo] b) Grado B: conducente a un Certificado de competencia (niveles 1, 2 o 3).
+[parrafo] c) Grado C: conducente a un Certificado Profesional (niveles 1, 2 o 3).
+[parrafo] d) Grado D: conducente a un Título de Técnico Básico, Técnico o Técnico Superior.
+[parrafo] e) Grado E: conducente a un Título de Especialista o Máster en Formación Profesional.
+[parrafo_2] 3. La publicación de cualquier oferta de Formación Profesional supondrá su incorporación de oficio en el Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 4. El Catálogo Nacional de Ofertas de Formación Profesional tendrá naturaleza virtual, en forma de repositorio digital a través de una aplicación informática gestionada por el Ministerio de Educación, Formación Profesional y Deportes, que cumplirá con los requ
+[parrafo] 5. Todas las ofertas de Formación Profesional tendrán carácter acreditable y acumulable, permitiendo progresar en itinerarios de formación conducentes a otros de mayor grado.
+[parrafo] 6. La incorporación de nuevas ofertas al Catálogo Nacional de Ofertas de Formación Profesional es competencia exclusiva del Ministerio de Educación, Formación Profesional y Deportes, sin perjuicio de que tanto las administraciones autonómicas competentes como 
+[articulo] Artículo 13. Alcance y funciones del Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 1. El Catálogo Nacional de Ofertas de Formación Profesional tendrá el siguiente alcance:
+[parrafo_2] a) Determinar el conjunto de acciones formativas dirigidas tanto a la capacitación formal para el desempeño cualificado de las diversas profesiones y la participación activa en la vida social, cultural y económica, como a la acreditación de las competencias pr
+[parrafo] b) Coordinar las diferentes ofertas de formación.
+[parrafo] c) Fijar la oferta formativa del Sistema de Formación Profesional.
+[parrafo_2] 2. Las ofertas incluidas en el Catálogo Nacional de Ofertas de Formación Profesional tendrán las siguientes finalidades:
+[parrafo_2] a) Cubrir las necesidades de cualificación de las personas en formación y de las ocupadas o desempleadas que necesiten adquirir, ampliar o actualizar competencias profesionales identificadas en el mercado de trabajo, mediante una formación ajustada a los reque
+[parrafo] b) Tener carácter acreditable, modular y acumulable, permitiendo progresar, conforme a itinerarios de formación conducentes a acreditaciones, certificados y titulaciones con reconocimiento estatal y, en su caso, europeo.
+[parrafo] c) Contar con un nivel de referencia en el Marco Español de Cualificaciones para el Aprendizaje Permanente y, en su caso, en el Marco Europeo de Cualificaciones que le corresponda.
+[articulo] Artículo 14. Organización y contenido del Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 1. El Catálogo Nacional de Ofertas de Formación Profesional está formado por el total de ofertas de formación establecidas en el Sistema de Formación Profesional, en cualquiera de sus grados. Cualquier otra oferta no incluida en dicho catálogo no será consider
+[parrafo] 2. Cada oferta formativa contará con una denominación oficial, un currículo básico y llevará aparejada un número de código alfanumérico que lo identificará inequívocamente en relación con su grado, nivel e integración en una oferta de grado mayor.
+[parrafo] 3. Cada oferta de Formación Profesional contará, si procede, con la indicación al nivel de referencia en el Marco Español de Cualificaciones para el Aprendizaje Permanente y, en su caso, en el Marco Europeo de Cualificaciones que le corresponda.
+[parrafo] 4. Cada oferta de Formación Profesional hará referencia, si procede, a su relación con las ofertas de grados superiores en que esté incluida y su vinculación con los grados inferiores de que esté formada.
+[parrafo] 5. Cada oferta formativa hará mención expresa a la duración, que se ajustará a los siguientes supuestos:
+[parrafo_2] a) Para los grados D y E, la duración total será la determinada por la norma que establezca la oferta formativa, sin perjuicio de lo dispuesto en el artículo 7.5 del Real Decreto 659/2023, de 18 de julio.
+[parrafo] b) Para los grados A, B y C incluidos completamente en un grado D, la duración será la determinada por la administración competente, de acuerdo con lo dispuesto en el artículo 7.3 del Real Decreto 659/2023, de 18 de julio.
+[parrafo] c) Para los grados A, B y C que no deriven de un grado D, la duración será la determinada por el Ministerio de Educación, Formación Profesional y Deportes, de acuerdo con lo establecido en el artículo 7.1 del Real Decreto 659/2023, de 18 de julio.
+[parrafo] d) En el supuesto de que una administración competente implantara una acción formativa de grado A, B o C incluida en un grado D del que no tuviera concreción curricular autonómica, la duración de cada grado A, B y C atenderá a la duración que establezca el Min
+[parrafo_2] 6. Los itinerarios integrados a que hace referencia el artículo 22.4 del Real Decreto 659/2023, de 18 de julio, no formarán parte del Catálogo Nacional de Ofertas de Formación Profesional, si bien deberán tener como origen dos ofertas incluidas en dicho catálo
+[parrafo] 7. Los currículos mixtos internacionales a que hace mención el artículo 212 del Real Decreto 659/2023, de 18 de julio, deberán estar incluidos en el Catálogo Nacional de Ofertas de Formación Profesional, tras el acuerdo entre administraciones estatales.
+[capitulo_num] CAPÍTULO IV
+[capitulo_tit] Elementos básicos del currículo
+[articulo] Artículo 15. Elementos básicos del currículo.
+[parrafo] 1. Son elementos básicos del currículo el o los resultados de aprendizaje, los criterios de evaluación y los contenidos, que se considerarán implícitamente incluidos en la expresión de los resultados de aprendizaje y de los criterios de evaluación.
+[parrafo] 2. Las administraciones competentes podrán, en virtud de lo establecido en el artículo 12.4 y 12.5 del Real Decreto 659/2023, de 18 de julio, hacer explícitos esos contenidos e incluirlos, adicionalmente y a título orientativo, en los grados de su competencia,
+[titulo_num] TÍTULO II
+[titulo_tit] Instrumentos de Gestión del Sistema de Formación Profesional
+[capitulo_num] CAPÍTULO I
+[capitulo_tit] Registro Estatal de Formación Profesional
+[articulo] Artículo 16. Naturaleza del Registro Estatal de Formación Profesional.
+[parrafo] 1. El Registro Estatal de Formación Profesional es un registro administrativo electrónico dependiente del Ministerio de Educación, Formación Profesional y Deportes que incluirá todos los títulos, certificados y acreditaciones del sistema de formación profesion
+[parrafo] 2. El Registro Estatal de Formación Profesional estará debidamente interconectado con el Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales y con el Registro Central de Títulos no
+[parrafo] 3. Los datos del registro serán objeto de tratamiento automatizado con sujeción a las medidas de seguridad previstas en la normativa sobre protección de datos de carácter personal.
+[articulo] Artículo 17. Contenido del Registro Estatal de Formación Profesional.
+[parrafo] 1. Los títulos de Técnico Básico, Técnico y Técnico Superior, así como los títulos de Especialista y Máster de Formación Profesional serán incluidos en el Registro Central de Títulos no universitarios regulado por el Real Decreto 1850/2009, de 4 de diciembre, 
+[parrafo] 2. Los certificados profesionales (grados C), certificados de competencia (grados B) y acreditaciones parciales de competencia (grados A) cuya inscripción haya sido debidamente tramitada de acuerdo con lo establecido en el artículo 149 del Real Decreto 659/202
+[parrafo] 3. Las acreditaciones parciales de competencia de carácter autonómico no podrán ser integradas en este registro, hasta tanto no sean incluidas en el Catálogo Nacional de Ofertas de Formación Profesional. Estas acreditaciones parciales de competencia de carácte
+[articulo] Artículo 18. Obligación de inscripción y derecho de acceso.
+[parrafo] 1. Las administraciones con competencias en materia de formación profesional, previamente a la expedición de los certificados y acreditaciones, remitirán al Registro Estatal de Formación Profesional los datos correspondientes a los mismos para su integración e
+[parrafo] 2. Para la inscripción en el Registro Estatal de Formación Profesional, las administraciones competentes deberán incluir, entre otros, los siguientes datos:
+[parrafo_2] a) Nombre y apellidos.
+[parrafo] b) Documento nacional de identidad, número de identidad de extranjero o pasaporte.
+[parrafo] c) Fecha de nacimiento.
+[parrafo] d) Nacionalidad.
+[parrafo] e) Sexo registral.
+[parrafo] f) Denominación, nivel y código de la acción formativa.
+[parrafo] g) Código de registro asignado.
+[parrafo] h) Denominación y código del centro de formación.
+[parrafo] i) Fecha de inicio y finalización de la acción formativa.
+[parrafo] j) Duración, en número de horas.
+[parrafo_2] 3. Le corresponde al Ministerio de Educación, Formación Profesional y Deportes el registro de los títulos, certificados y acreditaciones del sistema de formación profesional realizados en su ámbito de gestión, incluido el exterior, los realizados en la modalid
+[parrafo] 4. En el caso de personas en situación de privación de libertad, corresponderá, en su caso, a las comunidades autónomas que dispongan de competencia en materia penitenciaria, el registro de los títulos, certificados y acreditaciones.
+[parrafo] 5. No se registrarán certificados o acreditaciones de grado inferior a quienes hayan superado en su totalidad cualquier oferta formativa de Formación Profesional de grado B, C, D o E de que formen parte los grados inferiores.
+[parrafo] 6. El Registro Estatal de Formación Profesional facilitará los datos de las personas tituladas a los registros profesionales que se establezcan por los organismos reguladores de cada ámbito profesional, en los términos que la normativa establezca.
+[parrafo] 7. Corresponderá a las administraciones competentes la regulación sobre los procedimientos de emisión de duplicados por deterioro, pérdida o sustracción de loas grados A, B y C. En el caso del ámbito de gestión del Ministerio de Educación, Formación Profesiona
+[parrafo] 8. Para la modificación de los datos correspondientes a los campos a), b), d) y e) del apartado 2, deberá aportarse la documentación justificativa pertinente.
+[articulo] Artículo 19. Informe formativo-profesional.
+[parrafo] 1. La persona interesada tendrá derecho a solicitar y obtener del Registro Estatal de Formación Profesional un informe formativo-profesional que recoja su itinerario y situación formativa profesional debidamente acreditada y actualizada a la fecha de descarga.
+[parrafo] 2. Este informe incluirá el total de estándares de competencias profesionales que figuren en el Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales, así como el conjunto de acredit
+[capitulo_num] CAPÍTULO II
+[capitulo_tit] Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales
+[articulo] Artículo 20. Naturaleza del Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales.
+[parrafo] 1. El Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales es un registro administrativo electrónico dependiente del Ministerio de Educación, Formación Profesional y Deportes que in
+[parrafo] 2. Los datos del registro serán objeto de tratamiento automatizado con sujeción a las medidas de seguridad previstas en la normativa sobre protección de datos de carácter personal.
+[parrafo] 3. El Registro Estatal de Acreditaciones de Competencias Profesionales Adquiridas por Experiencia Laboral o Vías No Formales e Informales estará debidamente interconectado con el Registro Estatal de Formación Profesional.
+[articulo] Artículo 21. Obligación de inscripción y derecho de acceso.
+[parrafo] 1. Las administraciones con competencias en materia de acreditación de competencias profesionales adquiridas por experiencia laboral o vías no formales e informales deberán comunicar o incorporar, según proceda, al registro estatal para su constancia en él cua
+[parrafo] 2. Para la inscripción en el registro, las administraciones competentes deberán incluir, entre otros, los siguientes datos:
+[parrafo_2] a) Nombre y apellido(s) de la persona interesada.
+[parrafo] b) Documento nacional de identidad, número de identidad de extranjero o pasaporte.
+[parrafo] c) Fecha de nacimiento.
+[parrafo] d) Nacionalidad.
+[parrafo] e) Sexo registral.
+[parrafo] f) Comunidad autónoma de residencia.
+[parrafo] g) Provincia de residencia.
+[parrafo] h) Comunidad autónoma de acreditación y fecha en que tuvo lugar.
+[parrafo] i) Código y denominación del estándar o estándares acreditados.
+[parrafo_2] 3. En el caso de las personas que hayan acreditado estándares de competencias profesionales a través del acceso excepcional para colectivos a que se refiere el artículo 177.2.a) del Real Decreto 659/2023, de 18 de julio, el campo b) del apartado anterior podrá
+[parrafo] 4. La ciudadanía tendrá derecho a solicitar y obtener del Registro un informe individual sobre los estándares de competencia acreditados mediante este procedimiento que obren en dicho registro, actualizado a la fecha de descarga. Dicho informe podrá obtenerse 
+[capitulo_num] CAPÍTULO III
+[capitulo_tit] Registro General de Centros de Formación Profesional
+[articulo] Artículo 22. Naturaleza del Registro General de Centros de Formación Profesional.
+[parrafo] 1. El Registro General de Centros de Formación Profesional es un registro administrativo electrónico dependiente del Ministerio de Educación, Formación Profesional y Deportes, en los términos recogidos en los artículos 19, 20 y 21 de la Ley Orgánica 3/2022, de
+[parrafo] 2. En el Registro General de Centros de Formación Profesional deben figurar todos los centros que tienen la consideración de Centros del Sistema de Formación Profesional, de acuerdo con lo establecido en el artículo 197 del Real Decreto 659/2023, de 18 de juli
+[parrafo] 3. El Registro General de Centros de Formación Profesional se construye a partir de los datos de los centros que imparten ofertas del sistema de formación profesional incluidos en los registros autonómicos dependientes de las administraciones competentes, cuan
+[parrafo] 4. Todo centro deberá figurar en el Registro General de Centros de Formación Profesional para poder realizar ofertas conducentes a la obtención de acreditaciones, certificados o títulos oficiales del Sistema de Formación Profesional.
+[parrafo] 5. El Registro General de Centros de Formación Profesional estará debidamente interconectado con el Registro Estatal de Centros Docentes no universitarios para la incorporación de los centros autorizados para impartir ofertas de Grados D y E del Sistema de For
+[parrafo] 6. Los datos del Registro General de Centros de Formación Profesional serán objeto de tratamiento automatizado con sujeción a las medidas de seguridad previstas en la normativa sobre protección de datos de carácter personal.
+[articulo] Artículo 23. Contenido del Registro General de Centros de Formación Profesional.
+[parrafo] El Registro General de Centros de Formación Profesional contendrá, entre otra, la siguiente información:
+[parrafo_2] a) Nombre del centro.
+[parrafo] b) Código asignado por la administración autonómica al centro.
+[parrafo] c) Titularidad del centro, especificando si es de titularidad privada, privada concertada o pública, así como la condición de centro asociado de formación profesional para impartir Grados A, B y C, en su caso.
+[parrafo] d) Tipología de centro.
+[parrafo] e) Número de identificación fiscal del centro.
+[parrafo] f) Razón social.
+[parrafo] g) Domicilio postal de la entidad.
+[parrafo] h) Representante legal de la entidad.
+[parrafo] i) Datos identificativos de la representación legal del centro.
+[parrafo] j) Comunidad autónoma, provincia y localidad en la que está ubicado el centro.
+[parrafo] k) Dirección del centro y código postal.
+[parrafo] l) Datos de contacto del centro: teléfono, dirección de correo electrónico y página web.
+[parrafo] m) Fecha de alta y, en su caso, fecha de modificación y fecha de baja.
+[parrafo] n) Ofertas del Sistema de Formación Profesional autorizadas, sobre las que se debe especificar la familia profesional, el grado de formación profesional y código, así como la modalidad de impartición (presencial, virtual y semipresencial) que corresponda en ca
+[articulo] Artículo 24. Obligación de inscripción y derecho de acceso.
+[parrafo] 1. Las administraciones competentes deberán trasladar sobre cada centro autorizado para impartir ofertas del Sistema de Formación Profesional en su ámbito territorial los datos recogidos en el artículo anterior, así como las modificaciones que se produzcan en 
+[parrafo] 2. Corresponde al Ministerio de Educación, Formación Profesional y Deportes la inscripción en el Registro General de Centros de Formación Profesional de los centros que impartan ofertas del Sistema de Formación Profesional dependientes de otros departamentos d
+[parrafo] 3. No podrán figurar en el Registro General de Centros de Formación Profesional aquellos centros que se vean afectados por las circunstancias limitantes recogidas en el artículo 198.2 del Real Decreto 659/2023, de 18 de julio.
+[parrafo] 4. El Registro General de Centros de Formación Profesional mantendrá una versión pública que permitirá la consulta a la ciudadanía.
+[parrafo] 5. Los centros inscritos en el Registro General de Centros de Formación Profesional podrán solicitar la rectificación de los datos recogidos, bien a través de los registros autonómicos, o bien directamente, en los términos establecidos en la Ley Orgánica 3/201
+[articulo] Disposición adicional primera. Unidades de competencia.
+[parrafo] Las unidades de competencia incluidas en el Catálogo Nacional de Cualificaciones Profesionales establecidas al amparo del Real Decreto 1128/2003, de 5 de septiembre, por el que se regula el Catálogo Nacional de Cualificaciones Profesionales, quedan automáticam
+[articulo] Disposición adicional segunda. Registro de unidades de competencia acreditadas.
+[parrafo] Los datos de acreditaciones incluidos en el registro al que hacía mención el artículo 18 del Real Decreto 1224/2009, de 17 de julio, de reconocimiento de las competencias profesionales adquiridas por experiencia laboral, serán automáticamente transferidos, con
+[articulo] Disposición adicional tercera. Catálogo Modular de Formación Profesional.
+[parrafo] 1. Cualquier módulo profesional que cumpla con los requisitos establecidos en el artículo 11 de este real decreto y que esté incluido en cualesquiera de las ofertas de grados D y E de Formación Profesional amparadas en la Ley Orgánica 2/2006, de 3 de mayo, y e
+[parrafo] 2. Cualquier módulo profesional (antes «módulo formativo») incluido en cualesquiera de las ofertas de grados C de Formación Profesional a que se refiere la disposición transitoria primera del Real Decreto 659/2023, de 18 de julio, se considerará incorporado al
+[articulo] Disposición adicional cuarta. Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 1. Cualquier oferta de grados C, D y E de Formación Profesional establecida con anterioridad al presente real decreto queda automáticamente incluida en el Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 2. Cualquier módulo profesional (antes «módulo formativo») a que se refiere el apartado 2 de la disposición adicional tercera se considerará una oferta formativa de grado B y quedará integrada en el Catálogo Nacional de Ofertas de Formación Profesional.
+[parrafo] 3. Cualquier bloque formativo (antes «unidad formativa») en que pudiera estar dividido un módulo profesional (antes «módulo formativo») a los que se refiere el apartado 2 de la disposición adicional tercera se considerará una oferta formativa de grado A y qued
+[articulo] Disposición adicional quinta. Registro de Certificados de Profesionalidad al amparo del Real Decreto 34/2008, de 18 de enero, por el que se regulan los certificados de profesionalidad.
+[parrafo] 1. Los datos incluidos en el registro al que hacía mención el Real Decreto 34/2008, de 18 de enero, por el que se regulan los certificados de profesionalidad, serán automáticamente transferidos, como grados C, al Registro Estatal de Formación Profesional con l
+[parrafo] 2. Las «acreditaciones parciales acumulables» a que hacía mención el artículo 17 del Real Decreto 34/2008, de 18 de enero, que estuvieran inscritas en el Registro de Certificados de Profesionalidad quedarán automáticamente asimiladas a grados B (certificados d
+[parrafo] 3. Las personas que hubieran cursado bloques formativos (antes «unidades formativas») que formaran parte de un módulo profesional (antes «módulo formativo») a que se refiere el apartado 3 de la disposición adicional cuarta podrán solicitar su registro, en los 
+[parrafo] 4. La relación entre las ofertas formativas establecidas al amparo del Real Decreto 34/2008, de 18 de enero, y sus equivalentes al amparo del Real Decreto 659/2023, de 18 de julio, quedan recogidas en el anexo IV.
+[articulo] Disposición adicional sexta. Protección de datos de carácter personal.
+[parrafo] 1. Los tratamientos de datos personales regulados en el presente real decreto se llevarán a cabo conforme a lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físic
+[parrafo] Los derechos de acceso, rectificación y supresión se ejercitarán conforme a la normativa referida en el párrafo anterior.
+[parrafo] 2. Los tratamientos de datos que se contemplan en esta norma se establecen al amparo de la Ley Orgánica 3/2022, de 31 de marzo.
+[parrafo] 3. El tratamiento de los datos personales relativos al Registro Estatal de Acreditaciones de Competencias Profesionales adquiridas por experiencia laboral o vías no formales e informales al que se refiere el capítulo I del título II, ya está contemplado en la 
+[parrafo] 4. El tratamiento de los datos personales relativos al Registro Estatal de Formación Profesional al que se refiere el capítulo II del título II tendrá por finalidad la recopilación de datos de las acreditaciones, certificados y títulos del sistema de Formación
+[parrafo] La base jurídica del tratamiento es el cumplimiento de una misión realizada en interés público o en el ejercicio de poderes públicos conferidos al responsable del tratamiento (artículo 6.1.e) del Reglamento UE 2016/679).
+[parrafo] Es responsable del tratamiento la Secretaría General de Formación Profesional del Ministerio de Educación, Formación Profesional y Deportes.
+[parrafo] Minimización de datos: los datos recogidos se limitarán a los datos identificativos necesarios para la correcta cumplimentación de los anexos XII, XIII y XIV del Real Decreto 659/2023, de 18 de julio.
+[parrafo] Fuentes y exactitud de los datos: los datos personales serán recabados de otras administraciones competentes en sus ámbitos territoriales, que los recabarán a su vez de los centros.
+[parrafo] En el caso del ámbito territorial competencia del Ministerio de Educación, Formación Profesional y Deportes, serán las subdirecciones competentes las que recopilen los datos de las acciones formativas, garantizando la exactitud de los mismos en virtud de la no
+[parrafo] Conservación y seguridad de los datos: los datos se conservarán durante el tiempo necesario para cumplir con la finalidad para la que se recabaron y para determinar las posibles responsabilidades.
+[parrafo] El responsable del tratamiento garantizará la aplicación de las medidas de seguridad correspondientes en cumplimiento del Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad.
+[parrafo] 5. El tratamiento de los datos personales relativos al Registro General de Centros de Formación Profesional al que se refiere el capítulo III del título II tendrá por finalidad la recopilación de datos de los centros que tienen la consideración de Centros del 
+[parrafo] La base jurídica del tratamiento es el cumplimiento de una misión realizada en interés público o en el ejercicio de poderes públicos conferidos al responsable del tratamiento [artículo 6.1.e) del Reglamento UE 2016/679].
+[parrafo] Es responsable del tratamiento la Secretaría General de Formación Profesional del Ministerio de Educación, Formación Profesional y Deportes.
+[parrafo] Minimización de datos: los datos recogidos se limitarán a los mínimos datos identificativos del representante legal de la entidad.
+[parrafo] Fuentes y exactitud de los datos: los datos personales serán recabados de otras administraciones competentes en sus ámbitos territoriales, que los recabarán a su vez de los centros.
+[parrafo] En el caso del ámbito territorial competencia del Ministerio de Educación, Formación Profesional y Deportes, será éste el que recopile los datos directamente de los centros, garantizando la exactitud de los mismos en virtud de la normativa que resulte de aplic
+[parrafo] Conservación y seguridad de los datos: los datos se conservarán durante el tiempo necesario para cumplir con la finalidad para la que se recabaron y para determinar las posibles responsabilidades.
+[parrafo] El responsable del tratamiento garantizará la aplicación de las medidas de seguridad correspondientes en cumplimiento del Real Decreto 311/2022, de 3 de mayo.
+[articulo] Disposición derogatoria única. Derogación normativa.
+[parrafo] 1. Queda derogado el Real Decreto 1128/2003, de 5 de septiembre. Las normas establecidas al amparo de dicho real decreto mantendrán en todo su vigencia, salvo en aquellos aspectos que sean incompatibles con la regulación proyectada en este real decreto o la Le
+[parrafo] 2. Queda derogado el Real Decreto 817/2014, de 26 de septiembre, por el que se establecen los aspectos puntuales de las cualificaciones profesionales para cuya modificación, procedimiento de aprobación y efectos es de aplicación el artículo 7.3 de la Ley Orgán
+[parrafo] 3. Queda derogada la Orden PCI/18/2020, de 10 de enero, por la que se establece el Reglamento del Observatorio Profesional del Instituto Nacional de las Cualificaciones y se determinan las condiciones para el registro y reconocimiento de las entidades colabora
+[articulo] Disposición final primera. Modificación del Real Decreto 375/1999, de 5 de marzo, por el que se crea el Instituto Nacional de las Cualificaciones.
+[parrafo] Se modifica el Real Decreto 375/1999, de 5 de marzo, por el que se crea el Instituto Nacional de las Cualificaciones en los siguientes términos:
+[parrafo_2] Uno. El artículo 1 queda redactado en los siguientes términos:
+[articulo|BQ] «Artículo 1. Creación y fines.
+[parrafo|BQ] 1. Se crea el Instituto Nacional de las Cualificaciones, adscrito orgánicamente al Ministerio de Educación, Formación Profesional y Deportes, a través de la Secretaría General de Formación Profesional, y con dependencia funcional del Consejo General de Formaci
+[parrafo|BQ] 2. El Instituto Nacional de las Cualificaciones actuará como instrumento técnico, dotado de capacidad e independencia de criterios, para apoyar al Consejo General de Formación Profesional en la realización de los siguientes objetivos:
+[parrafo_2|BQ] a) Observación de los estándares de competencias profesionales y su evolución.
+[parrafo|BQ] b) Determinación de los estándares de competencias profesionales.
+[parrafo|BQ] c) Acreditación de los estándares de competencias profesionales.
+[parrafo|BQ] d) Desarrollo de la integración de los estándares de competencias profesionales.»
+[parrafo_2] Dos. El artículo 2 queda redactado en los siguientes términos:
+[articulo|BQ] «Artículo 2. Funciones.
+[parrafo|BQ] Serán funciones del Instituto Nacional de las Cualificaciones:
+[parrafo_2|BQ] a) Gestionar el Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo|BQ] b) Establecer criterios para definir los requisitos y características que deben reunir los estándares de competencias profesionales para ser incorporadas al Catálogo Nacional de Estándares de Competencias Profesionales.
+[parrafo|BQ] c) Establecer una metodología de base para identificar los estándares de competencias profesionales y definir el modelo profesional que deben adoptar para ser incorporados al Catálogo Nacional de Estándares de Competencias Profesionales o actualizados una vez 
+[parrafo|BQ] d) Proponer mejoras en el sistema de acreditación y reconocimiento profesional.
+[parrafo|BQ] e) Establecer el procedimiento que permita corresponsabilizar a las Agencias o Institutos de Cualificaciones que puedan tener las Comunidades Autónomas, así como a los agentes sociales, tanto en la definición del Catálogo Nacional de Estándares de Competencias
+[parrafo|BQ] f) Establecer criterios para regular los métodos básicos que deben observarse en la evaluación de la competencia y en el procedimiento para la concesión de acreditaciones por las autoridades competentes.
+[parrafo|BQ] g) Desarrollar, en su condición de instrumento básico al servicio del Consejo General de Formación Profesional, actividades esencialmente técnicas de la formación profesional referidas tanto al ámbito nacional como al comunitario tales como: estudios, informes
+[parrafo|BQ] h) Elaborar los instrumentos de apoyo necesarios para el desarrollo de los procedimientos de acreditación de competencias profesionales adquiridas por experiencia laboral y vías no formales e informales de formación.
+[parrafo|BQ] i) Proporcionar información sobre la evolución de la demanda y oferta de las profesiones, ocupaciones y perfiles en el mercado de trabajo, teniendo en cuenta también, entre otros, los sistemas de clasificación profesional surgidos de la negociación colectiva.
+[parrafo|BQ] j) Realizar y encomendar cuantos informes y estudios sean precisos conforme a las dotaciones presupuestarias que estén previstas.»
+[parrafo_2] Tres. Se suprime el artículo 3.
+[parrafo] Cuatro. El artículo 4 queda redactado en los siguientes términos:
+[articulo|BQ] «Artículo 4. Dirección.
+[parrafo|BQ] 1. Al frente del Instituto habrá un Director a quien se encomendará la coordinación y el impulso de los trabajos y actividades a cargo de este Instituto.
+[parrafo|BQ] De él dependerán las unidades o departamentos que se creen para atender las distintas funciones.
+[parrafo|BQ] 2. Son competencias del Director:
+[parrafo_2|BQ] a) Elaborar y presentar a la Comisión Permanente del Consejo General de la Formación Profesional las propuestas de los planes de actividades y, en general, de los cometidos a los que se refiere el artículo anterior.
+[parrafo|BQ] b) Desarrollar los planes de actividades aprobados por las comisiones del Consejo General de Formación Profesional.
+[parrafo|BQ] c) Prestar ante las comisiones o el Pleno del Consejo General de Formación Profesional cuantos informes le sean requeridos.
+[parrafo|BQ] d) Actuar en nombre del Instituto ante las instancias y organismos relacionados con las funciones del mismo.
+[parrafo|BQ] e) Cuantas otras funciones le sean expresamente encomendadas.
+[parrafo_2|BQ] 3. El Director del Instituto será convocado a las reuniones de la Comisión Permanente del Consejo y, cuando proceda, de la Comisión Estatal Estratégica y del Pleno, en lo concerniente al Instituto Nacional de las Cualificaciones.»
+[articulo] Disposición final segunda. Títulos competenciales.
+[parrafo] El presente real decreto se dicta en virtud de las competencias exclusivas que se atribuyen al Estado en el artículo 149.1.1.ª, 7.ª y 30.ª de la Constitución Española, que se refieren respectivamente a la competencia para la regulación de las condiciones básic
+[articulo] Disposición final tercera. Habilitación para el desarrollo normativo.
+[parrafo] Se habilita a la persona titular del Ministerio de Educación, Formación Profesional y Deportes para dictar las normas necesarias para el desarrollo de lo dispuesto en este real decreto, en el ámbito de sus competencias.
+[articulo] Disposición final cuarta. Entrada en vigor.
+[parrafo] El presente real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».
+[parrafo_2] Dado en Madrid, el 4 de febrero de 2025.
+[firma_rey] FELIPE R.
+[firma_ministro] El Ministro de la Presidencia, Justicia y Relaciones con las Cortes,
+[firma_ministro] FÉLIX BOLAÑOS GARCÍA
+[anexo_num] ANEXO I
+[anexo_tit] Descriptores de niveles de competencia profesional
+[cuerpo_tabla_izq|T] Despliega competencias predecibles y rutinarias en un conjunto reducido de actividades de trabajo, relativamente simples.
+[cuerpo_tabla_izq|T] Aplica técnicas contextualizadas, completamente definidas y vinculantes en procesos normalizados.
+[cuerpo_tabla_izq|T] Interviene en actividades colectivas, repetitivas y de comprobación inmediata, según pautas proporcionadas por un nivel superior o por un protocolo.
+[cuerpo_tabla_izq|T] Requiere supervisión directa de la ejecución de su trabajo en un contexto estructurado.
+[cuerpo_tabla_izq|T] Realiza trabajos formalizados y predefinidos sobre medios técnicos programados por un nivel superior.
+[cuerpo_tabla_izq|T] Cuenta con un margen muy estrecho de alternativas, limitadas estas a la elección de algunas variables menores.
+[cuerpo_tabla_izq|T] Despliega competencias técnicas especializadas de cierta complejidad, no rutinarias.
+[cuerpo_tabla_izq|T] Aplica capacidades cognitivas y prácticas para utilizar información útil en el proceso en el que está involucrado, manejando instrumentos y técnicas propias.
+[cuerpo_tabla_izq|T] Gestiona con cierto grado de creatividad actividades con diferentes opciones y pocas variables de control de tipo técnico.
+[cuerpo_tabla_izq|T] Requiere supervisión en cuanto a criterios de ejecución y resultados en el trabajo, pero cuenta con un cierto grado de autonomía en la ejecución de los procesos. Esta autogestión es conforme a consignas definidas para el puesto de trabajo generalmente previsib
+[cuerpo_tabla_izq|T] En ciertos casos, supervisa el trabajo rutinario de otras personas, asumiendo ciertas responsabilidades por lo que respecta a la evaluación y la mejora de las actividades laborales.
+[cuerpo_tabla_izq|T] Despliega competencias que permiten la intervención de diferentes técnicas o subfunciones en varios contextos, muchas de las cuales son complejas y no rutinarias.
+[cuerpo_tabla_izq|T] Aplica capacidades cognitivas para efectuar actividades y resolver problemas, seleccionando y aplicando métodos, herramientas, materiales e información.
+[cuerpo_tabla_izq|T] Gestiona procesos pendientes de definición total y formalización, utilizando técnicas organizativas, que demandan un mayor desarrollo o adaptación, y aplica las capacidades de interpretación y evaluación con el fin de maximizar los recursos técnicos y humanos.
+[cuerpo_tabla_izq|T] Requiere supervisión en cuanto a criterios de ejecución y resultados, pero puede también supervisar escalas inferiores.
+[cuerpo_tabla_izq|T] Controla trabajos de carácter técnico y especializado en los que se producen cambios imprevisibles.
+[cuerpo_tabla_izq|T] Mantiene relaciones individuales, internas o externas, que requieren ciertas habilidades técnicas y de comunicación en el desempeño de actividades de trabajo, estudio o resolución de conflictos.
+[cuerpo_tabla_izq|T] Participa en el diseño o revisión de procesos o protocolos establecidos bajo dirección en cuanto a ideas, criterios de ejecución y revisión de resultados.
+[anexo_num] ANEXO II
+[anexo_tit] Relación entre niveles de ECP, MECU y MECES
+[parrafo_2] ECP: Estándares de Competencias Profesionales.
+[parrafo] MECU: Marco Español de Cualificaciones para el Aprendizaje Permanente.
+[parrafo] MECES: Marco Español de Cualificaciones para la Educación Superior.
+[anexo_num] ANEXO III
+[anexo_tit] Familias Profesionales
+[parrafo_2] 1. Actividades Físicas y Deportivas (AFD).
+[parrafo] 2. Actividades y Competencias Transversales (ACT).
+[parrafo] 3. Administración y Gestión (ADG).
+[parrafo] 4. Agraria (AGA).
+[parrafo] 5. Artes Gráficas (ARG).
+[parrafo] 6. Artes y Artesanías (ART).
+[parrafo] 7. Comercio y Marketing (COM).
+[parrafo] 8. Edificación y Obra Civil (EOC).
+[parrafo] 9. Electricidad y Electrónica (ELE).
+[parrafo] 10. Energía y Agua (ENA).
+[parrafo] 11. Fabricación Mecánica (FME).
+[parrafo] 12. Hostelería y Turismo (HOT).
+[parrafo] 13. Imagen Personal (IMP).
+[parrafo] 14. Imagen y Sonido (IMS).
+[parrafo] 15. Industrias Alimentarias (INA).
+[parrafo] 16. Industrias Extractivas (IEX).
+[parrafo] 17. Informática y Comunicaciones (IFC).
+[parrafo] 18. Instalación y Mantenimiento (IMA).
+[parrafo] 19. Inteligencia Artificial y Data (IAD).
+[parrafo] 20. Madera, Mueble y Corcho (MAM).
+[parrafo] 21. Marítimo-Pesquera (MAP).
+[parrafo] 22. Química (QUI).
+[parrafo] 23. Sanidad (SAN).
+[parrafo] 24. Seguridad y Medio Ambiente (SEA).
+[parrafo] 25. Servicios Socioculturales y a la Comunidad (SSC).
+[parrafo] 26. Textil, Confección y Piel (TCP).
+[parrafo] 27. Transporte y Mantenimiento de Vehículos (TMV).
+[parrafo] 28. Vidrio y Cerámica (VIC).
+[anexo_num] ANEXO IV
+[anexo_tit] Relación entre ofertas formativas
