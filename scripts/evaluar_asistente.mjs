@@ -9,6 +9,7 @@
 //                                                      (prueba los cambios antes de publicarlos); si no, usa el
 //                                                      asistente publicado (site/config.js).
 //   --solo id1,id2   --limite N   --salida evaluacion/resultados
+//   --modelo @cf/...  prueba otro modelo de Workers AI (solo con la API, sin modelo de reserva)
 //
 // Gasta cupo diario gratuito de Workers AI (unas decenas de neuronas por pregunta): lanzarla a mano, no en cada cambio.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -20,7 +21,9 @@ const conIA = args.includes('--ia');
 const solo = opt('--solo')?.split(',').filter(Boolean);
 const limite = +opt('--limite') || Infinity;
 const salida = opt('--salida') || 'evaluacion/resultados';
+const modelo = opt('--modelo');
 
+const hace3 = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10);
 const N = s => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const { casos: todos } = JSON.parse(readFileSync(new URL('../evaluacion/casos.json', import.meta.url), 'utf8'));
 const casos = todos.filter(c => !solo || solo.includes(c.id)).slice(0, limite);
@@ -36,7 +39,7 @@ if (conIA) {
     const toml = readFileSync(new URL('../worker/wrangler.toml', import.meta.url), 'utf8');
     const v = k => toml.match(new RegExp(`^${k}\\s*=\\s*"([^"]+)"`, 'm'))?.[1];
     const env = {
-      ORIGEN: v('ORIGEN'), MODELO: v('MODELO'), MODELO_RESERVA: v('MODELO_RESERVA'),
+      ORIGEN: v('ORIGEN'), MODELO: modelo || v('MODELO'), MODELO_RESERVA: modelo ? null : v('MODELO_RESERVA'),
       AI: { run: async (modelo, entrada) => {
         const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${modelo}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(entrada) });
         const j = await r.json().catch(() => ({}));
@@ -80,9 +83,11 @@ function revisaRespuesta(c, fr, respIA) {
   const citados = [...new Set(citas)].map(n => fr[n - 1]).filter(Boolean);
   const numNorma = s => (String(s).match(/\d+\/\d{4}/) || [String(s).match(/\d{1,2} de [a-z]+ de \d{4}/i)?.[0]])[0];
   for (const f of citados) {
-    for (const m of String(f.estado || '').matchAll(/(?:MODIFICADO por|redacción dada por|CAMBIO PREVISTO: desde \S+ regirá una nueva redacción dada por|NORMA DEROGADA por) ([^.;:(]+)/g)) {
-      const id = numNorma(m[1]);
-      if (id && !t.includes(N(id))) fallos.push(`cita ${f.norma} · ${f.ref.slice(0, 40)} sin nombrar la norma que lo cambia (${m[1].trim()})`);
+    for (const m of String(f.estado || '').matchAll(/(MODIFICADO por|redacción dada por|CAMBIO PREVISTO: desde \S+ regirá una nueva redacción dada por|NORMA DEROGADA por) ([^.;:(]+)(?:\(en vigor desde (\d{4}-\d{2}-\d{2})\))?/g)) {
+      // Como la web: una redacción consolidada de hace más de tres años (LOE en la redacción de la LOMLOE) no exige aviso.
+      if (m[1] === 'redacción dada por' && (!m[3] || m[3] < hace3)) continue;
+      const id = numNorma(m[2]);
+      if (id && !t.includes(N(id))) fallos.push(`cita ${f.norma} · ${f.ref.slice(0, 40)} sin nombrar la norma que lo cambia (${m[2].trim()})`);
     }
     if (f.vigente === false && !f.derogada && !/tramitacion|no esta en vigor|no vigente|proyecto/.test(t)) fallos.push(`cita una norma en tramitación (${f.norma}) sin advertirlo`);
   }

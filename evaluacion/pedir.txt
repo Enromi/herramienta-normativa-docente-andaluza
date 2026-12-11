@@ -1,3 +1,3 @@
-solo=
+solo=promocion-eso,promocion-bach,repetir,criterios-admision,fallecimiento,diversificacion,ratio-eso,tutoria-funciones,inicio-curso,horas-lectivas
 limite=60
-ronda=2
+ronda=3

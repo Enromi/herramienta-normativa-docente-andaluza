@@ -14,6 +14,10 @@ on:
         description: "Número máximo de preguntas"
         required: false
         default: "60"
+      modelo:
+        description: "Otro modelo de Workers AI para comparar (vacío = el configurado)"
+        required: false
+        default: ""
   push:
     branches: ["claude/**"]
     paths: ["evaluacion/pedir.txt"]
@@ -35,12 +39,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SOLO: ${{ github.event.inputs.solo }}
           LIMITE: ${{ github.event.inputs.limite }}
+          MODELO: ${{ github.event.inputs.modelo }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             SOLO=$(grep -oP '^solo=\K.*' evaluacion/pedir.txt || true)
             LIMITE=$(grep -oP '^limite=\K.*' evaluacion/pedir.txt || true)
+            MODELO=$(grep -oP '^modelo=\K.*' evaluacion/pedir.txt || true)
           fi
-          node scripts/evaluar_asistente.mjs --ia ${SOLO:+--solo "$SOLO"} --limite "${LIMITE:-60}"
+          node scripts/evaluar_asistente.mjs --ia ${SOLO:+--solo "$SOLO"} ${MODELO:+--modelo "$MODELO"} --limite "${LIMITE:-60}"
       - name: Guardar el informe en la rama
         if: always() && github.event_name == 'push'
         run: |
