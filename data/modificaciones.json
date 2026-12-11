@@ -406,7 +406,8 @@
    "por_id": "o-simplificacion-2026",
    "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
    "enlace": "https://www.juntadeandalucia.es/eboja/2026/168/c03/BOJA26-216803-00064-11426-01_00342656.pdf",
-   "debe_contener": "Orden de 31 de agosto de 2026"
+   "debe_contener": "Orden de 31 de agosto de 2026",
+   "desde": "2026-09-01"
   },
   {
    "norma": "o-eso",
@@ -430,7 +431,8 @@
    "por_id": "o-simplificacion-2026",
    "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
    "enlace": "https://www.juntadeandalucia.es/eboja/2026/168/c03/BOJA26-216803-00064-11426-01_00342656.pdf",
-   "debe_contener": "Orden de 31 de agosto de 2026"
+   "debe_contener": "Orden de 31 de agosto de 2026",
+   "desde": "2026-09-01"
   },
   {
    "norma": "o-bach",
@@ -452,31 +454,49 @@
    "por_id": "o-simplificacion-2026",
    "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
    "enlace": "https://www.juntadeandalucia.es/eboja/2026/168/c03/BOJA26-216803-00064-11426-01_00342656.pdf",
-   "debe_contener": "Orden de 31 de agosto de 2026"
+   "debe_contener": "Orden de 31 de agosto de 2026",
+   "desde": "2026-09-01"
   },
   {
    "norma": "o-convivencia",
    "tipo": "modifica",
-   "arts": [],
-   "detalle": "Modifica aspectos relativos a los protocolos de actuación (según la exposición de motivos y los resúmenes sindicales; comprobar los artículos afectados en el texto de la orden).",
-   "verificado": false,
+   "arts": [
+    "Anexo I",
+    "Anexo III",
+    "Anexo IV"
+   ],
+   "detalle": "Protocolos: acoso escolar (anexo I, paso 2: actuaciones inmediatas y registro en Séneca), violencia de género (anexo III, paso 2) y agresión al profesorado o al personal no docente (anexo IV, paso 3).",
+   "verificado": true,
    "por": "Orden de 31 de agosto de 2026",
    "por_id": "o-simplificacion-2026",
    "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
    "enlace": "https://www.juntadeandalucia.es/eboja/2026/168/c03/BOJA26-216803-00064-11426-01_00342656.pdf",
-   "debe_contener": "Orden de 31 de agosto de 2026"
+   "debe_contener": "Orden de 31 de agosto de 2026",
+   "desde": "2026-09-01",
+   "tramo": [
+    "Artículo 27. Modificación de la Orden de 20 de junio de 2011",
+    "Artículo 28. Modificación"
+   ]
   },
   {
    "norma": "o-admision",
    "tipo": "modifica",
-   "arts": [],
-   "detalle": "Modifica el procedimiento de admisión del alumnado en segundo ciclo de infantil, primaria, educación especial, ESO y Bachillerato (comprobar los artículos afectados en el texto de la orden).",
-   "verificado": false,
+   "arts": [
+    "Artículo 26",
+    "Artículo 27"
+   ],
+   "detalle": "Solicitudes fuera de plazo y duplicadas (26) y matriculación: plazo de ESO y Bachillerato del 1 al 10 de julio, matrícula provisional del alumnado pendiente de pruebas extraordinarias (27.3) y certificación de matrículas (nuevo 27.7).",
+   "verificado": true,
    "por": "Orden de 31 de agosto de 2026",
    "por_id": "o-simplificacion-2026",
    "diario": "BOJA núm. 168 (complementario 3), de 31/08/2026",
    "enlace": "https://www.juntadeandalucia.es/eboja/2026/168/c03/BOJA26-216803-00064-11426-01_00342656.pdf",
-   "debe_contener": "Orden de 31 de agosto de 2026"
+   "debe_contener": "Orden de 31 de agosto de 2026",
+   "desde": "2026-09-01",
+   "tramo": [
+    "Artículo 22. Modificación de la Orden de 20 de febrero de 2020",
+    "Artículo 23. Modificación"
+   ]
   },
   {
    "norma": "d152-2020",
@@ -490,7 +510,8 @@
    "diario": "BOJA núm. 118, de 22/06/2026",
    "enlace": "https://www.juntadeandalucia.es/boja/2026/118/BOJA26-118-00021-8304-01_00339538.pdf",
    "debe_contener": "Decreto 103/2026",
-   "verificado": true
+   "verificado": true,
+   "desde": "2026-06-23"
   }
  ]
 }

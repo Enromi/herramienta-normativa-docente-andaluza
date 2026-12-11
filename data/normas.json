@@ -1379,7 +1379,7 @@
   "estado": "vigente",
   "verificado": true,
   "enlace": "https://www.juntadeandalucia.es/boja/2026/168/c03/2",
-  "resumen": "Desarrolla el Decreto 483/2026 (simplificación administrativa). Modifica la Orden de 20 de agosto de 2010 de funcionamiento de los IES (autoevaluación, horarios, horario del profesorado, funciones de catedráticos), las órdenes de currículo de ESO y Bachillerato de 30 de mayo de 2023 (programaciones, evaluación, convalidaciones de música y danza) y otras órdenes sobre convivencia (protocolos, Escuela: Espacio de Paz, ATAL), admisión, formación del profesorado, función directiva, libros de texto y plurilingüismo. Sustituye al borrador de 31/07/2026 que se seguía antes.",
+  "resumen": "Desarrolla el Decreto 483/2026 (simplificación administrativa). Modifica la Orden de 20 de agosto de 2010 de funcionamiento de los IES (autoevaluación, horarios, horario del profesorado, funciones de catedráticos), las órdenes de currículo de ESO y Bachillerato de 30 de mayo de 2023 (programaciones, evaluación, convalidaciones de música y danza) y otras órdenes sobre convivencia (protocolos, Escuela: Espacio de Paz, ATAL), admisión, formación del profesorado, función directiva, libros de texto y plurilingüismo. En vigor desde el 01/09/2026; las medidas que dependen de Séneca se implantan de forma gradual en dos años.",
   "puntos": [
    {
     "art": "Artículo 6",
@@ -1403,6 +1403,20 @@
     "temas": [
      "evaluacion",
      "centros"
+    ]
+   },
+   {
+    "art": "Artículo 22",
+    "texto": "Modifica la Orden de 20 de febrero de 2020 de admisión: solicitudes fuera de plazo o duplicadas (art. 26) y matriculación en ESO y Bachillerato del 1 al 10 de julio, con matrícula provisional del alumnado pendiente de las pruebas extraordinarias (art. 27).",
+    "temas": [
+     "admision"
+    ]
+   },
+   {
+    "art": "Artículo 27",
+    "texto": "Modifica los protocolos de la Orden de 20 de junio de 2011 de convivencia: acoso escolar (paso 2), violencia de género (paso 2) y agresión al profesorado o al personal no docente (paso 3), con registro de las actuaciones en Séneca.",
+    "temas": [
+     "convivencia"
     ]
    }
   ],

@@ -1,1 +1,1 @@
-node scripts/fetch_textos.mjs o-simplificacion-2026 d103-2026 && cp data/textos/o-simplificacion-2026.json data/textos/d103-2026.json sondeo/ # 1796951774
+npm run textos > sondeo/textos.log 2>\&1; tail -3 sondeo/textos.log; npm run build # 1796951898
