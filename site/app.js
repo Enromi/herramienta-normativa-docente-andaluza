@@ -250,7 +250,7 @@ function buscaArticulos(ts, q = ULTQ) {
     const fEt = et ? (n.etapas.includes(et) ? (n.etapas.length === 1 ? 1.5 : 1.1) : .6) : 1;
     // Título del artículo: más peso cuanto más de él coincide con la pregunta («Título de Bachiller» frente a «Obtención del título de Bachiller desde otras enseñanzas»).
     const tTok = toks(a.t).length || 1;
-    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : 1) * (a.d ? .3 : 1) * fEt };
+    return { a, s: (s + 1.5 * enTitulo * (1 + enTitulo / tTok)) * (cubre.get(i) / k) ** 2 * (n.estado === "tramitacion" ? .6 : n.estado === "derogada" ? .3 : 1) * (a.d ? .3 : 1) * fEt };
   }).sort((x, y) => y.s - x.s).slice(0, 40)
     // Cercanía: premia los artículos donde las palabras de la pregunta aparecen juntas en una misma frase.
     .map(h => ({ ...h, s: h.s * (1 + cercania(h.a, gs)) })).sort((x, y) => y.s - x.s).slice(0, 8);
@@ -283,7 +283,7 @@ function extracto(x, ts, max = 600) {
   const ini = Math.max(0, x.lastIndexOf("\n", best) + 1 > best - 250 ? x.lastIndexOf("\n", best) + 1 : best - 200);
   return (ini ? "… " : "") + x.slice(ini, ini + max) + (ini + max < x.length ? " …" : "");
 }
-const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">${n.ambito === "Estatal" ? "BOE · Estatal" : "BOJA · Andalucía"}</span>` + (n.estado === "tramitacion" ? `<span class="tag tram">En tramitación, no vigente</span>` : "") + (n.texto ? "" : `<span class="tag pend">Sin texto literal aún</span>`);
+const tags = n => `<span class="tag ${n.ambito === "Estatal" ? "est" : "and"}">${n.ambito === "Estatal" ? "BOE · Estatal" : "BOJA · Andalucía"}</span>` + (n.estado === "tramitacion" ? `<span class="tag tram">En tramitación, no vigente</span>` : n.estado === "derogada" ? `<span class="tag der">Derogada</span>` : "") + (n.texto ? "" : `<span class="tag pend">Sin texto literal aún</span>`);
 const nombreCorto = n => (n.titulo.match(/^(.*?\d{4}(?:, de \d+ de [a-z]+(?: de \d{4})?)?)/i) || [, n.corto])[1];
 const fechaES = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
 const vigenteDe = a => (a.m || []).find(m => m.vigente);
@@ -409,7 +409,7 @@ async function vNorma(id, art) {
   const arts = A.filter(a => a.n === id);
   return `<p class="crumbs"><a href="#/">Inicio</a> › <a href="#/normas">Normas</a> › ${E(n.corto)}</p>
   <div class="tags">${tags(n)}</div><h1>${E(n.corto)}</h1><p class="lead">${E(n.titulo)}</p>
-  ${n.estado === "tramitacion" ? `<p class="warn">Esta norma no está en vigor. Se incluye para seguir su tramitación.</p>` : ""}
+  ${n.estado === "tramitacion" ? `<p class="warn">Esta norma no está en vigor. Se incluye para seguir su tramitación.</p>` : n.estado === "derogada" ? `<p class="warn">Esta norma está derogada${n.derogada_por ? ` por ${E(n.derogada_por)}` : ""}. Se mantiene solo como referencia: no la apliques.</p>` : ""}
   <div class="meta"><div><b>Publicación</b>${E(n.diario)}</div><div><b>Etapas</b>${n.etapas.map(E).join(", ")}</div><div><b>Texto</b>${n.texto ? `${n.texto.articulos} artículos · ${n.texto.consolidado ? `consolidado${n.texto.actualizado ? " a " + fecha8(n.texto.actualizado) : ""}, con todas sus modificaciones` : "versión original publicada"}` : "Solo resumen por ahora"}</div><div><b>Fuente oficial</b><a href="${E(n.enlace)}" target="_blank" rel="noopener">Abrir en el diario oficial</a></div></div>
   <p>${E(n.resumen)}</p>
   ${historialHtml(n, arts)}
@@ -777,8 +777,8 @@ function textoParaIA(a) {
 // Conversación con el asistente: la primera pregunta usa los artículos de la búsqueda; las de seguimiento
 // buscan de nuevo (pregunta nueva + contexto de la anterior), conservan los artículos citados y envían el historial.
 let CONV = null;
-const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: n.estado !== "tramitacion", k: { tipo: "art", n: n.id, r: h.a.r } }; };
-const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: h.n.estado !== "tramitacion", k: { tipo: "punto", n: h.n.id, i: h.i } });
+const fragArt = h => { const n = porId(h.a.n); return { norma: n.corto, ref: h.a.r + (h.a.t ? ". " + h.a.t : ""), texto: textoParaIA(h.a), estado: estadoParaIA(h.a), url: `#/norma/${n.id}/${h.a.s}`, oficial: h.a.u, vigente: !["tramitacion", "derogada"].includes(n.estado), k: { tipo: "art", n: n.id, r: h.a.r } }; };
+const fragPunto = h => ({ norma: h.n.corto, ref: h.p.art + " (resumen)", texto: h.p.texto, url: `#/norma/${h.n.id}`, oficial: h.n.enlace, vigente: !["tramitacion", "derogada"].includes(h.n.estado), k: { tipo: "punto", n: h.n.id, i: h.i } });
 const claveFrag = f => JSON.stringify(f.k);
 function formatea(txt, ti, fr) {
   const linea = l => E(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, (m, k) => fr[+k - 1] ? `<a class="cita" href="${E(fr[+k - 1].url)}" data-cita="${ti}-${+k - 1}" title="${E(fr[+k - 1].norma + " · " + fr[+k - 1].ref)}">[${k}]</a>` : m);

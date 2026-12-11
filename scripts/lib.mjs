@@ -187,7 +187,7 @@ export function extraeRedaccion(texto, ref) {
 export function patronesCatalogo(normas) {
   const out = [];
   for (const n of normas) {
-    if (n.estado === 'tramitacion') continue;
+    if (n.estado === 'tramitacion' || n.estado === 'derogada') continue;
     const t = n.titulo;
     const m = t.match(/^((?:Ley Orgánica|Ley|Real Decreto Legislativo|Real Decreto|Decreto)\s+\d+\/\d{4})/) || t.match(/^((?:Orden|Instrucci[óo]n(?:es)?|Resolución)\s+de\s+\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})/i);
     if (m) out.push({ id: n.id, nombre: m[1], clave: normaliza(m[1]) });
