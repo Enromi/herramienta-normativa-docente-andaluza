@@ -1,0 +1,56 @@
+name: Evaluar asistente
+
+# Pasa el banco de preguntas (evaluacion/casos.json) por el buscador y la IA y revisa las respuestas.
+# Usa el código del worker de la rama elegida contra Workers AI, así que prueba los cambios antes de publicarlos.
+# Gasta cupo gratuito diario de Workers AI: se lanza a mano (Actions > Evaluar asistente > Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Identificadores de preguntas separados por comas (vacío = todas)"
+        required: false
+        default: ""
+      limite:
+        description: "Número máximo de preguntas"
+        required: false
+        default: "60"
+  push:
+    branches: ["claude/**"]
+    paths: ["evaluacion/pedir.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Evaluar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOLO: ${{ github.event.inputs.solo }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            SOLO=$(grep -oP '^solo=\K.*' evaluacion/pedir.txt || true)
+            LIMITE=$(grep -oP '^limite=\K.*' evaluacion/pedir.txt || true)
+          fi
+          node scripts/evaluar_asistente.mjs --ia ${SOLO:+--solo "$SOLO"} --limite "${LIMITE:-60}"
+      - name: Guardar el informe en la rama
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluacion/resultados
+          git commit -m "Evaluación del asistente: resultados" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluacion
+          path: evaluacion/resultados
